@@ -8,6 +8,13 @@ import org.testng.annotations.Test;
 import java.net.MalformedURLException;
 import java.net.URL;
 
+/**
+ * Run Chrome through Selenium Grid (RemoteWebDriver) instead of a local driver.
+ *
+ * <p>Requires a Grid hub on {@code http://localhost:4444/wd/hub} (e.g. a
+ * selenium/standalone-chrome Docker container), otherwise the connection fails. The
+ * commented Firefox block shows the same pattern for another browser.
+ */
 public class DockerRun {
     @Test
     public void Run() throws MalformedURLException {

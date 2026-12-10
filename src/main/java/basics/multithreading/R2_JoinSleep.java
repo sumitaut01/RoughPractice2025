@@ -22,6 +22,12 @@ Finally, the line "all done" is printed.
 Without join(), the main thread would start both t1 and t2 and immediately print "all done"
 before either of the other threads had necessarily completed
  */
+/**
+ * {@code join()} vs {@code sleep()}: {@code sleep(2000)} pauses the MAIN thread for
+ * 2 seconds, while {@code t1.join()} blocks main until t1 finishes. Because t1 is
+ * joined before t2 is even started, the two threads run sequentially and "all done" is
+ * printed last. The long header comment explains the same idea step by step.
+ */
 public class R2_JoinSleep {
 
     public static void main(String[] args) throws InterruptedException {

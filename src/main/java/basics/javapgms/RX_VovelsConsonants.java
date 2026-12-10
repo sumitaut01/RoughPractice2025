@@ -1,9 +1,12 @@
 package basics.javapgms;
 
+/**
+ * Count vowels and consonants in a string (ignores spaces and punctuation).
+ * Uses the fact that {@code indexOf} on "aeiou" returns -1 for consonants.
+ */
 public class RX_VovelsConsonants {
 
     public static void main(String[] args) {
-
 
         String str="this is it";
 
@@ -25,7 +28,6 @@ public class RX_VovelsConsonants {
                     iConso++;
                 }
             }
-
 
         }
 

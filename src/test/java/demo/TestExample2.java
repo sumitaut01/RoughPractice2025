@@ -5,7 +5,13 @@ import myproject.enums.BrowserType;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.Test;
 
-
+/**
+ * Same ThreadLocal driver idea as {@link TestExample}, but setup and teardown are
+ * repeated inside each test instead of using @BeforeMethod/@AfterMethod.
+ *
+ * <p>Works, but duplicates code and risks leaking a driver if a test fails before
+ * quit(); the lifecycle approach in TestExample is cleaner.
+ */
 public class TestExample2 {
 
     @Test
@@ -17,7 +23,6 @@ public class TestExample2 {
         DriverManager.getDriver().quit();
         DriverManager.remove();
     }
-
 
     @Test
     public void method2() {

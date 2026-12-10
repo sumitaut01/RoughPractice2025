@@ -1,5 +1,9 @@
 package basics;
 
+/**
+ * Java naming conventions cheat-sheet (PascalCase classes/interfaces, camelCase
+ * methods/variables, ALL_CAPS constants, lowercase packages) kept as an empty reference class.
+ */
 public class R_xNamingConvention {
 //    Element	Convention	Example
 //    Class	PascalCase (Capitalized)	Student, BankAccount

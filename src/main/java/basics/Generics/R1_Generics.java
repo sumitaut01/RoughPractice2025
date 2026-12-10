@@ -1,5 +1,10 @@
 package basics.Generics;
 
+/**
+ * Generics basics: a single-type {@code Box<T>} and a two-type {@code Demo<T,V>}. The type
+ * parameter makes the class reusable without casting, and the compiler enforces the type
+ * at the call sites (Box<String> vs Box<Integer>).
+ */
 public class R1_Generics {
 
     public static void main(String[] args) {
@@ -8,11 +13,9 @@ public class R1_Generics {
         bStr.setItem("stringBox");
         System.out.println(bStr.get());
 
-
         Box<Integer> integer=new Box<>();
         integer.setItem(5);
         System.out.println(integer.get());
-
 
         //double parameter
         Demo<String,Integer> demo=new Demo<>();
@@ -34,7 +37,6 @@ class Box<T>{
       this.item=itemType;
   }
 }
-
 
 class Demo<T,V>{
 private T first;

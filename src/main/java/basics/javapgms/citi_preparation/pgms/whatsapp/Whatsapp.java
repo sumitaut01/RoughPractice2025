@@ -4,6 +4,13 @@ import org.testng.annotations.Test;
 
 import java.util.LinkedHashMap;
 
+/**
+ * First non-repeated character using a LinkedHashMap (insertion order kept), then
+ * a stream {@code filter(value == 1).findFirst()}.
+ *
+ * <p>{@code printStackTrace} is not used; the result prints the whole entry (e.g.
+ * {@code f=1}). NOTE: spaces are not excluded, so a space can win if present.
+ */
 public class Whatsapp {
     @Test
     public void demo_1(){

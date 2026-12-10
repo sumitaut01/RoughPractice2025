@@ -18,8 +18,15 @@ import java.net.URL;
 import java.time.Duration;
 import java.util.*;
 
+/**
+ * Big mixed practice file: Grid (RemoteWebDriver), waits, radio/checkbox/Select,
+ * JS alert, screenshot, hover, window switching and web-table scraping.
+ *
+ * <p>NOTE: the web-table loop in {@link #test()} runs {@code j < eleHdr}, so it
+ * skips the last column; and {@link #Rough090526()} opens a browser but never
+ * quits it.
+ */
 public class RoughAll {
-
 
     @Test
     public void Remote() throws MalformedURLException {
@@ -31,7 +38,6 @@ public class RoughAll {
         driver.quit();
 
     }
-
 
     @Test
     public void test() throws InterruptedException, IOException {
@@ -54,8 +60,6 @@ public class RoughAll {
         System.out.println("---start--radio is selected");
         System.out.println(driver.findElement(radio3).isSelected());
         System.out.println("---end--radio is selected");
-
-
 
         //checkbox
         By checkbox1=By.xpath("//input[@type='checkbox' and @value='option1']");
@@ -81,10 +85,8 @@ public class RoughAll {
         Thread.sleep(1000);
         selBox.selectByIndex(2);
 
-
         System.out.println("-------Printing--------------------------------");
         selBox.getOptions().forEach(opt-> System.out.println(opt.getText()));
-
 
         //our alert-- javascriptexecutor
         JavascriptExecutor js=(JavascriptExecutor)driver;
@@ -96,15 +98,11 @@ public class RoughAll {
         TakesScreenshot ts=(TakesScreenshot)driver;
         FileUtils.copyFile(ts.getScreenshotAs(OutputType.FILE),new File("screenshot.png"));
 
-
-
-
         Thread.sleep(1000);
         By btnLaert=By.id("confirmbtn");
         WebElement btnAlert=driver.findElement(btnLaert);
         btnAlert.click();
         driver.switchTo().alert().accept();
-
 
        //Actions
        WebElement parent =driver.findElement(By.id("mousehover"));
@@ -116,10 +114,6 @@ public class RoughAll {
                .click()
                .build()
                .perform();
-
-
-
-
 
        //Other actions methods
 
@@ -154,15 +148,11 @@ public class RoughAll {
         Thread.sleep(1000);
         driver.close();
 
-
         //Webtable
         driver.switchTo().window(curentWindow);
 
-
-
         By tblHeader=By.xpath("//table[@name='courses']/tbody//tr/th");
         By tblRows=By.xpath("//table[@name='courses']/tbody//tr");
-
 
         String colData="//table[@name='courses']/tbody//tr[#ROW]/td[#COL]";
 
@@ -184,38 +174,24 @@ public class RoughAll {
 
             data.add(xx);
 
-
         }
 
         System.out.println(data.size());
         System.out.println(data);
 
-
-
-
-
         driver.quit();
-
-
-
-
 
     }
 
-
-
     public static WebElement waitForElementClickable(WebDriver driver, By by){
+        // FluentWait-style WebDriverWait; ignores NotFoundException while polling.
         WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.pollingEvery(Duration.ofMillis(500))
                 .ignoring(NotFoundException.class);
       return  wait.until(ExpectedConditions.elementToBeClickable(by));
     }
 
-
-
     public void practice(){
-
-
 
 //        WebDriver driver=new ChromeDriver();
 //
@@ -277,14 +253,7 @@ public class RoughAll {
 //
 //     driver.switchTo().newWindow(WindowType.WINDOW)
 
-
-
-
-
-
     }
-
-
 
     @Test
     public void Rough090526(){
@@ -304,9 +273,6 @@ public class RoughAll {
 
     }
 
-
-
-
     @Test
     public void All(){
         WebDriver driver=new ChromeDriver();
@@ -319,8 +285,6 @@ public class RoughAll {
         select.selectByVisibleText("India");
         System.out.println(select.getOptions());
 
-
-
         WebElement newTab=driver.findElement(By.xpath("//button[normalize-space()='New Tab']"));
 
         System.out.println("Before Switching");
@@ -330,7 +294,6 @@ public class RoughAll {
 
         System.out.println("AfterSwitching");
         System.out.println(driver.getTitle());
-
 
         WebElement text=driver.findElement(By.xpath("//span[normalize-space()='Self-Paced Learning']"));
         wait.until(ExpectedConditions.elementToBeClickable(text));
@@ -344,16 +307,9 @@ public class RoughAll {
         driver.quit();
     }
 
-
-
-
-
     @Test
     public void Demo(){
       WebDriver driver=new ChromeDriver();
-
-
-
 
     }
 }

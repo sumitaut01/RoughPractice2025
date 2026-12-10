@@ -1,5 +1,9 @@
 package basics.javapgms.patterns;
 
+/**
+ * Equilateral (pyramid) star triangle: each row prints {@code rows - i} leading
+ * spaces then {@code i} "* " pairs, so the stars line up in a triangle.
+ */
 public class Pattern_EquilateralTriangle {
 //	    *
 //	   * *
@@ -27,6 +31,5 @@ public class Pattern_EquilateralTriangle {
 			System.out.println();
 		}
 	}
-		
-	}
 
+	}

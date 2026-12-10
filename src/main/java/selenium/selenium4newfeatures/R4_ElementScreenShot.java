@@ -10,10 +10,14 @@ import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
 
+/**
+ * Element screenshot: {@code WebElement.getScreenshotAs(...)} captures only that
+ * element instead of the whole viewport. The file is saved as PNG in the
+ * project root ("elementscreemshot.png").
+ */
 public class R4_ElementScreenShot {
 
     public static void main(String[] args) throws InterruptedException, IOException {
-
 
         WebDriver driver = new ChromeDriver();
         driver.get("https://www.way2automation.com/way2auto_jquery/index.php");
@@ -26,7 +30,5 @@ public class R4_ElementScreenShot {
         Thread.sleep(4000);
         driver.quit();
 
-
     }
 }
-

@@ -3,6 +3,10 @@ package demo;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+/**
+ * Minimal TestNG {@code @DataProvider}: a 2x3 {@code Object[][]} feeds three
+ * parameters, so the test runs twice. Column count must match the parameter count.
+ */
 public class R3_DataProvider {
     @Test(dataProvider = "custom")
     public void Test(String col1,String col2,String col3) {
@@ -10,7 +14,6 @@ public class R3_DataProvider {
         //01firstpapra,==>01secondparam=>02thirdparam
       //11firstpapra,==>11secondparam=>12thirdparam
     }
-
 
     @DataProvider(name="custom")
     public Object[][] myMethod() {
@@ -23,11 +26,5 @@ public class R3_DataProvider {
         data[1][2] = "12thirdparam";
         return data;
     }
-
-
-
-
-
-
 
 }

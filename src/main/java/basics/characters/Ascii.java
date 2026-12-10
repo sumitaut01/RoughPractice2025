@@ -2,8 +2,15 @@ package basics.characters;
 
 import org.testng.annotations.Test;
 
+/**
+ * ASCII/Unicode exploration: cast each int 0..255 to char and print the alphabetic ones
+ * (65-90 A-Z, 97-122 a-z, plus accented letters), which shows how char and int are
+ * interchangeable. The two @Test methods (Test, TestX) are identical duplicates.
+ *
+ * <p>NOTE: {@code Character.isDigit(int)} takes a codepoint, so {@code isDigit(0..4)}
+ * checks control characters, not the digits '0'..'4' - use {@code isDigit('0'+i)}.
+ */
 public class Ascii {
-
 
     public static void main(String[] args) {
 
@@ -132,7 +139,6 @@ public class Ascii {
     //254 þ
     //255 ÿ
 
-
     @Test
     public void Test() {
         for(int i=0;i<5;i++){
@@ -144,7 +150,6 @@ public class Ascii {
         }
     }
 
-
     @Test
     public void TestX() {
         for(int i=0;i<5;i++){
@@ -155,6 +160,5 @@ public class Ascii {
 
         }
     }
-
 
 }

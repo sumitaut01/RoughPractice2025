@@ -3,6 +3,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Comparable by name: {@link Emp#compareTo} compares {@code name}, so sorting orders by
+ * name (Amit, Neha, Sumit) even though salaries repeat. Shows that the natural order is
+ * whatever {@code compareTo} decides - not necessarily the "obvious" numeric field.
+ */
 public class R_1ComparableDemo {
 
     public static void main(String[] args) {
@@ -21,12 +26,9 @@ public class R_1ComparableDemo {
         Collections.sort(eList);
         System.out.println(eList);//[Emp{sal=10, name='Amit'}, Emp{sal=20, name='Neha'}, Emp{sal=10, name='Sumit'}]
 
-
     }
 
 }
-
-
 
 class Emp implements Comparable<Emp> {
  int sal;
@@ -49,4 +51,3 @@ class Emp implements Comparable<Emp> {
         return this.name.compareTo(o.name);
     }
 }
-

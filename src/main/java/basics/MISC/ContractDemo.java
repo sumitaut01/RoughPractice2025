@@ -2,6 +2,11 @@
 //
 //import org.jetbrains.annotations.Contract;
 //
+/**
+ * Notes-only (fully commented out) example of JetBrains' {@code @Contract} annotation,
+ * which tells IntelliJ that a null argument yields false. It improves IDE static analysis
+ * and has no runtime effect. Not compiled as-is.
+ */
 //public class ContractDemo {
 //
 //

@@ -1,5 +1,13 @@
 package basics.designpattern.singleton;
 
+/**
+ * Notes-only file about the enum Singleton (the class body is empty).
+ *
+ * <p>The safest one-line Singleton is:
+ * {@code public enum Singleton { INSTANCE; }} - the JVM guarantees exactly one
+ * instance and protects it from reflection, serialization and threading issues.
+ * The full explanation is in the comments below.
+ */
 public class R4_EnumSingleton {
 }
 

@@ -3,11 +3,14 @@ package demo;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
+/**
+ * TestNG scratchpad: a disabled test ({@code enabled = false} is skipped) and a
+ * 2x3 DataProvider feeding userName/lastName/designation.
+ */
 public class RoughNg {
     @Test(enabled = false)
     public void demo() {
     }
-
 
     @Test(dataProvider = "mine")
     public void demo2(String userName,String lastName,String designation) {
@@ -27,5 +30,3 @@ public class RoughNg {
 
     }
 }
-
-

@@ -126,21 +126,26 @@ import selenium.mywebdriver.WebElement;
 //In short:
 //@FindBy says "what to find",
 //PageFactory says "I’ll find it for you when you need it."
+/**
+ * Notes-only file: how {@code @FindBy} and {@code PageFactory} work together.
+ *
+ * <p>{@code @FindBy} declares "what" to locate; {@code PageFactory.initElements}
+ * scans the page object and injects lazy proxies for those fields. Neither is
+ * deprecated in Selenium 4, though constructor-based {@code By} fields are the
+ * modern style. The class body is empty - the examples live in the comments.
+ */
 public class R_XPageFactory {
 
 }
 
-
-
-
-
-
-//rough
+//rough - minimal page-object shape
 class XDummy{
 @FindBy(id="username")
 public WebElement myButton;
 WebDriver driver;
 public XDummy(WebDriver driver){
+    // NOTE: the second argument should be "this" (the instance), not
+    // XDummy.class; passing the class leaves myButton uninitialised.
     PageFactory.initElements(driver, XDummy.class);
 }
 }

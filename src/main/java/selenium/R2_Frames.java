@@ -6,10 +6,16 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
 
+/**
+ * Frame switching examples.
+ *
+ * <p>{@code switchTo().frame(...)} accepts an index, a name/id or a WebElement;
+ * {@code defaultContent()} returns to the top-level page. Elements inside a
+ * frame cannot be found until the driver switches into that frame.
+ */
 public class R2_Frames {
 
     public static void main(String[] args) {
-
 
         // WebDriver frame(int index);
         //
@@ -18,6 +24,7 @@ public class R2_Frames {
         //        WebDriver frame(WebElement frameElement);
 
         WebDriver driver = new ChromeDriver();
+        // NOTE: no driver.get() before this, so frame(0) has no page to act on.
         // Assume the browser is already at a page with multiple frames.
         // Correct way to switch to the first frame (index 0)
         driver.switchTo().frame(0);
@@ -32,8 +39,6 @@ public class R2_Frames {
         driver.switchTo().defaultContent();
     }
 
-
-
     @Test
     public void Test(){
 
@@ -47,9 +52,9 @@ public class R2_Frames {
         //Below Element inside frame
         By text=By.cssSelector("[data-id='mce_0']");
 
-
         // below exception when frame is not selected
         //org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"[data-id='mce_0']"}
+        // NOTE: the switchTo().frame(...) line is commented out, so this fails.
         System.out.println(driver.findElement(text).getText());//Your content goes here.
 
     }

@@ -1,10 +1,16 @@
 package pojo;
 
+/**
+ * One product line inside a {@link PriceRequest}.
+ * Serialised by Jackson as an object with "ingramPartNumber" and "quantity".
+ */
 public class PriceRequestLine {
+    // JSON property names follow the getter names.
     private String ingramPartNumber;
     private int quantity;
 
     // Constructors, Getters, and Setters
+    /** Shortcut constructor; "partNumber" is stored in the ingramPartNumber field. */
     public PriceRequestLine(String partNumber, int qty) {
         this.ingramPartNumber = partNumber;
         this.quantity = qty;

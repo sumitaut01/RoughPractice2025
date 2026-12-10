@@ -16,9 +16,14 @@ class Bike extends Vehicle {
     }
 }
 
+/**
+ * {@code protected} access: a protected field in {@link Vehicle} is usable by a subclass
+ * ({@link Bike}, even in another package) and by classes in the same package. Since
+ * ProtectedDemo is in the same package, it can also read {@code v.speed} directly.
+ */
 public class ProtectedDemo {
     public static void main(String[] args){
-        
+
         Bike b = new Bike();
         b.setSpeed(100);
         System.out.println("Access via subclass method: "
@@ -26,7 +31,6 @@ public class ProtectedDemo {
 
         Vehicle v = new Vehicle();
         System.out.println(v.speed);
-
 
         //Access via subclass method: 100
         //10

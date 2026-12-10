@@ -1,5 +1,17 @@
 package selenium;
 
+/**
+ * Notes-only file: the Page Factory locator annotations.
+ *
+ * <ul>
+ *   <li>{@code @FindBy} - one locator for one element.</li>
+ *   <li>{@code @FindBys} - several locators combined with AND (nested search).</li>
+ *   <li>{@code @FindAll} - several locators combined with OR (any match).</li>
+ *   <li>{@code @FindDistinct} - not Selenium (Checker Framework), unrelated.</li>
+ * </ul>
+ *
+ * The class body is empty; explanations are in the comments below.
+ */
 public class R_XPageFactoryMore {
 }
 
@@ -54,9 +66,6 @@ public class R_XPageFactoryMore {
 //
 //✅ Use when: you want an AND condition — nested or scoped searching.
 
-
-
-
 //🔹 3. @FindAll
 //This is used for an OR condition — i.e., the element can be found by any of the given locators.
 //
@@ -71,16 +80,12 @@ public class R_XPageFactoryMore {
 //So if either locator works, Selenium will use that element.
 //✅ Use when: the same element may appear under different locators in different contexts (e.g., multiple versions of a page).
 
-
-
 //🔹 4. @FindDistinct
 //⚠️ Not part of Selenium!
 //This comes from a different library — org.checkerframework.checker.interning.qual.FindDistinct.
 //It’s related to the Checker Framework (used for static analysis of Java code).
 //It has nothing to do with Selenium or web element locating.
 //You can safely ignore it in the context of Page Factory.
-
-
 
 //🔹 5. PageFactoryFinder
 //Also not an annotation you use directly.

@@ -1,10 +1,13 @@
 package basics.collections.set;
 
-import java.util.NavigableMap;
 import java.util.NavigableSet;
-import java.util.SortedSet;
 import java.util.TreeSet;
 
+/**
+ * NavigableSet example: lower/higher/floor/ceiling neighbour lookups and the
+ * reversed() view. A TreeSet keeps the elements sorted, which is what makes
+ * these searches possible.
+ */
 public class R3_NavigableSet {
 
     public static void main(String[] args) {
@@ -23,10 +26,11 @@ public class R3_NavigableSet {
 
         System.out.println(str.lower("Sumit"));//Neha
         System.out.println(str.lower("Neha"));//Amit
-        System.out.println(str.lower("Amit"));//null
+        System.out.println(str.lower("Amit"));//null (nothing smaller)
 
         System.out.println(str.higher("Amit"));//Neha
 
+        // reversed() is a live view; the TreeSet itself stays ascending.
         System.out.println(str.reversed());//[Sumit, Neha, Amit]
 
     }

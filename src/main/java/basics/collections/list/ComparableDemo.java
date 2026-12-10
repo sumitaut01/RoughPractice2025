@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 
+/**
+ * Comparable example: a class implements {@link Comparable} to define its
+ * natural ordering, so Collections.sort / Arrays.sort work without a Comparator.
+ */
 public class ComparableDemo {
     public static void main(String[] args) {
         Dummy d1=new Dummy(10);
@@ -62,6 +66,8 @@ class Dummy implements Comparable<Dummy>{
 
     @Override
     public int compareTo(Dummy o) {
+        // Negative -> this comes first, zero -> equal, positive -> o comes first.
+        // Subtracting ages gives ascending order (smallest age first).
         return this.age-o.age;
     }
 }

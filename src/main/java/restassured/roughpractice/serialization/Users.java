@@ -1,5 +1,12 @@
 package restassured.roughpractice.serialization;
 
+/**
+ * POJO for a gorest.co.in user (the JSON field comments show the shape of each
+ * value). Hand-written getters/setters plus toString so it works with Jackson
+ * and prints nicely in logs.
+ *
+ * <p>Field order here does not have to match the JSON; Jackson matches by name.
+ */
 public class Users {
         Integer id;
         String name;//"name": "Hamsini Acharya DDS",

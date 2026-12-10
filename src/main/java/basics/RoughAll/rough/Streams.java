@@ -4,6 +4,10 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+/**
+ * Functional-interface quick check: Supplier supplies a value, Predicate tests a condition,
+ * and Function transforms (the apply result is discarded here). A fast refresher file.
+ */
 public class Streams {
 
 

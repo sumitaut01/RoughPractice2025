@@ -5,12 +5,17 @@ package basics.exceptiohandling;
 //        Or handled using try-catch
 //        If you remove throws MyCustomException and don’t catch it, the code will NOT compile.
 
-
 //Summary
 //        Exception Type	Needs throws?	Needs try-catch?	Compiler Enforces?
 //        Checked (extends Exception)	✅ Yes	✅ Yes	✅ Yes
 //        Unchecked (extends RuntimeException)	❌ No	❌ No	❌ No
 
+/**
+ * Custom CHECKED exception scenario: {@link MyNewException} extends {@link Exception},
+ * so {@code main} MUST declare {@code throws MyNewException} (or catch it) or the code
+ * will not compile. The difference from {@link R_01ExceptionCustom} is exactly this
+ * compile-time enforcement.
+ */
 public class R_01ExceptionCustomChecked {
     public static void main(String[] args) throws MyNewException {
         throw new MyNewException("checked ex");// will ask to add exception to method signaturre .Else compile error
@@ -21,12 +26,9 @@ public class R_01ExceptionCustomChecked {
     }
 }
 
-
-
  class MyNewException extends Exception{
     public MyNewException(String exceptionMsg){
         super(exceptionMsg);
     }
-
 
 }

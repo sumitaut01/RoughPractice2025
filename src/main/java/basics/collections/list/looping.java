@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
+/**
+ * Four equivalent ways to loop a List: enhanced for, forEach lambda, method
+ * reference, and an explicit Iterator.
+ */
 public class looping {
 
     public static void main(String[] args) {
@@ -31,7 +35,6 @@ public class looping {
         while (it.hasNext()) {
             System.out.println(it.next());
         }
-
 
     }
 }

@@ -1,5 +1,10 @@
 package selenium;
 
+/**
+ * Conceptual demo of interfaces: a chrome class inherits executeScript() from
+ * Remote, and both the WebDriver and JavaScriptExecutor interfaces are modelled
+ * with small local interfaces. This is not real Selenium code.
+ */
 public class R9_JavascriptDemo {
 
     public static void main(String[] args) {
@@ -11,12 +16,6 @@ public class R9_JavascriptDemo {
       remote.executeScript("from remote");
     }
 }
-
-
-
-
-
-
 
 interface  jsexecutor {
     void executeScript(String script) ;
@@ -35,17 +34,12 @@ interface  jsexecutor {
      }
  }
 
-
-
 class chrome extends   Remote{
      public void getChromeDriver(){
          System.out.println("chrome invoked");
      }
 }
 
-
 interface  webdriver {
     void get() ;
 }
-
-

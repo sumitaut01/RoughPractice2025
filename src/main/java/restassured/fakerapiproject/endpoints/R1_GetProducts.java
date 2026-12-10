@@ -6,26 +6,27 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import lombok.*;
 
+/**
+ * FakeStore API walkthrough: POST a product, read it back, list all products and
+ * deserialize responses into a {@code Products} POJO.
+ *
+ * <p>Shows the difference between returning the raw {@link Response} (caller
+ * decides how to read it) and returning parsed data. NOTE: the id printed after
+ * the POST is whatever the mock API echoes - FakeStore always returns id 21 for
+ * created products, so it is not a reliable "new id".
+ */
 public class R1_GetProducts {
 
     public static void main(String[] args) throws JsonProcessingException {
 
-
         Response addProductResp =postProduct();
         Products prod=addProductResp.as(Products.class);
         System.out.println(prod.toString());
-        int newProductId=prod.getId();
+        int newProductId=prod.getId(); // FakeStore echoes whatever id the server assigned
         System.out.println(newProductId);
-
 
         Products prodtt=getProduct(20).as(Products.class);
         System.out.println(prodtt.toString());
-
-
-
-
-
-
 
         Response resp = getProducts();
         resp.then().log().all();//prints everything
@@ -36,7 +37,6 @@ public class R1_GetProducts {
         //[id:20, title:DANVOUY Womens T Shirt Casual Cotton Short, price:12.99, description:95%Cotton,5%Spandex, Features: Casual, Short Sleeve, Letter Print,V-Neck,Fashion Tees, The fabric is soft and has some stretch., Occasion: Casual/Office/Beach/School/Home/Street. Season: Spring,Summer,Autumn,Winter., category:women's clothing, image:https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png, rating:[rate:3.6, count:145]]
         System.out.println(resp.jsonPath().getString("[19].title"));//DANVOUY Womens T Shirt Casual Cotton Short
         System.out.println(resp.jsonPath().getString("[19].rating.rate"));//3.6
-
 
 //        ObjectMapper objectMapper=new ObjectMapper();
 //        Products [] pArray=objectMapper.readValue(resp.toString(), Products[].class);
@@ -75,7 +75,6 @@ public class R1_GetProducts {
                     .get("/products");
         }
 
-
     public static Response getProduct (int productID){
         return RestAssured.given()
                 .pathParam("id",productID)
@@ -83,7 +82,6 @@ public class R1_GetProducts {
                 .baseUri("https://fakestoreapi.com/")
                 .get("/products/{id}");
     }
-
 
         public static Response postProduct (){
             Products product = new Products();
@@ -96,9 +94,6 @@ public class R1_GetProducts {
                     .post("/products");
         }
     }
-
-
-
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -127,4 +122,3 @@ class Rating {
     int count;
     double rate;
 }
-

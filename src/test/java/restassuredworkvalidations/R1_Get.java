@@ -15,7 +15,20 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * API response validation examples.
+ *
+ * <p>Contains three independent ideas:
+ * <ol>
+ *   <li>{@link #getWork()} - call an endpoint and validate status + JSON schema</li>
+ *   <li>{@link #ignoreUnknown_True()} - ignore extra JSON fields with
+ *       {@code @JsonIgnoreProperties(ignoreUnknown = true)}</li>
+ *   <li>{@link #ignoreUnknown_False_JsonSetterGetter()} - keep extra fields in a
+ *       map using {@code @JsonAnySetter} / {@code @JsonAnyGetter}</li>
+ * </ol>
+ */
 public class R1_Get {
+    // Not started unless the commented-out @BeforeClass/@AfterClass are enabled.
     private WireMockServer wireMockServer;
 //    @BeforeClass
 //    public void setup() {
@@ -33,6 +46,16 @@ public class R1_Get {
 //                        .withBodyFile("__files/orders_response.json")));
 //    }
 
+    /**
+     * Calls a local endpoint and validates the response in two ways:
+     * schema validation (SchemaValidator) and a soft status-code check
+     * (ResponseValidator).
+     *
+     * <p>NOTE: the WireMock setup above is commented out, so a server really has
+     * to be listening on localhost:8080 for this test to pass.
+     * Also {@code validate()} is never called on the ResponseValidator, so a
+     * wrong status code is collected but not reported.
+     */
     @Test
     public void getWork() {
         Response response = RestAssured.given()
@@ -48,7 +71,9 @@ public class R1_Get {
 //                .body(matchesJsonSchemaInClasspath("orders_response_schema.json"))
 //                .extract().response();
 
+        // 1) Compare the body with orders_response_schema.json.
         SchemaValidator.validate(response, "orders_response_schema.json");
+        // 2) Queue a soft assertion (remember: validate() is missing).
         new ResponseValidator(response).statusCode(200);
 
     }
@@ -61,6 +86,12 @@ public class R1_Get {
 //    }
 
 
+    /**
+     * Jackson drops JSON properties that are not fields of the target class
+     * when the class is annotated with
+     * {@code @JsonIgnoreProperties(ignoreUnknown = true)}.
+     * Only id, name and email survive here.
+     */
     @Test
     public void ignoreUnknown_True() throws JsonProcessingException {
         String userExtraFields= """
@@ -88,6 +119,12 @@ public class R1_Get {
 
 
 
+    /**
+     * With {@code ignoreUnknown = false} Jackson would throw on extra fields,
+     * unless the class captures them. Here {@link User_IgnoreUnknown_False_WithAnySettetrGetter}
+     * uses {@code @JsonAnySetter} to collect unknown fields in a map instead of
+     * failing, and {@code @JsonAnyGetter} to write them back out later.
+     */
     @Test
     public void ignoreUnknown_False_JsonSetterGetter() throws JsonProcessingException {
         String userExtraFields= """
@@ -132,6 +169,10 @@ public class R1_Get {
 }
 
 
+/**
+ * POJO for the "ignore unknown" demo.
+ * Extra JSON fields are silently dropped because ignoreUnknown = true.
+ */
 @Data
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -142,6 +183,10 @@ class User_IgnoreUnknown {
 }
 
 
+/**
+ * Same shape as {@link User_IgnoreUnknown}, but unknown JSON fields would throw
+ * (ignoreUnknown = false). Kept for comparison; the demo does not use it.
+ */
 @Data
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = false)
@@ -153,6 +198,10 @@ class User_IgnoreUnknown_False {
 
 
 
+/**
+ * POJO that keeps BOTH known and unknown JSON fields.
+ * Known fields get normal setters; unknown ones go into {@code additionalProperties}.
+ */
 @ToString
 @JsonIgnoreProperties(ignoreUnknown = false)
 class User_IgnoreUnknown_False_WithAnySettetrGetter {

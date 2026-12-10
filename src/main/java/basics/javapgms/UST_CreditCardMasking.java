@@ -1,8 +1,14 @@
 package basics.javapgms;
 
-
 import org.testng.annotations.Test;
 
+/**
+ * Mask all but the last 4 digits of a card: 1234-5678-9012-3456 -> ****-****-****-3456.
+ *
+ * <p>The main method appends a dash after every 4th char. NOTE: the
+ * {@link #rough()} test method uses a suspicious {@code sb.delete(i, 1+1)} and
+ * produces a different result; it does not append the unmasked last four digits.
+ */
 class UST_CreditCardMasking {
     public static void main(String[] args) {
         String card = "1234567890123456";
@@ -27,10 +33,7 @@ class UST_CreditCardMasking {
         System.out.println(sb.toString());
     }
 
-
 //****-****-****-3456
-
-
 
 @Test
 public void rough(){
@@ -46,13 +49,13 @@ public void rough(){
         }
 
         if((i+1)%4==0 &&i<card.length()-1){
+            // NOTE: delete(i, 2) removes 1 char at the shifting index; fragile.
             sb.delete(i,1+1 );
             sb.insert(i,"-");
         }
     }
 
     System.out.println(sb);
-
 
 }
 }

@@ -1,8 +1,12 @@
 package restassured;
 
+/**
+ * Notes-only file: form parameters (application/x-www-form-urlencoded).
+ *
+ * <p>Use formParam for HTML forms/OAuth token endpoints; use body() when the
+ * API expects JSON. All examples live in the comments below.
+ */
 public class R8_FormParam {
-
-
 
 }
 
@@ -101,7 +105,3 @@ public class R8_FormParam {
 //✔ how to capture cookies after login
 //
 //Just tell me!
-
-
-
-

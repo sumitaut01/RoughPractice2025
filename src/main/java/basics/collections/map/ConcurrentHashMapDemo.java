@@ -2,6 +2,13 @@ package basics.collections.map;
 
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * ConcurrentHashMap example: the thread-safe Map from java.util.concurrent.
+ *
+ * <p>Unlike HashMap it does NOT allow null keys or values, so the last put()
+ * intentionally throws NullPointerException. The notes below the class explain
+ * the locking model and why reads are lock-free.
+ */
 public class ConcurrentHashMapDemo {
     public static void main(String[] args) {
         ConcurrentHashMap<String, String> csh = new ConcurrentHashMap<>();
@@ -9,6 +16,7 @@ public class ConcurrentHashMapDemo {
         csh.put("age", "35");
 
         // below differs from normal hashmap which accepts one null key
+        // This line throws NullPointerException and ends main().
         csh.put(null, null);//null pointer exception
     }
 }

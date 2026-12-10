@@ -5,6 +5,12 @@ import org.testng.annotations.Test;
 
 import java.util.Arrays;
 
+/**
+ * Arrays in depth: default-initialized {@code int[5]}, {@code length} vs.
+ * {@code Arrays.stream(arr).count()}, {@code binarySearch} (returns a negative insertion
+ * point when absent, hence -6 for 5), ragged 2-D arrays, and the trailing notes cover
+ * declaration syntax, common exceptions and array-vs-ArrayList trade-offs.
+ */
 public class R_Array {
     public static void main(String[] args) {
 
@@ -19,7 +25,6 @@ public class R_Array {
 
         System.out.println(Arrays.binarySearch(arr, 5));//-6
         System.out.println(Arrays.binarySearch(arr, 4));//4
-
 
         // 2 d Array
         int[][] dblArray = {{1, 2}, {1, 2, 3}};
@@ -47,7 +52,6 @@ public class R_Array {
  */
     }
 
-
     @Test
     public void Rough() {
 
@@ -68,11 +72,8 @@ public class R_Array {
             }
         }
 
-
         System.out.println(Arrays.toString(myarr));
     }
-
-
 
     @Test
     public void Rough09(){
@@ -80,13 +81,11 @@ public class R_Array {
         int arr[]={1,2,3,4,5};
         System.out.println(Arrays.toString(arr));
 
-
         //xx
         for(int i: arr){
             System.out.println("---separator---");
             System.out.println(i);
         }
-
 
         //double arr
         int [][] arr2d={{1,2,3},{4,5},{6,7,8,9}};
@@ -107,8 +106,6 @@ public class R_Array {
         }
     }
 
-
-
     @Test
     public void Rough130526(){
 
@@ -123,7 +120,6 @@ public class R_Array {
             System.out.println(" ");
         }
     }
-
 
     @Test
     public void Rough2ndFromArray(){
@@ -146,11 +142,6 @@ public class R_Array {
         }
 
         System.out.println(first +" "+second); //5//4
-
-
-
-
-
 
     }
 }

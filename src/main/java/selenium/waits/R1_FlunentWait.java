@@ -1,20 +1,24 @@
 package selenium.waits;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
 import java.time.Duration;
 import java.util.function.Function;
 
+/**
+ * FluentWait examples that wait on a plain value (not a browser).
+ *
+ * <p>FluentWait is generic: it repeatedly evaluates a condition on any object
+ * you give it. The two demos intentionally end in a TimeoutException because
+ * the condition never becomes true.
+ */
 public class R1_FlunentWait {
     public static void main(String[] args) throws InterruptedException {
 
         String s="s";
+        // The wait stores the ORIGINAL "s" reference; later s = s + i does not
+        // change what the wait evaluates, so length() never exceeds 1.
         FluentWait<String> fluentWait=new FluentWait<String>(s);
         fluentWait.ignoring(Exception.class)
                 .pollingEvery(Duration.ofSeconds(1))
@@ -22,7 +26,7 @@ public class R1_FlunentWait {
                 .withMessage("waiting---");
 
         for(int i=0;i<5;i++){
-            s=s+i;
+            s=s+i; // new String object, but fluentWait still holds "s"
             fluentWait.until(st->st.length()>5);
             Thread.sleep(1);
         }
@@ -34,15 +38,13 @@ public class R1_FlunentWait {
         //	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
         //	at selenium.waits.R1_FlunentWait.main(R1_FlunentWait.java:21)
 
-
-
-
-
-
-
     }
 
-
+    /**
+     * Same FluentWait idea with an Integer condition.
+     * NOTE: the wait holds the original Integer 0; bf.apply(j) only computes a
+     * boolean and never feeds j to the wait, so until() times out.
+     */
     @Test
     public void Rough() throws InterruptedException {
     Integer i=0;
@@ -58,8 +60,6 @@ public class R1_FlunentWait {
             bf.apply(j);
         }
 
-
-
         fw.until(bf);// actual call
     }
 }
@@ -68,9 +68,3 @@ public class R1_FlunentWait {
 //public interface Wait<F> {
 //    <T> T until(Function<? super F, T> isTrue);
 //}
-
-
-
-
-
-

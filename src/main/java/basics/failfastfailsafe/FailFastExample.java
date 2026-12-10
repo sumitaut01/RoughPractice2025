@@ -6,6 +6,12 @@ import java.util.*;
 //Fail-Safe iterators work on a copy of the collection, so modifications don’t affect iteration (e.g., CopyOnWriteArrayList, ConcurrentHashMap).
 //
 //Fail-safe iterators are thread-safe but slower because of internal copying.
+/**
+ * Fail-fast demonstration: {@link java.util.ArrayList} and {@link java.util.HashMap}
+ * iterators detect structural modification during iteration and throw
+ * {@link java.util.ConcurrentModificationException} on the next {@code next()} call. Both
+ * loops here are expected to throw, so the program does not reach the end normally.
+ */
 public class FailFastExample {
     public static void main(String[] args) {
         List<String> list = new ArrayList<>();
@@ -24,7 +30,6 @@ public class FailFastExample {
 //    at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1095)
 //    at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1049)
 //    at basics.failfastfailsafe.FailFastExample.main(FailFastExample.java:14)
-
 
         //With maps
         HashMap<String, String> map = new HashMap<>();

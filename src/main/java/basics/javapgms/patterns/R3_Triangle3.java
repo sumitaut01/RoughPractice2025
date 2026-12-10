@@ -1,5 +1,13 @@
 package basics.javapgms.patterns;
 
+/**
+ * Inverted left-aligned triangle: row i prints {@code n - i} stars.
+ * <pre>
+ * ***
+ * **
+ * *
+ * </pre>
+ */
 public class R3_Triangle3 {
 
     public static void main(String[] args) {
@@ -10,7 +18,6 @@ public class R3_Triangle3 {
                 System.out.print("*");
             }
             System.out.println("");
-
 
         }
     }

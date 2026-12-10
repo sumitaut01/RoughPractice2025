@@ -3,7 +3,6 @@ package basics;
 //In Java, String is immutable, which means once a String object is created, it cannot be changed.
 //        Any operation that seems to change a String actually creates a new object.
 
-
 //Why Is String Immutable in Java?
 //        Reason	Benefit
 //        1. Security	Prevents hackers from changing file paths, class names, etc. (used in ClassLoader, File, URL, etc.)
@@ -18,8 +17,6 @@ package basics;
 //        Performance	Slower for changes	Faster for changes
 //        Memory-efficient	✅ If reused (pooling)	Depends
 
-
-
 //String Pool is Part of the Heap
 //        🔹 The String pool (also called the intern pool) is a special area of the heap memory where string literals are stored and reused.
 //        🧠 Explanation
@@ -28,8 +25,14 @@ package basics;
 //        Heap	All objects, including strings
 //        String Pool	A special region within the heap for interned strings
 
+/**
+ * String immutability and the string pool: {@code s1.concat("Raut")} returns a NEW String, so
+ * s1 stays "Sumit". Two literals ("Sagar") share one pooled object, hence {@code ==} is true;
+ * {@code new String("Sagar")} creates a separate heap object, so {@code ==} is false while
+ * {@code equals} (content comparison) is true. The header explains why String is immutable
+ * (security, caching, thread-safety, stable hashing) and how the pool sits inside the heap.
+ */
 public class R_XStringImmutable {
-
 
     public static void main(String[] args) {
         String s1="Sumit";//suit goes into shared string pool
@@ -38,7 +41,6 @@ public class R_XStringImmutable {
         System.out.println(s1.concat("Raut"));//SumitRaut in heap. Raut in SCP
         System.out.println(s1);//Sumit //notice that string s1 did not chnage
 
-
         String a1="Sagar";
         String b1=a1; //sagar in string pool is referred/shared by b1
 
@@ -46,7 +48,6 @@ public class R_XStringImmutable {
 
         String c1=new String("Sagar");
         System.out.println(a1==c1);//false   as c1 a new object on heap
-
 
         System.out.println(a1.equals(c1));//true in string content comparison
 

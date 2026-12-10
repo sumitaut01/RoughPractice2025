@@ -2,8 +2,15 @@ package basics.javapgms.citi_preparation;
 
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * Constructor overloading and {@code this(...)} chaining demo.
+ *
+ * <p>{@code new Constructor_Question(5)} runs the int constructor ("parameter").
+ * {@code new Constructor_Question(5, 6)} first calls {@code this(5)} ("parameter"),
+ * then continues its own body ("parameter with 2 args") - see the expected output
+ * in the comments.
+ */
 public class Constructor_Question {
-
 
     public  Constructor_Question(){
         System.out.println("Default");

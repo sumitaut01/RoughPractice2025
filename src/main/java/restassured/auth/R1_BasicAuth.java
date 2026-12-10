@@ -7,6 +7,13 @@ package restassured.auth;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 
+/**
+ * HTTP Basic auth via {@code auth().basic(user, pass)}.
+ *
+ * <p>Basic auth base64-encodes "user:password" in the Authorization header - it
+ * is encoded, NOT encrypted, so it is only safe over HTTPS. The successful and
+ * failed calls are both shown; the printed output is captured in the comments.
+ */
 public class R1_BasicAuth {
 
     public static void main(String[] args) {
@@ -28,7 +35,6 @@ public class R1_BasicAuth {
         //    "authenticated": true
         //}
         //io.restassured.internal.ValidatableResponseImpl@26a2f7f9
-
 
 //2 Invalid
        Response  response=RestAssured.given().auth().basic("postm", "password")

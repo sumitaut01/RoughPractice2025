@@ -11,11 +11,14 @@ import org.testng.annotations.Test;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Page screenshot saved directly into the source tree (result.jpg).
+ * In a real framework, write screenshots to a target/report folder instead.
+ */
 public class R9Screenshot {
 
     @Test
     public void R9() throws IOException {
-
 
         WebDriver driver=new ChromeDriver();
 
@@ -24,11 +27,7 @@ public class R9Screenshot {
         File file=((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
         FileUtils.copyFile(file, new File("src/main/java/selenium/uielements/result.jpg"));
 
-
         driver.quit();
-
-
-
 
     }
 }

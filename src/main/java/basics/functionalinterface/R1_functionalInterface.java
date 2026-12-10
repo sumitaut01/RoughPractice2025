@@ -1,16 +1,20 @@
 package basics.functionalinterface;
 
+/**
+ * A functional interface has exactly one abstract method, so a lambda can implement it.
+ * {@link run} qualifies implicitly; {@link runAgain} is annotated
+ * {@code @FunctionalInterface} (a second abstract method would fail to compile).
+ * Static and default methods are allowed and do not count toward the single abstract
+ * method.
+ */
 public class R1_functionalInterface {
 
     public static void main(String[] args) {
         run r1=()-> System.out.println("I am running");
         r1.demo();//I am running
 
-
         runAgain.staticMethod(); //static method is accessible directly
         //static allowed
-
-
 
     }
 
@@ -18,7 +22,6 @@ public class R1_functionalInterface {
     interface run{
         void demo();
     }
-
 
     @FunctionalInterface
     interface runAgain{

@@ -1,5 +1,11 @@
 package basics.javapgms;
 
+/**
+ * Find the shortest and longest words in a sentence by comparing lengths.
+ *
+ * <p>Seeds both with the first word, so empty arrays would throw; the input here
+ * is always non-empty.
+ */
 public class R31_SmallandLongWordInString {
 
     public static void main(String[] args) {

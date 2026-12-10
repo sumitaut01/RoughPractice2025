@@ -1,5 +1,9 @@
 package basics.apimanager_model.model;
 
+/**
+ * Plain POJO/DTO for the API layer (id, name, email, age, role) with getters/setters and an
+ * all-args constructor, so Jackson/RestAssured can serialize and deserialize it.
+ */
 public class User {
 
     private int id;

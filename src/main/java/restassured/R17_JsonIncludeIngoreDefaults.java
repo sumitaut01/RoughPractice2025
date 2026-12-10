@@ -4,6 +4,12 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+/**
+ * Jackson {@code @JsonInclude(NON_DEFAULT)} example.
+ *
+ * <p>Fields still holding their default value (0, null, false) are left out of
+ * the JSON. Here only the name is set, so salary and role disappear.
+ */
 public class R17_JsonIncludeIngoreDefaults {
     public static void main(String[] args) throws JsonProcessingException {
         Employee emp=new Employee();
@@ -39,6 +45,3 @@ class Employee{
         this.role = role;
     }
 }
-
-
-

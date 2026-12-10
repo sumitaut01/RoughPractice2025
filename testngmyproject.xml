@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="All Test Suite">
+    <!-- Listener registered for every test in this suite.
+         It prints lifecycle events and adds pass/fail lines to ExtentReports. -->
     <listeners>
         <listener class-name="myproject.listeners.MyProjectListener"></listener>
     </listeners>
+    <!-- parallel="classes" means classes may run in parallel; thread-count=1
+         keeps it sequential. Only the methods listed below are executed,
+         which is why "mvn test" runs just these two tests. -->
     <test verbose="2" preserve-order="true" parallel="classes" thread-count="1"
           name="D:/SeleniumFrameWorks/GitHubSumitraut01/RoughPractice2025/src/test/java/myproject/tests/Test1.java">
         <classes>

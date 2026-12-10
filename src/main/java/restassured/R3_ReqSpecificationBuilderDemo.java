@@ -1,5 +1,10 @@
 package restassured;
 
+/**
+ * Notes-only file: shows three equivalent ways to reuse a RequestSpecification
+ * (direct verb call, {@code given(spec)} and {@code given().spec(spec)}).
+ * Every line is commented out, so this class has no runnable code.
+ */
 public class R3_ReqSpecificationBuilderDemo {
     //
     //                // We can also pass RequestSpecification reference variable in overloaded given() method

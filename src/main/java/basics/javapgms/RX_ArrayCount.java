@@ -1,10 +1,13 @@
 package basics.javapgms;
 
+/**
+ * For each number, check whether all of its digits are the same and print the
+ * digit count when they are (e.g. 777 -> count 3). Single-digit numbers are
+ * skipped.
+ */
 public class RX_ArrayCount {
 
-
     public static void main(String[] args) {
-
 
         int arr[] = {1, 2, 3, 777, 5, 666, 77, 88, 123};
 
@@ -35,4 +38,3 @@ public class RX_ArrayCount {
         }
     }
 }
-

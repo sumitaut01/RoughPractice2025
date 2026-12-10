@@ -7,6 +7,15 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+/**
+ * Read every cell of an .xlsx with POI: open the file, fetch the sheet, then walk rows and
+ * cells. Reads "ReadExcel.xlsx" / sheet "Sheet1".
+ *
+ * <p>NOTE: (1) {@code getLastRowNum()} is the last INDEX, so looping {@code i < totalRows}
+ * skips the final row; use {@code <=}. (2) {@code getStringCellValue()} throws for
+ * numeric cells - use a {@link org.apache.poi.ss.usermodel.DataFormatter} as in
+ * {@link basics.excel.ReadExcel}.
+ */
 public class ExcelReader {
 
     public static void main(String[] args) throws IOException {
@@ -32,7 +41,6 @@ public class ExcelReader {
 
             System.out.println(" ");
 
-
 //totalRows are:3
 //username password active
 //sumit pwd yes
@@ -40,12 +48,6 @@ public class ExcelReader {
 
         }
 
-
-
-
     }
-
-
-
 
 }

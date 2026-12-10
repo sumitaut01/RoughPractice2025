@@ -4,11 +4,18 @@ import org.testng.annotations.Test;
 
 import java.util.Arrays;
 
+/**
+ * Second-largest element in an array, with several attempts.
+ *
+ * <p>The two-pointer style (first/second) works for positive numbers. NOTE:
+ * {@code secondMax()} seeds max with 0, so it breaks on all-negative arrays; and
+ * {@link #Rough140426()} has the classic bug {@code first=a[i]; second=first;}
+ * which sets both to the same value.
+ */
 public class R7_SecondMaxArray {
     public static void main(String[] args) {
 
         secondMax();
-
 
         int a[] = {15, 3, 12, 7};
         int max = Integer.MIN_VALUE;
@@ -24,7 +31,6 @@ public class R7_SecondMaxArray {
         System.out.println(Arrays.toString(a));
         System.out.println(max + " " + sMax);
     }
-
 
     public static void secondMax() {
 
@@ -50,12 +56,10 @@ public class R7_SecondMaxArray {
 
     }
 
-
     @Test
     public void rough() {
         int a[] = {15, 3, 12, 7,99};
         int first = 0, second = 0;
-
 
         for (int i = 0; i < a.length; i++) {
 
@@ -68,12 +72,9 @@ public class R7_SecondMaxArray {
                 }
             }
 
-
         }
         System.out.println(first);
         System.out.println(second);
-
-
 
     }
 
@@ -82,10 +83,10 @@ public class R7_SecondMaxArray {
         int a[] = {15, 3, 12, 7,99};
         int first = 0, second = 0;
 
-
         for(int i=0;i<a.length;i++){
 
           if(a[i]>first){
+              // BUG: second must be set to the OLD first before first changes.
               first=a[i];
               second=first;
           }
@@ -98,7 +99,6 @@ public class R7_SecondMaxArray {
         System.out.println(first);
         System.out.println(second);
     }
-
 
     @Test
     public void rough290426(){
@@ -125,8 +125,6 @@ public class R7_SecondMaxArray {
 
     }
 
-
-
     @Test
     public void Rough120826(){
         int a[] = {15, 3, 12, 7,99};
@@ -144,8 +142,5 @@ public class R7_SecondMaxArray {
 
         System.out.println(first +" "+second);
 
-
     }
 }
-
-

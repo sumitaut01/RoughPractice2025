@@ -10,6 +10,17 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * Amazon search + window-handle practice.
+ *
+ * <p>{@link #method1()} waits for the search box and result cards, then prints
+ * non-sponsored result titles. {@link #Windows()} tries to switch to a child
+ * window.
+ *
+ * <p>NOTE: the forEach in method1 ({@code a -> a.isDisplayed()}) ignores its
+ * result; and Windows() never opens a child window, so {@code sChild} stays ""
+ * and switchTo("") fails.
+ */
 public class Rough01 {
     @Test
     public void method1() {
@@ -47,8 +58,6 @@ public class Rough01 {
         driver.quit();
     }
 
-
-
     @Test
     public void Windows(){
 
@@ -81,8 +90,6 @@ public class Rough01 {
 //            break;
 //        }
 
-
-
         for(String s:driver.getWindowHandles()){
 
             if(!s.equalsIgnoreCase(sParent)){
@@ -96,8 +103,4 @@ public class Rough01 {
         System.out.println(driver.getTitle());
     }
 
-
 }
-
-
-

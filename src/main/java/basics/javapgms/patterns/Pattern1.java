@@ -8,7 +8,17 @@ package basics.javapgms.patterns;
  * 1 2 3 4 5
  */
 
-public class Pattern1 
+/**
+ * Right-angled number triangle: row i prints 1..i.
+ * <pre>
+ * 1
+ * 1 2
+ * 1 2 3
+ * 1 2 3 4
+ * 1 2 3 4 5
+ * </pre>
+ */
+public class Pattern1
 {
     public static void main( String[] args )
     {

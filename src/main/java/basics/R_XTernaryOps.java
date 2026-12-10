@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Ternary (conditional) operator: {@code cond ? a : b}. Shows a simple boolean case, a nested
+ * ternary classifying a number as positive/negative/zero, and a chain that maps an environment
+ * name to its value (the last branch handles unknown). Nested ternaries are concise but
+ * hurt readability quickly - prefer if/else or switch for more than two levels.
+ */
 public class R_XTernaryOps {
 
     public static void main(String[] args) {

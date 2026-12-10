@@ -10,6 +10,12 @@ import io.restassured.specification.RequestSpecification;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static io.restassured.RestAssured.config;
 
+/**
+ * RestAssuredConfig example: change the underlying HTTP client settings.
+ *
+ * <p>Here a 5 second connection timeout is set. Other things you can configure
+ * are logging, encoder/decoder behaviour, JSON/XML parsing and SSL.
+ */
 public class R13_RestConfiigDemo {
 //What is RestAssuredConfig?
 //RestAssuredConfig is a configuration object that lets you customize behaviors like:
@@ -30,12 +36,12 @@ public class R13_RestConfiigDemo {
                         .withStatus(200)
                         .withBody("{ \"id\": 1, \"name\": \"Sumit\" }")));
 
-
-
         RequestSpecification request= RestAssured.given();
         request.baseUri("http://localhost:8089/");
+        // NOTE: trailing space in the path (likely a typo).
         request.basePath("/api/user/1 ");
         request.accept(ContentType.JSON);
+        // Build a config with a 5s connection timeout, then attach it to this request.
         config = RestAssuredConfig.config()
                 .httpClient(HttpClientConfig.httpClientConfig()
                         .setParam("http.connection.timeout", 5000));
@@ -43,10 +49,7 @@ public class R13_RestConfiigDemo {
 
         request.get();
 
-//
-
-
-
+// NOTE: the WireMock server is never stopped in this example.
 
     }
 }

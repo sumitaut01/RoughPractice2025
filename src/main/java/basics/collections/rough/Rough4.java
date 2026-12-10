@@ -7,6 +7,13 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * HashMap vs. HashSet recap: a repeated key overwrites the value, and a repeated Set
+ * element is ignored. Loops via entrySet, keySet, for-each and stream.
+ *
+ * <p>NOTE: {@code hm.put("name","sumit")} stores {@code "sumit"}; the "old value"
+ * comment refers to the value that {@code put} RETURNS (the previous one).
+ */
 public class Rough4 {
 
     @Test
@@ -24,7 +31,6 @@ public class Rough4 {
             System.out.println(hm.get(s));
         }
     }
-
 
     @Test
     public void Hashset() {
@@ -50,4 +56,3 @@ public class Rough4 {
         hs.stream().forEach(s-> System.out.println(s));
     }
     }
-

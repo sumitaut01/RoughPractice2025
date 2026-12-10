@@ -16,10 +16,22 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
-
 /**
  * @author Yadagiri Reddy
  * How to find Broken Links using Selenium WebDriver?
+ */
+/**
+ * Broken-link checker with two implementations:
+ * <ul>
+ *   <li>{@code main} - raw {@link HttpURLConnection} per link,</li>
+ *   <li>{@link #validateAllLinksOnPage()} - Rest Assured HEAD requests with a
+ *       SoftAssert so every failure is collected.</li>
+ * </ul>
+ *
+ * <p>NOTE: {@code main} builds a proxy pointing at host "hostname":80, which does
+ * not exist, so every connection fails. Use {@code Proxy.NO_PROXY} instead. Also
+ * {@code href} can be null (or mailto:/javascript:), the source of most
+ * MalformedURLExceptions in this pattern.
  */
 public class BrokenLinks {
 	public static void main(String[] args) throws Exception {
@@ -33,7 +45,8 @@ public class BrokenLinks {
 		System.out.println(links.size());
 
 		for (WebElement link : links) {
-			String linkURL = link.getAttribute("href");	
+			String linkURL = link.getAttribute("href");
+			// BUG: "hostname" is not a real proxy host - use Proxy.NO_PROXY.
 			Proxy proxy = new Proxy(java.net.Proxy.Type.HTTP, new InetSocketAddress("hostname", 80));
 			URL url = new URL(linkURL);
 			URLConnection urlConnection = url.openConnection(proxy);
@@ -47,18 +60,16 @@ public class BrokenLinks {
 //				System.out.println(linkURL + " - " + httpURLConnection.getResponseMessage());
 //			else
 //				System.err.println(linkURL + " - " + httpURLConnection.getResponseCode() + " - " + httpURLConnection.getResponseMessage());
-			
+
 			httpURLConnection.disconnect();
 		}
 
 		driver.quit();
-		
+
 		for (String brokenLinkUrl : brokenlinkUrls) {
 			System.err.println(brokenLinkUrl);
 		}
 	}
-
-
 
 	@Test
 	public void validateAllLinksOnPage() {

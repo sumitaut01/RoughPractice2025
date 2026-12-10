@@ -1,8 +1,5 @@
 package basics.multithreading;
 
-
-
-
 class Counter3 {
     int count = 0;
 
@@ -13,6 +10,12 @@ class Counter3 {
     }
 }
 
+/**
+ * Same fix as {@link R_4RaceSolvedSyn}, but synchronizing only a critical section
+ * ({@code synchronized (this)}) instead of the whole method. This keeps the lock on the
+ * shared {@link Counter3} instance while allowing non-critical code (if any) to run
+ * outside the lock.
+ */
 public class R_SyncBlock {
     public static void main(String[] args) throws InterruptedException {
         Counter3 counter = new Counter3();
@@ -45,4 +48,3 @@ public class R_SyncBlock {
     //
     //Other parts of the method don’t need locking
 }
-

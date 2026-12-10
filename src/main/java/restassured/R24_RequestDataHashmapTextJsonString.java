@@ -10,6 +10,10 @@ import lombok.Setter;
 
 import java.util.HashMap;
 
+/**
+ * Three ways to send a request body: HashMap, raw JSON string and a POJO.
+ * All three hit fakestoreapi.com/users and print the generated id.
+ */
 public class R24_RequestDataHashmapTextJsonString {
 
     public static void main(String[] args) {
@@ -29,7 +33,7 @@ public class R24_RequestDataHashmapTextJsonString {
                   "email": "string",
                   "password": "string"
                 }
-                                
+
                 """;
         postUserWithString(st);//{"id":11}
 
@@ -41,13 +45,12 @@ public class R24_RequestDataHashmapTextJsonString {
         userdata.setEmail("s@s.com");
         postUserWithUserObject(userdata);
 
-
     }
-
 
     public static void postUserWithHashMap(HashMap<String, String> hm) {
 
-        //curl -X POST 'https://fakestoreapi.com/users' -H 'Content-Type: application/json' -d '{"username": "john_doe", "email": "john@example.com", "password": "pass123"}'
+        // Rest Assured serializes the Map to JSON automatically.
+        // curl -X POST 'https://fakestoreapi.com/users' -H 'Content-Type: application/json' -d '{"username": "john_doe", "email": "john@example.com", "password": "pass123"}'
         Response response = RestAssured.given().contentType(ContentType.JSON)
                 .baseUri("https://fakestoreapi.com")
                 .body(hm)
@@ -55,7 +58,6 @@ public class R24_RequestDataHashmapTextJsonString {
         System.out.println(response.asString());//{"id":1}
 
     }
-
 
     public static void postUserWithString(String st) {
         //curl -X POST 'https://fakestoreapi.com/users' -H 'Content-Type: application/json' -d '{"username": "john_doe", "email": "john@example.com", "password": "pass123"}'
@@ -65,7 +67,6 @@ public class R24_RequestDataHashmapTextJsonString {
         System.out.println(response.asString());//{"id":11}
 
     }
-
 
     public static void postUserWithUserObject(Userdata userData) {
         //curl -X POST 'https://fakestoreapi.com/users' -H 'Content-Type: application/json' -d '{"username": "john_doe", "email": "john@example.com", "password": "pass123"}'
@@ -77,7 +78,6 @@ public class R24_RequestDataHashmapTextJsonString {
     }
 }
 
-
     @AllArgsConstructor
     @NoArgsConstructor
     @Getter
@@ -88,5 +88,3 @@ public class R24_RequestDataHashmapTextJsonString {
         String    email;
         String     password;
     }
-
-

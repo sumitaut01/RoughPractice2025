@@ -2,6 +2,11 @@ package basics;
 import java.util.EnumMap;
 import java.util.Map;
 
+/**
+ * {@link java.util.EnumMap}: a map specialized for enum keys - compact (backed by an array)
+ * and fast, and it preserves enum declaration order when iterated. The enum class must be
+ * passed to the constructor: {@code new EnumMap<>(UserRole.class)}.
+ */
 public class R_XEnumMapExample {
 
     enum UserRole {

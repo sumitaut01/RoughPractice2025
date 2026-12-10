@@ -6,8 +6,13 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * NIO line reading: {@code Files.lines(path)} returns a lazy {@code Stream<String>} that
+ * is collected into a List here. {@code data.txt} must exist under
+ * src/main/java/basics/filehandling/filesdotlines. (The stream should ideally be closed;
+ * try-with-resources would do that.)
+ */
 public class FilesLinesDemo {
-
 
     public static void main(String[] args) throws IOException {
 

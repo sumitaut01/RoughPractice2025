@@ -8,6 +8,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * Soft vs hard assertions.
+ *
+ * <p>A {@link SoftAssert} records failures and keeps going; {@code assertAll()}
+ * at the end is what actually reports them. Without it, failing soft asserts
+ * are silently ignored. {@link Assert} (used in {@link #RoughAssert()}) is a
+ * hard assert that stops the test at the first failure.
+ */
 public class R1_SoftAssert {
     @Test
     public void SADemo() {
@@ -27,7 +35,6 @@ public class R1_SoftAssert {
         //	expected [4] but found [1]
     }
 
-
     @Test
     public void SADemo_NoAssertAll() {
 
@@ -39,7 +46,6 @@ public class R1_SoftAssert {
 
         //Total tests run: 1, Passes: 1, Failures: 0, Skips: 0
     }
-
 
     @Test
     public void RoughAssert() {
@@ -56,6 +62,8 @@ public class R1_SoftAssert {
         hm2.put("Amit", 40);
 
         Assert.assertEquals(hm, hm2); //passes. order changed still
+        // Lists are order-sensitive, so the same elements in a different order
+        // fail - unlike maps.
         List<Integer> l1 = new ArrayList<>();
         List<Integer> l2 = new ArrayList<>();
         l1.add(1);

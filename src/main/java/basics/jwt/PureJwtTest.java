@@ -16,6 +16,12 @@ import org.testng.annotations.Test;
  *   javac -cp testng.jar PureJwt.java PureJwtTest.java
  *   java -cp .:testng.jar org.testng.TestNG -testclass PureJwtTest
  */
+/**
+ * TestNG suite for {@link PureJwt}: asserts a fresh token has three dot-separated parts,
+ * verification succeeds with the right secret and throws with the wrong one, the payload
+ * can be decoded without the secret, a tampered payload is rejected, and a malformed token
+ * raises IllegalArgumentException.
+ */
 public class PureJwtTest {
 
     private static final String SECRET = "my-super-secret-key-change-me";

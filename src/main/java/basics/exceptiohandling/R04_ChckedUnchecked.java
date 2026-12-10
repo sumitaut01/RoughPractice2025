@@ -13,7 +13,6 @@ package basics.exceptiohandling;
 //        │     ├── ArithmeticException
 //        └── IOException, SQLException, etc.  ← Checked
 
-
 //1. Checked Exceptions
 //        These are checked at compile time — the compiler forces you to either catch them or declare them.
 //
@@ -30,5 +29,10 @@ package basics.exceptiohandling;
 //        Catch it with try-catch
 //        Or declare with throws
 //        🚫 Compile-time error!
+/**
+ * Notes-only: checked exceptions (subclasses of Exception, excluding
+ * RuntimeException) must be caught or declared; unchecked ones (subclasses of
+ * RuntimeException) are optional to handle. Includes the Throwable hierarchy.
+ */
 public class R04_ChckedUnchecked {
 }

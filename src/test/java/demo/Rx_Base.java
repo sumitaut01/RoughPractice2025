@@ -2,6 +2,15 @@ package demo;
 
 import org.testng.annotations.*;
 
+/**
+ * TestNG lifecycle callback base class: prints from every configuration annotation
+ * (@BeforeSuite/@AfterSuite, @BeforeTest/@AfterTest, @BeforeGroups/@AfterGroups,
+ * @BeforeClass/@AfterClass, @BeforeMethod) so subclasses reveal the execution order.
+ *
+ * <p>Ordering: Suite -> Test -> Class -> Method, and parent configs run before child
+ * ones. NOTE: there is no @AfterMethod here, so the method-level teardown is not
+ * demonstrated; subclasses add their own.
+ */
 public class Rx_Base {
 
     @BeforeSuite
@@ -15,19 +24,16 @@ public class Rx_Base {
         System.out.println("From Rx_Base  @AfterSuite" );
     }
 
-
     @BeforeGroups
     public void BeforeGroups(){
         System.out.println("From Rx_Base  @BeforeGroups" );
     }
-
 
     @AfterGroups
     public void AfterGroups(){
         System.out.println("From Rx_Base  @AfterGroups" );
 
     }
-
 
     @BeforeTest
     public void beforeTest(){

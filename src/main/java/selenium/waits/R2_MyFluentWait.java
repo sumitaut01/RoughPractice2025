@@ -7,6 +7,13 @@ import org.openqa.selenium.support.ui.FluentWait;
 
 import java.time.Duration;
 
+/**
+ * FluentWait example: wait until the page title becomes "something".
+ *
+ * <p>{@link FluentWait} is the most configurable wait. You control the total
+ * timeout, how often Selenium re-checks, and which exceptions to ignore.
+ * {@code WebDriverWait} is simply a FluentWait with common defaults.
+ */
 public class R2_MyFluentWait {
 
     public static void main(String[] args) {
@@ -21,6 +28,7 @@ public class R2_MyFluentWait {
 
 
         //Calling
+        // until() runs the lambda repeatedly until it returns true or the timeout expires.
         wait.until(d -> d.getTitle().equals("something"));
 
 

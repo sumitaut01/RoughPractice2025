@@ -1,5 +1,15 @@
 package basics.designpattern.singleton;
+
+/**
+ * Singleton demo: only one instance of this class can ever be created.
+ *
+ * <p>Two working approaches are shown: a synchronized lazy getter and
+ * double-checked locking. The comments below compare eager initialization and
+ * the enum approach.
+ */
 public class R1_SingleTonDemo {
+    // For true double-checked locking this field should be volatile, so other
+    // threads see the fully constructed instance.
     private static R1_SingleTonDemo singleTonDemo;
     private R1_SingleTonDemo() {
     }
@@ -15,6 +25,7 @@ public class R1_SingleTonDemo {
     }
     //
     //Option 2: Double-checked locking (better)
+    // First check avoids synchronization; second check stops a race creating two objects.
     public static R1_SingleTonDemo getSingleTonDemo_DoubleChecked() {
         if (singleTonDemo == null) {
             synchronized (R1_SingleTonDemo.class) {
@@ -28,7 +39,6 @@ public class R1_SingleTonDemo {
 //✅ Thread-safe
 //✅ Lazy initialization
 //✅ Efficient
-
 
     //Option 3: Eager initialization (simplest)
     //public class SingleTonDemo {

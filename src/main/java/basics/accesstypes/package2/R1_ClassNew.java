@@ -2,6 +2,11 @@ package basics.accesstypes.package2;
 
 import basics.accesstypes.package1.R1_Class;
 
+/**
+ * Cross-package access from package2: reads the {@code public} field {@code data} of
+ * {@link R1_Class}, but cannot read the default-access {@code data2} (the compiler error is
+ * in the comment). Shows that package-private members are invisible across packages.
+ */
 public class R1_ClassNew {
     public static void main(String[] args) {
 

@@ -1,5 +1,13 @@
 package basics.javapgms.patterns;
 
+/**
+ * Left-aligned right triangle of stars: row i prints i+1 stars.
+ * <pre>
+ * *
+ * **
+ * ***
+ * </pre>
+ */
 public class R2_Triabgle1 {
 
     public static void main(String[] args) {
@@ -8,10 +16,8 @@ public class R2_Triabgle1 {
 
                 System.out.print("*");
 
-
             }
             System.out.println("");
-
 
         }
     }

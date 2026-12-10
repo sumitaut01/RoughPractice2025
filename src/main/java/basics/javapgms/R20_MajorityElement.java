@@ -1,6 +1,12 @@
 package basics.javapgms;
 import java.util.HashMap;
 
+/**
+ * Majority element: the value that appears more than n/2 times.
+ *
+ * <p>Count occurrences in a HashMap, then look for a count above n/2.
+ * O(n) time, O(n) space. (Boyer-Moore voting would do it in O(1) space.)
+ */
 public class R20_MajorityElement {
     public static void main(String[] args) {
 
@@ -9,9 +15,9 @@ public class R20_MajorityElement {
         HashMap<Integer, Integer> hm = new HashMap<>();
 
         for (int num : arr) {
+            // getOrDefault keeps the counting idiom short (no null check).
             hm.put(num, hm.getOrDefault(num, 0) + 1);
         }
-
 
         int majorityCount = arr.length / 2;
         boolean found = false;

@@ -2,6 +2,13 @@ package basics.collections.map;
 
 import java.util.Hashtable;
 
+/**
+ * {@link Hashtable}: a legacy, synchronized (thread-safe but slower) Map. Its keys
+ * and values may not be null - a null put throws NullPointerException.
+ *
+ * <p>The two {@code put} calls with nulls are deliberate; the expected stack trace
+ * is in the comment. Prefer {@code ConcurrentHashMap} in new code.
+ */
 public class HashtableDemo {
     //Legacy
     //Thread Safe hence slow.
@@ -31,8 +38,5 @@ public class HashtableDemo {
         //Maps the specified key to the specified value in this hashtable. Neither the key nor the value can be null.
         //The value can be retrieved by calling the get method with a key that is equal to the original key.
     }
-
-
-
 
 }

@@ -1,5 +1,10 @@
 package basics.javapgms;
 
+/**
+ * Last non-repeating character using a fixed ASCII frequency array (int[256]).
+ * Faster and allocation-free compared with a HashMap, but only works for the
+ * ASCII range.
+ */
 public class LastNonRepeatingCharArray {
     public static void main(String[] args) {
         String str = "swiss";

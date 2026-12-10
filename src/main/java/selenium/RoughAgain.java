@@ -15,8 +15,15 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.Set;
 
+/**
+ * End-to-end practice on testautomationpractice.blogspot.com: textbox, new tab,
+ * Select dropdown, drag-and-drop and a screenshot.
+ *
+ * <p>NOTE: {@link ChromeOptions} is built with a NORMAL page-load strategy but
+ * the driver is created as {@code new ChromeDriver()} without passing the
+ * options, so it has no effect.
+ */
 public class RoughAgain {
-
 
    String url="https://testautomationpractice.blogspot.com/";
 
@@ -24,11 +31,10 @@ public class RoughAgain {
     public void Test() throws InterruptedException, IOException {
         ChromeOptions options=new ChromeOptions();
         options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+        // BUG: options is not passed to the driver (should be new ChromeDriver(options)).
         WebDriver driver=new ChromeDriver();
         WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
         driver.get(url);
-
-
 
         String sParent=driver.getWindowHandle();
         By txtboxName= By.id("name");
@@ -54,20 +60,15 @@ public class RoughAgain {
         driver.switchTo().window(sChild);
         System.out.println(driver.getTitle());
 
-
        driver.close();
 
         driver.switchTo().window(sParent);
         System.out.println(driver.getTitle());
 
-
-
-
         //select
         By sel=By.id("country");
         WebElement select=driver.findElement(sel);
         Select sx=new Select(select);
-
 
         sx.selectByIndex(0);
         Thread.sleep(2000);
@@ -77,12 +78,10 @@ public class RoughAgain {
 
         sx.selectByValue("usa");
 
-
         //Actions
         Actions actions=new Actions(driver);
         WebElement xpathDragFrom=driver.findElement(By.id("draggable"));
         WebElement xpathDragTo=driver.findElement(By.id("droppable"));
-
 
         actions.moveToElement(xpathDragFrom).build().perform();
         actions.dragAndDrop(xpathDragFrom,xpathDragTo).build().perform();
@@ -91,22 +90,12 @@ public class RoughAgain {
 
         JavaScriptExecutor jsx= (JavaScriptExecutor)driver;
 
-
-
         //
         //driver.switchTo().alert().accept();
-
-
-
-
-
-
-
 
         driver.quit();
 
     }
-
 
     @Test
     public void WaitDemo(){

@@ -1,3 +1,6 @@
+// Fully commented-out example: print a page to PDF with PrintsPage.print().
+// Uncomment the class after removing the leading "//" from every line.
+//
 //package selenium.misc;
 //import org.openqa.selenium.PrintsPage;
 //import org.openqa.selenium.chrome.ChromeDriver;

@@ -6,25 +6,28 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+/**
+ * How Jackson treats a {@code transient} field.
+ *
+ * <p>By default {@code transient} makes Jackson skip the field entirely (it is
+ * not serialized), so {@code {"name":"sumit"}} is printed. The other dummy classes
+ * show the same idea combined with Lombok {@code @ToString} / explicit
+ * toString(): those only affect {@code System.out.println(d)} of the object, not
+ * the JSON produced by {@link ObjectMapper}.
+ */
 public class R1_WithTransient {
-
-
-
 
     public static void main(String[] args) throws JsonProcessingException {
 
-
         Dummy d1=new Dummy("sumit", 200);
         String d1s= new ObjectMapper().writeValueAsString(d1);
-        System.out.println(d1s);//{"name":"sumit"}  Objectmapper respects transiet field by default //   public transient int salry;
+        System.out.println(d1s);//{"name":"sumit"}  transient salary is omitted by Jackson
 
         System.out.println("--Separator-----");
-
 
         DummyWithToString d2=new DummyWithToString("sumit", 200);
         String d2s= new ObjectMapper().writeValueAsString(d2);
         System.out.println(d2s);//
-
 
         System.out.println("--Separator-----");
 
@@ -38,8 +41,6 @@ public class R1_WithTransient {
 
 }
 
-
-
 //class 1
 class Dummy {
     public String name;
@@ -52,8 +53,6 @@ class Dummy {
     }
 
 }
-
-
 
 //class 2
 class DummyWithToString{
@@ -73,7 +72,6 @@ class DummyWithToString{
     }
 }
 
-
 //3 //class 3
 @AllArgsConstructor
 @NoArgsConstructor
@@ -84,4 +82,3 @@ class DummyWithToStringLombok {
     public transient int salry;
 
 }
-

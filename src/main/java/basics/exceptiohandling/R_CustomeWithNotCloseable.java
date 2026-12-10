@@ -1,5 +1,10 @@
 package basics.exceptiohandling;
 
+/**
+ * Shows why a custom class cannot be used in try-with-resources unless it implements
+ * {@link AutoCloseable}/{@link java.io.Closeable}. The commented try block would not
+ * compile because {@link MyException} does not implement AutoCloseable.
+ */
 public class R_CustomeWithNotCloseable {
 
     public static void main(String[] args) {

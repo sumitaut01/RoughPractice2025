@@ -6,6 +6,10 @@ import io.restassured.path.xml.XmlPath;
 import io.restassured.response.Response;
 import org.testng.annotations.Test;
 
+/**
+ * Skeleton for an XML/SOAP POST: the request builder has empty URI and body
+ * placeholders. See {@code soapproject.R1_Soap} for a working example.
+ */
 public class XmlRequest {
 
 //https://ecs.syr.edu/faculty/fawcett/handouts/cse686/code/calcWebService/Calc.asmx
@@ -20,10 +24,7 @@ public class XmlRequest {
                 .body("")
                 .post();
 
-
        XmlPath xmlPath=response.xmlPath();
-
-
 
     }
 }

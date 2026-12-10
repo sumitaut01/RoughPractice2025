@@ -9,7 +9,15 @@ package basics.equalshashcodetostring;
 //Multiply result by 31 and add the field’s contribution.
 //End with a single integer.
 
-
+/**
+ * Hand-written {@code hashCode()} following the classic recipe: start at a prime seed
+ * (17), then for each field do {@code result = 31*result + fieldHash}. Equal objects yield
+ * equal hashes; here two identical Dummy instances print the same (possibly negative)
+ * value. The notes explain why a negative hashCode is valid and fine for HashMap/HashSet.
+ *
+ * <p>NOTE: {@code someValue} is a field but is NOT included in hashCode - add it to keep
+ * the equals/hashCode contract consistent.
+ */
 public class R_ZOwnHashcode {
 
     public static void main(String[] args) {
@@ -37,7 +45,6 @@ public class R_ZOwnHashcode {
         //So whether your hashCode is 12345 or -98765, HashMap works fine.
     }
 }
-
 
 class Dummy {
     String firsName;

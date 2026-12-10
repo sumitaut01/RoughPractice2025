@@ -5,6 +5,25 @@ import org.testng.annotations.Test;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Large TestNG scratchpad of classic interview programs: string reverse, first/
+ * last non-repeated char, duplicate detection, max-occurring char, anagrams,
+ * palindrome, word/char reverse, permutations, array helpers, factorial, primes,
+ * Pascal's triangle, missing number in a range, and stream filters.
+ *
+ * <p>Every test is independent and prints its expected result in comments. Several
+ * methods are intentionally unfinished (empty bodies). Known BUGS to be aware of
+ * when reading:
+ * <ul>
+ *   <li>{@link #palindrome()} compares {@code str} with itself (should be {@code sb}).</li>
+ *   <li>{@link #PrimeCheck()} prints both "prime"/"not prime" for each divisor
+ *       instead of returning once.</li>
+ *   <li>{@link #PrimeNumbersinRange()} is inverted - it prints "prime" on a
+ *       divisor and returns.</li>
+ *   <li>{@link #FirstNonRepeated()} counts are case-insensitive but the result
+ *       prints the original char.</li>
+ * </ul>
+ */
 public class R_1 {
 
     public static String printDuplicateChar(String str) {
@@ -91,7 +110,6 @@ public class R_1 {
         3. Write a program to print last non-repeated character from given String?
         Ex: Software Services Output: c
 
-
  */
         String str = "Software Services";
 
@@ -173,7 +191,6 @@ Ex: Programming Output: r, g, m
             }
         }
 
-
     }
 
     //there is flaw in double loop
@@ -206,7 +223,6 @@ public class
 
                 Ex: aaaaabbcddddd Output: a
 
-
  */
 
         String str = "aaaaabbcddddd";
@@ -233,7 +249,6 @@ public class
 
     }
 
-
     //easy
     @Test
     public void removeChar() {
@@ -245,7 +260,6 @@ Remove character: a
 Output: ncre Softwre
          */
     }
-
 
     @Test
     public void containsDigit() {
@@ -263,7 +277,6 @@ Output: ncre Softwre
 
         String str2 = "nas$";
         System.out.println(str2.matches(".*\\d.*"));//false
-
 
         for (int i = 0; i < str.length(); i++) {
 
@@ -284,10 +297,8 @@ Number found
 
     }
 
-
     @Test
     public void containsSpacialChar() {
-
 
         //'0'  '9'
         //'a'  'z'
@@ -298,9 +309,7 @@ Number found
         System.out.println(str.matches(".*[^a-zA-Z0-9].*"));//true
         System.out.println(str2.matches(".*[^a-zA-Z0-9].*"));//false
 
-
     }
-
 
     @Test
     public void isVowelsPResent() {
@@ -310,7 +319,6 @@ Number found
 Ex: nacre123
 Output: Given String Contains vowels
          */
-
 
         String str = "nacre123";
 
@@ -322,7 +330,6 @@ Output: Given String Contains vowels
             }
         }
     }
-
 
     @Test
     public void countAllTypes() {
@@ -339,17 +346,13 @@ Digits are 3
         int spclCharCount = 0;
         int alphacount = 0;
 
-
         //'a'  'z'
         //'0'  '
-
 
         //Character.isDigit()
         //Character.isLetter()
 
-
     }
-
 
     @Test
     public void CapitalSmall() {
@@ -361,7 +364,6 @@ same loigc
          */
     }
 
-
     @Test
     public void consonants() {
 //        15. Write a program to count the consonants and vowels from the given String?
@@ -371,13 +373,11 @@ same loigc
 
     }
 
-
     @Test
     public void percentagechars() {
         //16. Write a program to find the percentages of characters, Digits and Special characters from the given String?
 
     }
-
 
     //Revisit
     @Test
@@ -414,9 +414,7 @@ After Sorting
 [a, a, h, i, n, s, v]
          */
 
-
     }
-
 
     @Test
     public void anagramCheck() {
@@ -453,7 +451,6 @@ Output: Two Strings are anagrams
 
     }
 
-
     @Test
     public void CountParticular() {
     /*
@@ -464,9 +461,7 @@ Output: given character a occurrence is 2 times
         String str1 = " Today is Monday";
         //simple loop +count
 
-
     }
-
 
     @Test
     public void replacepaerticular() {
@@ -483,7 +478,6 @@ Th#s #s g##l
          */
     }
 
-
     @Test
     public void palindromeCheck() {
 
@@ -493,7 +487,6 @@ Th#s #s g##l
 madam
 It's Palindrome!
          */
-
 
         String str = "madam";
 
@@ -518,7 +511,6 @@ Ex: "Java is best programming language"
 Output "language programming best is Java".
          */
 
-
         String str1 = "Java is best programming language";
 
         for (int i = str1.split(" ").length - 1; i >= 0; i--) {
@@ -528,7 +520,6 @@ Output "language programming best is Java".
 
     }
 
-
     @Test
     public void reverseonplace() {
         /*
@@ -536,7 +527,6 @@ Output "language programming best is Java".
 Ex: "Today is Monday"
 Output: yadoT si yadnoM
          */
-
 
         String str = "Today is Monday";
         String[] arrStr = str.split(" ");
@@ -548,7 +538,6 @@ Output: yadoT si yadnoM
         }
         //yadoT si yadnoM
     }
-
 
     @Test
     public void swapFL() {
@@ -575,9 +564,7 @@ input:- NacrE Output:-EacrN
 
         System.out.println(ans);//EacrN
 
-
     }
-
 
     @Test
     public void removeDuplicates() {
@@ -596,7 +583,6 @@ Aabcdef
         System.out.println(fin);//Aabcdef
     }
 
-
     @Test
     public void array2nd() {
 /*
@@ -609,13 +595,11 @@ Aabcdef
     @Test
     public void permutation() {
 
-
         /*
         write a program of permutation.
         input:- "abc"
 output:-abc,acb,bac,bca,cab,cba
          */
-
 
         String str="abc";
         String ans="";
@@ -629,7 +613,6 @@ bca
 cab
 cba
          */
-
 
     }
 
@@ -646,7 +629,6 @@ cba
 
     }
 
-
     @Test
     public void clockwise() {
        /*
@@ -657,9 +639,7 @@ Input clockwise Output:
         7 8 9 9 6 3
         */
 
-
     }
-
 
     @Test
     public void antiClickwise() {
@@ -670,7 +650,6 @@ Input clockwise Output:
 //        4 5 6 2 5 8
 //        7 8 9 1 4 7
     }
-
 
     @Test
     public void sortArray() {
@@ -690,11 +669,12 @@ arr[0] arr [0]
 
     }
 
-
     //SDet SET
 
     @Test
     public void palindrome() {
+        // BUG: compares str to itself, so this is always "palindrome".
+        // Should be str.equalsIgnoreCase(sb.toString()).
         String str = "madam";
         StringBuffer sb = new StringBuffer(str).reverse();
 
@@ -706,13 +686,10 @@ arr[0] arr [0]
 
     }
 
-
     @Test
     public void Fibonacci() {
 
-
     }
-
 
     @Test
     public void fact() {
@@ -726,7 +703,6 @@ arr[0] arr [0]
             return n * Factorial(n - 1);
         }
     }
-
 
     @Test
     public void PrimeCheck() {
@@ -742,7 +718,6 @@ arr[0] arr [0]
         }
     }
 
-
     @Test
     public void ArraysSort() {
 
@@ -755,16 +730,13 @@ arr[0] arr [0]
         Arrays.sort(arr, Comparator.reverseOrder());
         System.out.println(Arrays.toString(arr));//[6, 5, 1, 0]
 
-
         Arrays.sort(arr, (a, b) -> a.compareTo(b));
         System.out.println(Arrays.toString(arr));//[0, 1, 5, 6]
 
         Arrays.sort(arr, (a, b) -> -a.compareTo(b));
         System.out.println(Arrays.toString(arr));//[6, 5, 1, 0]
 
-
     }
-
 
     @Test
     public void MergeArrays() {
@@ -796,9 +768,7 @@ arr[0] arr [0]
     public void RemoveDuplicates() {
         //hashset
 
-
     }
-
 
     @Test
     public void ArmStrong() {
@@ -819,16 +789,13 @@ arr[0] arr [0]
     @Test
     public void NumReverse() {
 
-
     }
 
     //revist
     @Test
     public void GCD() {
 
-
     }
-
 
     @Test
     public void PrimeNumbersinRange() {
@@ -859,7 +826,6 @@ arr[0] arr [0]
         a = a - b;  // 40-10;
     }
 
-
     //Revisit
     /*
              1
@@ -882,7 +848,6 @@ arr[0] arr [0]
             System.out.println();
         }
     }
-
 
     //DecimalToBinary
     @Test
@@ -941,16 +906,12 @@ arr[0] arr [0]
     @Test
     public void bubbleSort(){
 
-
     }
-
 
     @Test
     public void LinerSort(){
 
-
     }
-
 
     @Test
     public void missingNumber(){
@@ -964,19 +925,11 @@ arr[0] arr [0]
         System.out.println("Missing Number = " + (expectedSum - actualSum));//3
     }
 
-
     @Test
     public void longest_sub_withoutrepeating(){
 
         //Java program to find the longest without repeating characters
         String s1 = "abcabcbb"; // Expected: "abc", length 3
-
-
-
-
-
-
-
 
     }
 
@@ -988,10 +941,3 @@ arr[0] arr [0]
         System.out.println(hm.entrySet().stream().filter(entry->entry.getValue()==1).map(entry->entry.getKey()).findFirst().orElse(null));
     }
         }
-
-
-
-
-
-
-

@@ -9,11 +9,17 @@ import java.util.List;
 //regex case insen
 //nested
 
-
-
+/**
+ * Advanced JsonPath/GPath filters over one static JSON document: {@code any},
+ * {@code every}, {@code find}, {@code findAll}, case-insensitive matching and
+ * access to nested arrays/objects.
+ *
+ * <p>The JSON is a string constant rather than a live response, so the examples
+ * are deterministic and need no network.
+ */
 public class JsonPathAdvanced {
 
-    static String resp = """                        
+    static String resp = """
             {
               "status": "SUCCESS",
               "timestamp": "2025-01-15T10:45:30Z",
@@ -64,14 +70,12 @@ public class JsonPathAdvanced {
                 ]
               },
               "errors": []
-            }                                                                      
+            }
             """;
-
 
     public static JsonPath getJsonPathResponse() {
         return JsonPath.from(resp);
     }
-
 
     @Test
     public void Any() {
@@ -89,7 +93,6 @@ public class JsonPathAdvanced {
 
     }
 
-
     @Test
     public void every() {
 //        2️⃣ every {} – ALL elements must match
@@ -102,9 +105,7 @@ public class JsonPathAdvanced {
                 getJsonPathResponse().getBoolean("data.products.every { it.inventory.stock > 0 }");
 //➡️ Returns false (Smartphone has 0 stock)
 
-
     }
-
 
     @Test
     public void regex() {
@@ -121,9 +122,7 @@ public class JsonPathAdvanced {
                         "data.products.findAll { it.seller.sellerId =~ /.*\\d/ }.seller.sellerId"
                 );
 
-
 //⚠️ Double \\ required in Java strings.
-
 
 //Regex + Case-Insensitive Match
         List<String> laptop =
@@ -132,7 +131,6 @@ public class JsonPathAdvanced {
                 );
 
     }
-
 
     @Test
     public void AndOR() {
@@ -151,7 +149,6 @@ public class JsonPathAdvanced {
 
     }
 
-
     @Test
     public void deepNesting() {
 
@@ -169,10 +166,4 @@ public class JsonPathAdvanced {
                 );
     }
 
-
 }
-
-
-
-
-

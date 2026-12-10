@@ -1,15 +1,19 @@
 package basics.javapgms;
 
-
 // Variant 1: Merge into a New Array
 //🔹 Problem Statement:
 //You are given two sorted arrays arr1 and arr2. Merge them into one sorted array and return the result.
 //Input: arr1 = [1, 3, 5, 7], arr2 = [2, 4, 6, 8]
 //Output: [1, 2, 3, 4, 5, 6, 7, 8]
 
-
 import java.util.Arrays;
 
+/**
+ * Merge two sorted arrays into a new sorted array with the classic two-pointer
+ * walk: O(n+m) time and O(n+m) extra space.
+ *
+ * <p>Contrast with {@code R15_MergeSortedArraySameArray}, which merges in place.
+ */
 public class R15_MergeSortedArray {
 
     public static void main(String[] args) {

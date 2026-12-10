@@ -7,6 +7,15 @@ package basics.exceptiohandling;
 import java.io.FileInputStream;
 import java.io.IOException;
 
+/**
+ * try-with-resources vs. manual finally: the first block opens a FileInputStream with
+ * the old null-check/close boilerplate; the second uses try-with-resources, which
+ * auto-closes anything implementing {@link AutoCloseable} (or {@link java.io.Closeable})
+ * when the block exits, even on exception.
+ *
+ * <p>Both attempt to open "data.txt"/"data2.txt", which likely do not exist, so the
+ * IOException branches are the ones that run.
+ */
 public class R_trywithresources {
     public static void main(String[] args) {
         FileInputStream fis = null;
@@ -41,13 +50,10 @@ public class R_trywithresources {
 //        What Changed?
 //        Any object that implements AutoCloseable (or Closeable) is auto-closed at the end of the try block.
 
-
 //        Rule	Example
 //        Resource must implement AutoCloseable	FileInputStream, BufferedReader, Scanner
 //        Declared inside try()	try (Scanner sc = new Scanner(...))
 //        Auto-close after try ends	Even if exception occurs
-
-
 
 //        Multiple Resources
 //        try (

@@ -7,6 +7,23 @@ import org.testng.annotations.Test;
 
 import java.util.*;
 
+/**
+ * Big mixed practice class of common coding-round questions: two-sum, char counts,
+ * last non-repeating char, second largest, ordering with a Comparator, number/array
+ * reverse, factorial (recursive), string immutability, duplicate removal, TestNG
+ * {@code @DataProvider}, array de-duplication, 0/1 segregation and card masking.
+ *
+ * <p>Tests are independent and append their expected output in comments. Known
+ * BUGS documented inline:
+ * <ul>
+ *   <li>{@link #twoSum()} looks up {@code eSum - i} (the index) instead of
+ *       {@code eSum - arr[i]} (the value).</li>
+ *   <li>{@link #Move0and1()} / {@link #segregate()} are fine, but
+ *       {@link #DuplicatesInarray()} prints each duplicate multiple times.</li>
+ *   <li>{@code dup} comments on {@link #ustccmaskingtryaagain()} show the
+ *       dash-insertion offset is off by one.</li>
+ * </ul>
+ */
 public class Rough {
 
     @Test
@@ -19,7 +36,7 @@ public class Rough {
         HashMap<Integer, Integer> hm = new HashMap<>();
         for (int i = 0; i < arr.length; i++) {
 
-            int lookup = eSum - i;
+            int lookup = eSum - i; // BUG: should be eSum - arr[i] (value, not index)
 
             if (hm.containsKey(lookup)) {
                 System.out.println(i + " " + lookup);
@@ -33,7 +50,6 @@ public class Rough {
     //7 2
     //8 1
     //9 0
-
 
     @Test
     public void charCount() {
@@ -61,7 +77,6 @@ public class Rough {
             data[(int) ch]++;
         }
 
-
         System.out.println(Arrays.toString(data));
 
         for (int i = 0; i < data.length; i++) {
@@ -71,7 +86,6 @@ public class Rough {
         }
 
     }
-
 
     @Test
     public void lastNonRepeatingChar() {
@@ -101,7 +115,6 @@ public class Rough {
 
         int first = arr[0], second = arr[0];
 
-
         for (int i : arr) {
 
             if (i > first) {
@@ -118,7 +131,6 @@ public class Rough {
         System.out.println(first);//9
         System.out.println(second);//8
     }
-
 
     @Test
     public void ordering_Thisisit() {
@@ -139,7 +151,6 @@ public class Rough {
 
         System.out.println(ts);
 
-
     }
 
     @Test
@@ -158,7 +169,6 @@ public class Rough {
 //        54321
 
     }
-
 
     @Test
     public void Move0and1() {
@@ -182,12 +192,10 @@ public class Rough {
 
     }
 
-
     @Test
     public void factorial() {
         System.out.print(fact(5));//120
     }
-
 
     public static int fact(int n) {
 
@@ -196,7 +204,6 @@ public class Rough {
         return fact;
 
     }
-
 
     @Test
     public void reverse() {
@@ -210,7 +217,6 @@ public class Rough {
         }
         System.out.println(rev);
     }
-
 
     @Test
     public void reverseArrayStringOnPlace() {
@@ -232,16 +238,13 @@ public class Rough {
         //[siht , si, ti]
     }
 
-
     @Test
     public void maxOfSubArray() {
-
 
     }
 
     @Test
     public void longestCommonPrefix() {
-
 
     }
 
@@ -274,7 +277,6 @@ public class Rough {
 
         StringBuffer sb = new StringBuffer();
 
-
         for (int i = 0; i < card.length(); i++) {
             if (i >= 12) {
                 sb.append(card.charAt(i));
@@ -294,14 +296,12 @@ public class Rough {
 
     }
 
-
     @Test(dataProvider = "mine")
     public void dataRun(String un, String password) {
         System.out.println(un + " " + password);
         //Sumit Sumtpws
         //Amit AmitPwd
     }
-
 
     @DataProvider(name = "mine")
     public Object[][] myprovider() {
@@ -312,7 +312,6 @@ public class Rough {
         data[1][1] = "AmitPwd";
         return data;
     }
-
 
 //    @DataProvider (name = "mineIterator")
 //    public Iterator<Object> myprovider2() {
@@ -325,7 +324,6 @@ public class Rough {
 //        data.
 //    }
 
-
     @Test
     public void StringImmutable() {
 
@@ -334,14 +332,11 @@ public class Rough {
 
         String s3 = new String("Sumit");// heap
 
-
         System.out.println(System.identityHashCode(s1));
         System.out.println(System.identityHashCode(s2));
         System.out.println(System.identityHashCode(s3));
 
-
     }
-
 
     // extra
 
@@ -379,16 +374,13 @@ public class Rough {
 
     }
 
-
     @Test
     public void RemoveDuplicates() {
-
 
         String str = "banaans";
         // bans
 
         String woDups = "";
-
 
         for (char c : str.toCharArray()) {
 
@@ -399,7 +391,6 @@ public class Rough {
 
         System.out.println(woDups);//bans
     }
-
 
     @Test
     public void charCountAgain() {
@@ -423,7 +414,6 @@ public class Rough {
      int arr[]={0,1,2,3,4,6,7,8,9};
      int eSum=9;
 
-
      HashMap<Integer,Integer> hm=new HashMap<>();
 
      for(int i=0;i<arr.length;i++){
@@ -436,9 +426,6 @@ public class Rough {
          }
      }
     }
-
-
-
 
     @Test
     public void DuplicatesInarray(){
@@ -454,9 +441,7 @@ public class Rough {
             }
         }
 
-
     }
-
 
     @Test
     public void segregate(){
@@ -478,9 +463,3 @@ public class Rough {
     }
 
 }
-
-
-
-
-
-

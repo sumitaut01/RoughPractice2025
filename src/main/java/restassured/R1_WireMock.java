@@ -20,6 +20,13 @@ import java.util.Arrays;
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
+/**
+ * WireMock + Rest Assured basics: start a stub server, call it, and read the
+ * response in many forms (String, byte[], POJO, JsonPath, headers).
+ *
+ * <p>Also shows comparing two JSON documents by converting them to Maps.
+ * NOTE: the basePath values contain a trailing space, which is suspicious.
+ */
 public class R1_WireMock {
 
     public static void main(String[] args) {
@@ -31,8 +38,6 @@ public class R1_WireMock {
                         .withHeader("Content-Type", "application/json")
                         .withStatus(200)
                         .withBody("{ \"id\": 1, \"name\": \"Sumit\" }")));
-
-
 
         RequestSpecification request= RestAssured.given();
         request.baseUri("http://localhost:8089/");
@@ -49,11 +54,10 @@ public class R1_WireMock {
 
     }
 
-
-
     @Test
     public void Test() throws IOException {
 
+        // NOTE: basePath has a trailing space, but WireMock still matches.
         WireMockServer wireMockServer = new WireMockServer(8089); // custom port
         wireMockServer.start();
         wireMockServer.stubFor(get(urlEqualTo("/api/user/1"))
@@ -61,8 +65,6 @@ public class R1_WireMock {
                         .withHeader("Content-Type", "application/json")
                         .withStatus(200)
                         .withBody("{ \"id\": 1, \"name\": \"Sumit\" }")));
-
-
 
         RequestSpecification request= RestAssured.given();
         request.baseUri("http://localhost:8089/");
@@ -72,7 +74,6 @@ public class R1_WireMock {
 
       //to match schema
         //   response.then().assertThat().body(matchesJsonSchemaInClasspath("user-schema.json"));
-
 
         System.out.println(response);//io.restassured.internal.RestAssuredResponseImpl@536ac72
 
@@ -106,10 +107,8 @@ public class R1_WireMock {
         String idUsingPath=response.path("id");
         System.out.println(idUsingPath);
 
-
         //Extract with jsonpath
         String id=response.then().extract().jsonPath().getString("id");//1
-
 
         //
         System.out.println(response.then().extract().headers().toString());
@@ -124,15 +123,14 @@ public class R1_WireMock {
         wireMockServer.stop();
     }
 
-
-
     @Test
     public void compareResponses(){
 
+        // getMap("") converts the whole JSON document to a Map, so normal
+        // Map.equals() compares the content (not the text formatting).
         String s1="{ \"id\": 1, \"name\": \"Sumit\" }";
         String s2="{ \"id\": 1, \"name\": \"Sumit\" }";
         String s3="{ \"id\": 1, \"name\": \"Sumitr\" }";
-
 
         JsonPath jsonPath1=new JsonPath(s1);
         JsonPath jsonPath2=new JsonPath(s2);
@@ -141,24 +139,14 @@ public class R1_WireMock {
         System.out.println(jsonPath1.getMap("").equals(jsonPath2.getMap("")));//true
         System.out.println(jsonPath2.getMap("").equals(jsonPath3.getMap("")));//false
 
-
-
-
-
-
     }
-
-
 
 }
 
 @Data
-@Getter
-@Setter
 @ToString
 class SampleUser
 {
   int id;
   String name;
 }
-

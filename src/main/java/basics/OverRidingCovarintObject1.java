@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Covariant return + overloading: {@link Child#Method1} overrides the parent (same parameter
+ * {@code Number}) and narrows the return from Number to Integer. {@code Method2}, however,
+ * changes the parameter (Object -&gt; String), so it is an OVERLOAD, not an override - that is
+ * why {@code p.Method2("Name")} (p typed as Parent) still calls Parent's version.
+ */
 public class OverRidingCovarintObject1 {
 
     public static void main(String[] args) {
@@ -8,10 +14,7 @@ public class OverRidingCovarintObject1 {
         p.Method2("Name");//  //From Parent Object
     }
 
-
 }
-
-
 
 class Parent {
     public Number Method1(Number o) {
@@ -24,12 +27,7 @@ class Parent {
         return o;
     }
 
-
 }
-
-
-
-
 
 class Child extends  Parent{
     @Override
@@ -44,8 +42,6 @@ class Child extends  Parent{
     }
 
 }
-
-
 
 //The term "covariant override" specifically refers to Covariant Return Types in Java. This feature allows a method in a subclass to override a method in its superclass and return a type that is a subtype (or subclass) of the return type in the superclass method.
 //

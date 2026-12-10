@@ -1,5 +1,11 @@
 package basics.jdbc;
 
+/**
+ * Notes-only: why string-concatenated SQL (Statement) is vulnerable to SQL injection -
+ * input {@code QA' OR '1'='1} turns the WHERE clause always-true and returns every row -
+ * while PreparedStatement treats the same text as a literal value. Also summarizes
+ * resource-cleanup best practices. No executable code.
+ */
 public class R3_SqlInjectionProblem {
 
     //Step 7: Example — SQL Injection Problem

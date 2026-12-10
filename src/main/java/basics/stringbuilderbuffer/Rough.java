@@ -2,6 +2,13 @@ package basics.stringbuilderbuffer;
 
 import org.testng.annotations.Test;
 
+/**
+ * StringBuilder practice, including a credit-card masking exercise
+ * ("1234567812345678" -&gt; "****_****_****_5678"): keep the last four digits, mask the rest,
+ * and insert a separator every four characters. Three variants (CreditCardProb,
+ * CreditCardProb_GPT, RougCard) show progressively cleaner logic; demo() contrasts String
+ * immutability with StringBuffer mutability.
+ */
 public class Rough {
 
     public static void main(String[] args) {
@@ -14,7 +21,6 @@ public class Rough {
         System.out.println(sb.delete(0, 1)); //blank
 
     }
-
 
     @Test
     public void CreditCardProb() {
@@ -40,10 +46,8 @@ public class Rough {
         System.out.println(res);
     }
 
-
     @Test
     public void CreditCardProb_GPT() {
-
 
         String num = "1234567812345678";
         StringBuilder res = new StringBuilder();
@@ -64,7 +68,6 @@ public class Rough {
         System.out.println(res);
     }
 
-
     @Test
     public void demo(){
      String name="sumit";
@@ -79,7 +82,6 @@ public class Rough {
        //sb.deleteCharAt(10);
        // System.out.println(sb);//java.lang.StringIndexOutOfBoundsException: Index 10 out of bounds for length 6
     }
-
 
     @Test
     public void RougCard(){

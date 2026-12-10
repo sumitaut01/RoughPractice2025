@@ -1,6 +1,5 @@
 package restassured;
 
-
 //In Rest Assured, a SessionFilter is a built-in filter used to store and reuse session information (like cookies) across multiple API requests — without manually handling cookies.
 //It is extremely useful when working with APIs that use session-based authentication, such as:
 //Web apps using login sessions
@@ -92,6 +91,11 @@ package restassured;
 //
 //SessionFilter in Rest Assured is used to capture and reuse session cookies (like JSESSIONID) across multiple requests.
 //It is useful when APIs use session-based authentication. Instead of manually managing cookies, SessionFilter stores the session automatically and attaches it to future requests.
+/**
+ * Notes-only file: SessionFilter reuses session cookies (JSESSIONID etc.)
+ * across requests. It is not needed for stateless auth such as JWT/OAuth.
+ * The class body is intentionally empty - all examples are in the comments.
+ */
 public class R5_SessionFilterDemo {
 
     //useful when session/cookie based session

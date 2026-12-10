@@ -2,8 +2,13 @@ package basics;
 
 import java.math.BigDecimal;
 
+/**
+ * Floating-point precision: {@code 0.1 + 0.2} as doubles gives 0.30000000000000004 because
+ * binary floating point cannot represent 0.1 exactly. {@link java.math.BigDecimal} fixes it
+ * ONLY when built from a String ({@code new BigDecimal("0.1")}); constructing from a double
+ * copies the already-imprecise value. Use BigDecimal for money.
+ */
 public class R_2BigDecimalBigInt {
-
 
     public static void main(String[] args) {
 
@@ -11,7 +16,6 @@ public class R_2BigDecimalBigInt {
         double b=0.2;
 
         System.out.println(a+b);//0.30000000000000004 //This happens due to binary floating-point approximation.
-
 
         BigDecimal aa = new BigDecimal(0.1);
         BigDecimal bb = new BigDecimal(0.2);
@@ -24,7 +28,6 @@ public class R_2BigDecimalBigInt {
         BigDecimal sum2 = ee.add(ff);
 
         System.out.println(sum2); // prints 0.3
-
 
         //Similarlly there is big int
     }

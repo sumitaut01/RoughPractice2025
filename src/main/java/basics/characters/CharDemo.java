@@ -1,5 +1,11 @@
 package basics.characters;
 
+/**
+ * char fundamentals: a char is a 2-byte Unicode code point, so it can be assigned from an
+ * int (67 -&gt; 'C'), incremented (D, N), and read back as an int. Also shows char[] -&gt;
+ * String, String -&gt; char[], non-ASCII chars (Hindi 'क', a surrogate half for an emoji), and
+ * {@code Character.BYTES}.
+ */
 public class CharDemo {
 
 //    What is char?
@@ -25,7 +31,6 @@ public class CharDemo {
         int b = a;
         System.out.println(b);//78
 
-
 //        char[] and String in Java
 //✅ 1. String is Not a Primitive
 //        String is a class in java.lang.
@@ -36,13 +41,9 @@ public class CharDemo {
         String str = new String(chars);  // Converts char[] to String
         System.out.println(str); // Hello
 
-
         String s="sumit";
 
       char []arrCh=  s.toCharArray();
-
-
-
 
         char c = 'A';
         char hindi = 'क';
@@ -52,8 +53,6 @@ public class CharDemo {
         System.out.println("Hindi Char: " + hindi);
         System.out.println("Unicode of A: " + (int)c);
         System.out.println("Unicode of क: " + Integer.toHexString(hindi));
-
-
 
     }
 }

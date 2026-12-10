@@ -1,6 +1,5 @@
 package basics.exceptiohandling;
 
-
 //throw vs throws — Side-by-Side Comparison
 //        Feature	throw	throws
 //        Used for	To manually throw an exception	To declare that a method might throw an exception
@@ -19,7 +18,6 @@ package basics.exceptiohandling;
 //        Can be checked or unchecked
 //        You must new the exception
 
-
 //throws — Declaring That a Method Might Throw
 //public void readFile() throws IOException {
 //        FileInputStream fis = new FileInputStream("data.txt");
@@ -30,6 +28,11 @@ package basics.exceptiohandling;
 //
 //        Caller must handle it with try-catch or re-declare
 
+/**
+ * Notes-only: {@code throw} vs {@code throws}. {@code throw} raises one exception
+ * instance inside a method body; {@code throws} declares (in the signature) which
+ * exceptions a method may let escape, forcing callers to handle or re-declare them.
+ */
 public class R_03ThrowThrows {
     public static void main(String[] args) {
 

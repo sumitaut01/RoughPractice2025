@@ -1,6 +1,5 @@
 package restassured.aiandpojos;
 
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.response.Response;
@@ -10,12 +9,21 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 
+/**
+ * Call the OpenAI Responses API and ask for a JSON array of usernames.
+ *
+ * <p>The API key is read from the {@code OPENAI_API_KEY} environment variable (not
+ * hard-coded). The reply text is extracted with JsonPath and parsed by Jackson
+ * into a List.
+ *
+ * <p>NOTE: {@code readValue(result, List.class)} is an unchecked raw type, and
+ * there is no handling for a missing key or a non-200 response.
+ */
 public class R1_OpenAIWork {
     @Test
     public void generateData() throws JsonProcessingException {
         generateUsernames(5);
     }
-
 
     public static List<String> generateUsernames(int count) throws JsonProcessingException {
 
@@ -31,7 +39,6 @@ public class R1_OpenAIWork {
           "input": "%s"
         }
         """.formatted(prompt);
-
         Response response =
                 given()
                         .baseUri("https://api.openai.com/v1/responses")

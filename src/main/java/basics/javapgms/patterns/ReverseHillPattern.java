@@ -1,4 +1,9 @@
 package basics.javapgms.patterns;
+/**
+ * Inverted hill (upside-down triangle): each row adds two more leading spaces and
+ * loses a star, keeping the shape centered. The pattern is a "hill" that narrows
+ * as the rows advance.
+ */
 public class ReverseHillPattern {
     public static void main(String[] args) {
         int n = 4; // You can change this to adjust the size of the pattern.

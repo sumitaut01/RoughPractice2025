@@ -7,8 +7,8 @@ public class LinkedHashMapDemo {
 
     public static void main(String[] args) {
 
-
-       // LinkedHashMap<String,String> lhm=new LinkedHashMap<>();
+        // The declared type is HashMap, but the actual object is a LinkedHashMap,
+        // so insertion order is preserved (a plain HashMap would not guarantee it).
 
         HashMap<String,String>  lhm=new LinkedHashMap<>();
         lhm.put("name","sumit");

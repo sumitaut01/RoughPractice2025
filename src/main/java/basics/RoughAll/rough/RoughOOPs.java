@@ -1,5 +1,11 @@
 package basics.RoughAll.rough;
 
+/**
+ * OOP recap: inheritance (Child extends Parent), interface implementation (Child implements
+ * the marker interface {@code markerDemo}, so {@code c instanceof markerDemo} is true),
+ * constructor chaining with {@code super(...)}, and method overriding ({@code getValue}).
+ * Also shows two overloaded {@code m1} methods in Parent.
+ */
 public class RoughOOPs {
 
     public static void main(String[] args) {

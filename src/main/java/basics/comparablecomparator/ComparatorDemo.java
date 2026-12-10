@@ -11,6 +11,12 @@ import java.util.stream.Collectors;
 //with lambdas we can create in one line and muultiple in same class as compator is functional interface
 
 //*** remeber  Comparator is functional interface hence lambda like creation possible
+/**
+ * {@link Comparator} three ways: standalone comparator classes ({@link AgeComparaor},
+ * {@link NameComparaor}), inline lambdas, and the fluent
+ * {@code Comparator.comparingInt/comparing} builders. Comparator is a functional
+ * interface, so lambdas work; {@code thenComparing} chains a tie-breaker.
+ */
 public class ComparatorDemo {
 
     public static void main(String[] args) {
@@ -20,7 +26,6 @@ public class ComparatorDemo {
         st.add(new StudentDemo(5,"Amit"));
         st.add(new StudentDemo(11,"Neha"));
 
-
         System.out.println(st);//[Student{age=12, name='Sumit'}, Student{age=5, name='Amit'}, Student{age=11, name='Neha'}]
 
         Collections.sort(st,new AgeComparaor());
@@ -28,7 +33,6 @@ public class ComparatorDemo {
 
         Collections.sort(st,new NameComparaor());
         System.out.println(st);//[Student{age=5, name='Amit'}, Student{age=11, name='Neha'}, Student{age=12, name='Sumit'}]
-
 
         //Comparator by Lambda
         Comparator<StudentDemo> byAgeSort = (s1, s2) ->  Integer.compare(s1.age,s2.age);
@@ -44,27 +48,12 @@ public class ComparatorDemo {
 
         System.out.println(stx);
 
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }
-
-
 
 class StudentDemo  {
     int age;
     String name;
-
 
     StudentDemo(int age, String name) {
         this.age = age;

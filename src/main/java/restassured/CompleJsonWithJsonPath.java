@@ -2,6 +2,14 @@ package restassured;
 
 import io.restassured.path.json.JsonPath;
 
+/**
+ * JsonPath over a deeply nested JSON document: object paths, arrays, array
+ * elements, and Groovy-closure filters ({@code findAll { ... }}).
+ *
+ * <p>Rest Assured's JsonPath supports Groovy expressions like contains(),
+ * startsWith(), toLowerCase() and =~ regex. NOTE: filters that call a method on a
+ * possibly-null field throw unless guarded with {@code it.x != null}.
+ */
 public class CompleJsonWithJsonPath {
     public static void main(String[] args) {
         String complex= """
@@ -112,7 +120,6 @@ public class CompleJsonWithJsonPath {
                 }
                 """;
 
-
         JsonPath jsonPath=new JsonPath(complex);
 
         System.out.println(jsonPath.getString("userProfile.userId"));//usr_123456
@@ -122,14 +129,12 @@ public class CompleJsonWithJsonPath {
         System.out.println(jsonPath.getString("projects[0]"));//[projectId:proj_101, projectName:API Gateway, status:in-progress, teamMembers:[[memberId:dev_001, name:Alice Johnson, role:Lead Developer], [memberId:dev_002, name:Bob Williams, role:Backend Developer]], milestones:[[milestoneId:ms_01, name:Initial Design, dueDate:2025-10-15, completed:true], [milestoneId:ms_02, name:Beta Release, dueDate:2025-12-01, completed:false]]]
         System.out.println(jsonPath.getString("projects[0].teamMembers"));//[[memberId:dev_001, name:Alice Johnson, role:Lead Developer], [memberId:dev_002, name:Bob Williams, role:Backend Developer]]
 
-
 //        Response response=RestAssured.given()
 //                .baseUri("").basePath("")
 //                .header("","").contentType(ContentType.JSON).auth().oauth2("")
 //                .body("string").post();
 //        System.out.println(response.jsonPath());
 //        System.out.println(response.asString());
-
 
         //get the projects who have 'API' is their project name
         System.out.println(jsonPath.getList("projects.findAll { it.projectName.contains('API') }"));
@@ -141,7 +146,6 @@ public class CompleJsonWithJsonPath {
         //If you want "api", "API", "Api" etc. to match:
         System.out.println(jsonPath.getList("projects.findAll { it.projectName.toLowerCase().contains('api') }"));
 
-
 //        Why this works?
 //                Because RestAssured JSONPath supports Groovy closures, enabling:
 //        contains()
@@ -151,7 +155,6 @@ public class CompleJsonWithJsonPath {
 //        Extra: Regex match (if needed)
         jsonPath.getList("projects.findAll { it.projectName =~ /.*API.*/ }");
 
-
         // below one fails because not every recentActivity is having  title and it getting into null pointer
        // System.out.println(jsonPath.getList("recentActivity.details.findAll{it.title.toLowerCase().contains('to')}"));
 
@@ -159,7 +162,6 @@ public class CompleJsonWithJsonPath {
         System.out.println(
                 jsonPath.getList("recentActivity.details.findAll { it.title != null && it.title.toLowerCase().contains('to') }")
         );
-
 
     }
 }

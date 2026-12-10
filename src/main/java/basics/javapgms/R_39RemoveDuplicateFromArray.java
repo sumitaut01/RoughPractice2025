@@ -2,6 +2,13 @@ package basics.javapgms;
 
 import java.util.Arrays;
 
+/**
+ * Remove duplicates from a SORTED array in place (LeetCode 26 style).
+ *
+ * <p>{@code i} tracks the last unique index; {@code j} scans ahead. When a new
+ * value is found it is copied to {@code i + 1}. The returned count is i + 1 and
+ * the tail values are ignored ("_" in the example).
+ */
 public class R_39RemoveDuplicateFromArray {
 
     //- is like dont care what you have.. no need to nullify
@@ -19,6 +26,7 @@ public class R_39RemoveDuplicateFromArray {
                 i++;
                 nums[i] = nums[j];
             }
+            // Optional tracing: shows the scan index and array after each step.
             System.out.println(j);
             System.out.println(Arrays.toString(nums));
         }

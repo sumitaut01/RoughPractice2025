@@ -11,9 +11,19 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
+/**
+ * WebDriverWait examples (explicit waits) against public demo pages.
+ *
+ * <p>{@link WebDriverWait} extends FluentWait and is driven by ExpectedConditions.
+ * Implicit waits are set separately; explicit waits are usually preferred
+ * because they target one specific condition.
+ */
 public class WebDriverWaitDemo {
 
-
+    /**
+     * Amazon search demo: wait for the search box to be clickable, submit a
+     * search, wait for the results heading, then click a brand filter via JS.
+     */
     @Test
     public void Rough290426() throws InterruptedException {
 
@@ -58,7 +68,11 @@ public class WebDriverWaitDemo {
         driver.quit();
     }
 
-
+    /**
+     * Select + explicit-wait demo on the blogspot practice page.
+     * NOTE: this method never calls driver.quit(), so the browser stays open
+     * until the JVM exits.
+     */
     @Test
     public void Rough290426_2() {
         JavascriptExecutor js;
@@ -67,6 +81,8 @@ public class WebDriverWaitDemo {
         js = (JavascriptExecutor) driver;
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.pollingEvery(Duration.ofSeconds(1)).ignoring(Exception.class).withMessage("---locating---");
+        // NOTE: Amazon's search-box id does not exist on the blogspot page; the
+        // final wait below is expected to time out.
         By searchBox = By.id("twotabsearchtextbox");
         driver.manage().
                 window().
@@ -74,8 +90,6 @@ public class WebDriverWaitDemo {
         driver.manage().
                 deleteAllCookies();
         driver.get("https://testautomationpractice.blogspot.com/");
-
-
 
         Actions act=new Actions(driver);
         By selectCountry=By.id("country");
@@ -86,12 +100,9 @@ public class WebDriverWaitDemo {
                 //failing forcefully
         wait.until(ExpectedConditions.elementToBeClickable(searchBox));//this will fail after 10 seconds
 
-
-
     }
 
-
-
+    /** Shadow DOM demo: find the host element, then search inside its shadow root. */
     @Test
     public void ShadowElement(){
 
@@ -110,7 +121,7 @@ public class WebDriverWaitDemo {
         driver.get("https://testautomationpractice.blogspot.com/");
 
         //handling shadow dow
-
+        // A shadow root is a separate DOM tree; normal findElement cannot see inside it.
         WebElement host= driver.findElement(By.cssSelector("#shadow_host"));
         SearchContext context=host.getShadowRoot();
 
@@ -119,15 +130,7 @@ public class WebDriverWaitDemo {
 // 4. Interact
         ele.sendKeys("hii");
 
-
         System.out.println("hi");
-
-
-
-
-
-
-
 
     }
 }

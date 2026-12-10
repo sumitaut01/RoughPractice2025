@@ -138,10 +138,17 @@ import java.util.Arrays;
 //                  .count();
 //
 //System.out.println(count);
+/**
+ * Notes-only deep dive on parallel streams: creation, order (forEach vs
+ * forEachOrdered), when they help (CPU-bound, independent, large data), when they hurt
+ * (I/O-bound, shared mutable state, small data), and the ForkJoinPool internals. The
+ * one executable line shows unordered parallel output.
+ *
+ * <p>NOTE: the Selenium imports are unused leftovers.
+ */
 public class R7_ParallelStream {
 
     public static void main(String[] args) {
-
 
         Arrays.asList(1,2,3,4).stream().parallel().forEach(v-> System.out.println(v));
 
@@ -149,10 +156,6 @@ public class R7_ParallelStream {
         //4
         //1
         //2
-
-
-
-
 
     }
 }

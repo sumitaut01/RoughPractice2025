@@ -18,6 +18,17 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.edge.EdgeOptions;
 
+/**
+ * Browser factory that maps each {@link BrowserType} to a {@link Supplier} of
+ * WebDriver, held in an {@link EnumMap}.
+ *
+ * <p>Advantages over a switch: type-safe keys, array-based fast lookup, enum
+ * declaration order, and no giant switch. Each supplier configures headless options
+ * suitable for CI (--headless, --no-sandbox, --disable-dev-shm-usage).
+ *
+ * <p>NOTE: {@link #getDriver(BrowserType)} throws IllegalArgumentException for an
+ * unmapped browser, and callers own {@code quit()}.
+ */
 public class DriverFactory {
 
     private static final EnumMap<BrowserType, Supplier<WebDriver>> drivers =

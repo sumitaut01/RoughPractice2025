@@ -5,8 +5,14 @@ import org.testng.annotations.Test;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 
+/**
+ * Sorting an int array with {@code Arrays.sort} and printing it two ways (for-each and
+ * {@code Arrays.toString}). The @Test then hand-rolls a descending "selection-style" sort by
+ * swapping whenever arr[i] &lt; arr[j], ending with [6, 5, 5, 4, 3] - the reverse of the
+ * library sort.
+ */
 public class ArraysSort {
-	
+
 	public static void main(String[] args) {
 
 		int [] arr= {4,5,6,3,5};
@@ -14,7 +20,7 @@ public class ArraysSort {
 		Arrays.sort(arr);
 		//1 Method 1 of Printing
 		for(int x:arr) {
-			System.out.println(x);	
+			System.out.println(x);
 			//O/P
 			//3
 			//4
@@ -22,15 +28,13 @@ public class ArraysSort {
 			//5
 			//6
 		}
-		
+
 		//2 Method 2 of Printing
-		
+
 		System.out.println(Arrays.toString(arr));
 		//[3, 4, 5, 5, 6]
-		
+
 	}
-
-
 
 	@Test
 	public void linearSort(){
@@ -52,4 +56,3 @@ public class ArraysSort {
 	}
 
 }
-

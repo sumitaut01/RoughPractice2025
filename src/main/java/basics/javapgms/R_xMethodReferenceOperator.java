@@ -3,6 +3,14 @@ package basics.javapgms;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Notes on Java's method-reference operator ({@code ::}).
+ *
+ * <p>A method reference is shorthand for a lambda with the same signature, e.g.
+ * {@code System.out::println} == {@code x -> System.out.println(x)}. {@code Demo}
+ * shows a constructor reference ({@code Employee::new}) and an
+ * {@code System.out::println} terminal operation.
+ */
 public class R_xMethodReferenceOperator {
   //Step 1: What is :: called?
     //The :: operator is called the Method Reference Operator in Java.
@@ -15,7 +23,6 @@ public class R_xMethodReferenceOperator {
     //System.out::println
     //✅ Both are equivalent.
     //The :: just says “use this existing method reference instead of writing a new lambda.”
-
 
 //    Step 7: Behind the scenes
 //
@@ -54,4 +61,3 @@ class Employee {
      //Amit
      //Neha
 }
-

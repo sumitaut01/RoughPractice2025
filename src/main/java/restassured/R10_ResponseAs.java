@@ -8,6 +8,12 @@ import io.restassured.response.Response;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 
+/**
+ * Response body conversion examples: String, byte[], saved file and JsonPath.
+ *
+ * <p>WireMock serves a large, deeply nested JSON document so the extraction
+ * calls can be tried against realistic data.
+ */
 public class R10_ResponseAs {
 
     //String
@@ -128,7 +134,6 @@ public class R10_ResponseAs {
                                 "  \"lastUpdatedBy\": \"admin_user\"\n" +
                                 "}")));
 
-
         Response response = RestAssured.given()
                 .baseUri("http://localhost:8089")
                 .basePath("/api/")
@@ -139,18 +144,12 @@ public class R10_ResponseAs {
                 .body("some string")
                 .post("{path}" + "/1");
 
-
         String resp = response.asString();
+        // A JsonPath over the whole response, ready for further queries.
         JsonPath jsonpath = response.jsonPath();
         byte[] bArray = response.asByteArray();
 
-
-
-
-
-
         wireMockServer.stop();
-
 
     }
 }

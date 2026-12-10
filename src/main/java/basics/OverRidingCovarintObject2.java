@@ -12,16 +12,20 @@ class C extends B: The subclass C overrides getObject(). Its method returns an o
 
 This is the essence of covariance: the return type of the overriding method varies in the same direction (from general to specific) as the class hierarchy itself. This feature was introduced in Java 5 to improve code readability and remove the need for explicit type casting.
  */
+/**
+ * Covariant returns across a hierarchy: A -&gt; B -&gt; C each override {@code getObject()}
+ * returning the narrower type (A, then B, then C). The actual method run is chosen by the
+ * object's runtime type, so {@code A obj = new B()} prints "Object of B Created", and
+ * {@code A obj3 = new C()} prints "Object of C Created".
+ */
 public class OverRidingCovarintObject2 {
     public static void main(String[] args) {
 
          A obj=new B();
          obj.getObject();//Object of B Created
 
-
         B obj2=new C();
         obj2.getObject();//Object of C Created
-
 
         A obj3=new C();
         obj3.getObject();//Object of C Created
@@ -29,14 +33,12 @@ public class OverRidingCovarintObject2 {
     }
 }
 
-
 class A{
   A getObject(){
       System.out.println("Object of A Created");
     return new A();
   }
 }
-
 
 class B extends A{
 

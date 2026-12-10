@@ -2,6 +2,14 @@ package basics.collections.advancedcollections;
 
 import java.util.concurrent.ConcurrentHashMap;
 
+/**
+ * {@link java.util.concurrent.ConcurrentHashMap}: unlike HashMap it can be read and
+ * written concurrently, and iteration is weakly consistent (no
+ * ConcurrentModificationException).
+ *
+ * <p>NOTE: it does NOT allow null keys or values - the commented {@code put(null,
+ * null)} throws NullPointerException.
+ */
 public class ConcurrentHashMapDemo {
 
     public static void main(String[] args) {

@@ -1,5 +1,12 @@
 package basics.javapgms;
 
+/**
+ * Third highest DISTINCT value in an array.
+ *
+ * <p>Track the top three in one pass; duplicate values are skipped with the
+ * {@code x != first/second} guards. Returns null when there is no third value.
+ * {@code long} sentinels avoid confusion with {@code Integer.MIN_VALUE} inputs.
+ */
 public class ThirdHighest {
     public static Integer getThirdHighest(int[] nums) {
         long first = Long.MIN_VALUE;
@@ -7,6 +14,7 @@ public class ThirdHighest {
         long third = Long.MIN_VALUE;
 
         for (int x : nums) {
+            // Push the top-three window down when a new maximum arrives.
             if (x > first) {
                 third = second;
                 second = first;

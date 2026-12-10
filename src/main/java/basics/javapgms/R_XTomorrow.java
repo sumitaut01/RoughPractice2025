@@ -2,13 +2,18 @@ package basics.javapgms;
 
 import org.testng.annotations.Test;
 
+/**
+ * Replace each 'o' in "tomorrow" with a growing run of '#'
+ * (first 'o' -> #, second -> ##, third -> ###): t#m##rr###w.
+ *
+ * <p>The first method prints directly; the test method builds a StringBuilder.
+ */
 public class R_XTomorrow {
 
     public static void main(String[] args) {
 
-
         String str="tomorrow";
-        String out="";
+        String out="";// always empty here; kept from an earlier attempt
         int count=0;
 
         for(int i=0;i<str.length();i++){
@@ -27,10 +32,7 @@ public class R_XTomorrow {
         }
         //t#m##rr###w
 
-
     }
-
-
 
     @Test
     public void ansChatGPT(){

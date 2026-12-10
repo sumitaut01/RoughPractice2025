@@ -6,12 +6,18 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/**
+ * Select (dropdown) example with the three selection methods.
+ *
+ * <p>NOTE: "your_web_page_url" is a placeholder, so replace it (and confirm the
+ * country-dropdown id) before running.
+ */
 public class SelectDropdownExample {
 
     public static void main(String[] args) {
         // Assume WebDriver is already set up
         WebDriver driver = new ChromeDriver();
-        driver.get("your_web_page_url");
+        driver.get("your_web_page_url");// placeholder - replace before running
 
         // 1. Find the dropdown element
         WebElement dropdownElement = driver.findElement(By.id("country-dropdown"));
@@ -37,8 +43,6 @@ public class SelectDropdownExample {
         driver.quit();
     }
 }
-
-
 
 //<select name="options">
 //  <option value="option1">Option 1</option>

@@ -16,6 +16,11 @@ class BikeX extends VehicleX {
     }
 }
 
+/**
+ * {@code public} access: a public field is visible from anywhere, including subclasses and
+ * other packages. NOTE: the field comment says "protected member" but the modifier is
+ * actually {@code public}.
+ */
 public class PublicDemo {
     public static void main(String[] args){
 

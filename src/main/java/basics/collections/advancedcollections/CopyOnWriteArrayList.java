@@ -1,8 +1,17 @@
 package basics.collections.advancedcollections;
 
-
 import java.util.Iterator;
 
+/**
+ * {@link java.util.concurrent.CopyOnWriteArrayList}: every write copies the backing
+ * array, so iterators work on a snapshot and never throw
+ * ConcurrentModificationException.
+ *
+ * <p>That is why adding to the list inside the while-loop below is safe: the active
+ * iterator only sees the original [1,2,3,4], while the list grows to [1..8].
+ * (Note the class name shadows {@code java.util.concurrent.CopyOnWriteArrayList},
+ * so the fully-qualified name is used for the field.)
+ */
 public class CopyOnWriteArrayList {
 
     public static void main(String[] args) {
@@ -41,6 +50,5 @@ public class CopyOnWriteArrayList {
         //After Changing
         //[1, 2, 3, 4, 5, 6, 7, 8]
     }
-
 
 }

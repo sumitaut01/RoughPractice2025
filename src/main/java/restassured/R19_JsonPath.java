@@ -6,10 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * JsonPath examples: simple paths, arrays, nested arrays and findAll filters.
+ *
+ * <p>JsonPath is Rest Assured's query language for JSON; "store.book[0].price"
+ * reads an array element, while findAll{...} filters a collection.
+ */
 public class R19_JsonPath {
 
     public static void main(String[] args) {
-
 
         String simple1= """
                 {
@@ -27,9 +32,8 @@ public class R19_JsonPath {
                       }
                     ]
                   }
-                }   
+                }
                 """;
-
 
         JsonPath jsonpath=new JsonPath(simple1);
         System.out.println(jsonpath.getString("store.book[0].category"));//fiction
@@ -38,8 +42,7 @@ public class R19_JsonPath {
         System.out.println(jsonpath.getString("$"));//[store:[book:[[category:fiction, author:Sumit, price:10], [category:tech, author:Sagar, price:20]]]]
         System.out.println(jsonpath.getList("store.book"));//[{category=fiction, author=Sumit, price=10}, {category=tech, author=Sagar, price=20}]
 
-        System.out.println(jsonpath.getList("book"));//null
-
+        System.out.println(jsonpath.getList("book"));//null (wrong root - needs store.book)
 
        //Without Root
         String jsonArrayString = "{\r\n" +
@@ -68,8 +71,6 @@ public class R19_JsonPath {
         }
         //{type=permanent, city=Bengaluru, state=KA}
         //{type=temp, city=Bhopal, state=MP}
-
-
 
         //3  Nested array
 
@@ -106,30 +107,20 @@ public class R19_JsonPath {
 }
 """;
 
-
         JsonPath jsonpath3=new JsonPath(data);
 
         System.out.println(jsonpath3.getString("address[0].type"));//[permanent, temp]
         System.out.println(jsonpath3.getString("address[1].type"));//[communication, old]
-
 
         System.out.println(jsonpath3.getString("address[0][0].type"));//permanent
         System.out.println(jsonpath3.getString("address[0][1].type"));//temp
         System.out.println(jsonpath3.getString("address[1][0].type"));//communication
         System.out.println(jsonpath3.getString("address[1][1].type"));//old
 
-
-
-
-
         //How to validate that JSON array contains object with specific key-value?
         //.body("find { it.id == 10 }.name", equalTo("John"));
 
-
-
-
-
-
+        // findAll returns all matching nested nodes; .type then projects the field.
         System.out.println(jsonpath3.getString("address.findAll{it->it.type}.type"));
         //[[permanent, temp], [communication, old]]
     }

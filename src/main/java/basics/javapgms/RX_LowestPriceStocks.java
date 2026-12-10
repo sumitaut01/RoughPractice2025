@@ -10,6 +10,13 @@ package basics.javapgms;
 //Output: 0
 //Explanation: In this case, no transactions are done and the max profit = 0.
 // https://leetcode.com/problems/best-time-to-buy-and-sell-stock/description/
+/**
+ * Best time to buy and sell a stock (single transaction).
+ *
+ * <p>Track the minimum price seen so far; the best profit at each day is
+ * price - minPrice. O(n) time, O(1) space. NOTE: the final max_profit is not
+ * printed (only the per-day trace), so add a println if you want the answer.
+ */
 public class RX_LowestPriceStocks {
 
     public static void main(String[] args) {
@@ -30,7 +37,6 @@ public class RX_LowestPriceStocks {
 
         }
         System.out.println("--------------------");
-
 
     }
 }

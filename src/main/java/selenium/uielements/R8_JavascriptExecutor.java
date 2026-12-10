@@ -9,6 +9,13 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * JavascriptExecutor example.
+ *
+ * <p>Casting the driver to JavascriptExecutor lets you run JavaScript in the
+ * page. Here scrollIntoView() brings an otherwise off-screen row checkbox into
+ * view before clicking it.
+ */
 public class R8_JavascriptExecutor {
 
     @Test
@@ -24,12 +31,13 @@ public class R8_JavascriptExecutor {
         JavascriptExecutor js=(JavascriptExecutor) driver;
 
         ////tr/td[contains(text(),'Smartphone')]/following-sibling::td/child::input[@type='checkbox']
+        // Find the checkbox in the Smartphone row.
         WebElement ele=driver.findElement(By.xpath("//tr/td[normalize-space()='Smartphone']/following-sibling::td/child::input[@type='checkbox']"));
-       // js.executeScript("arguments[0].scrollIntoView()",ele);//works
+       // js.executeScript("arguments[0].scrollIntoView()",ele);//scrolls to the top edge
 
+        // {block:'center'} puts the element in the middle of the viewport.
         js.executeScript("arguments[0].scrollIntoView({block:'center'});", ele);
         ele.click();
-
 
         driver.quit();
     }

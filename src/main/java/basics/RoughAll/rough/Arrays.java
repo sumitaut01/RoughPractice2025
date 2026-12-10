@@ -1,5 +1,12 @@
 package basics.RoughAll.rough;
 
+/**
+ * Array recap: a 1-D array printed with {@code java.util.Arrays.toString}, then a ragged 2-D
+ * array ({{1,2},{3,4,5},{6,7,8,9}}) traversed with for-each and with indexed loops.
+ *
+ * <p>NOTE: the class is named {@code Arrays}, which shadows {@code java.util.Arrays} - that is
+ * why the print uses the fully-qualified {@code java.util.Arrays.toString(a)}.
+ */
 public class Arrays {
 
     public static void main(String[] args) {

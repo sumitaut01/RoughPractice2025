@@ -9,6 +9,10 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * Select (dropdown) example: wrap the element in Selenium's Select class, then
+ * choose an option by visible text, index or value attribute.
+ */
 public class R3_Selectbox {
 
     @Test
@@ -21,13 +25,14 @@ public class R3_Selectbox {
         driver.manage().deleteAllCookies();
         driver.get(url);
 
-
         By selCountry = By.id("country");
         WebElement ele=driver.findElement(selCountry);
+        // Select only works on <select> elements (not on custom dropdowns).
         Select sel=new Select(ele);
 
+        // Three ways to pick an option.
         sel.selectByVisibleText("Canada");
-        Thread.sleep(4000);
+        Thread.sleep(4000); // demo only - use explicit waits in real tests
         sel.selectByIndex(0);
         Thread.sleep(4000);
         sel.selectByValue("germany");

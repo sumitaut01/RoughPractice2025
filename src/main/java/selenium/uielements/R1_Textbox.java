@@ -7,8 +7,16 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * Textbox demo on the blogspot practice page.
+ *
+ * <p>Shows the four different ways Selenium can read an input element and why
+ * they disagree: getText() reads inner text (inputs have none), getAttribute()
+ * prefers the live property, getDomAttribute() reads only the HTML attribute,
+ * and getDomProperty() reads the live DOM property. The long comment below
+ * explains each result in detail.
+ */
 public class R1_Textbox {
-
 
     @Test
     public void T1(){
@@ -29,7 +37,6 @@ public class R1_Textbox {
         driver.quit();
     }
 }
-
 
 /*
 

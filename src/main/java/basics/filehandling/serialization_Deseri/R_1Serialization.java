@@ -2,6 +2,15 @@ package basics.filehandling.serialization_Deseri;
 
 import java.io.*;
 
+/**
+ * Object serialization: a {@link Student} (which implements {@link java.io.Serializable})
+ * is written to student.ser with {@link java.io.ObjectOutputStream}. Notes: with Jackson
+ * or similar you would not need Serializable or Object streams - JSON is the modern
+ * choice.
+ *
+ * <p>NOTE: the stream is not closed/flushed, so the file may be incomplete until the JVM
+ * exits; wrap it in try-with-resources.
+ */
 public class R_1Serialization {
 
 //    Summary
@@ -20,8 +29,6 @@ ObjectOutputStream objectOutputStream=new ObjectOutputStream(fos);
         System.out.println("Object serialized to student.ser");
 
     }
-
-
 
 }
 

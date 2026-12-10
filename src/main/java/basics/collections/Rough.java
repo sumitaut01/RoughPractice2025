@@ -1,6 +1,5 @@
 package basics.collections;
 
-
 //just rough work
 
 import org.testng.annotations.Test;
@@ -8,8 +7,20 @@ import org.testng.annotations.Test;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Scratchpad for the core collection types and how to loop/sort them: List,
+ * HashMap, HashSet, Comparator/Comparable, ArrayList duplicate removal, LinkedList,
+ * and TreeMap.
+ *
+ * <p>BUGS in {@link #ArrayListDemo()}: {@code hs.add} is called for both branches
+ * (the inner add always returns false), and removing by index inside a for-loop
+ * skips the element that shifts into the removed slot. Prefer
+ * {@code list.removeIf(...)} or iterate a copy.
+ *
+ * <p>In {@link #List()} printing {@code stream().sorted(...)} without a terminal
+ * operation prints the stream object, not the data - add {@code .collect(...)}.
+ */
 public class Rough {
-
 
     @Test
     public void List() {
@@ -17,7 +28,6 @@ public class Rough {
         lstr.add("sumit");
         lstr.add("neha");
         lstr.add("raj");
-
 
         //1
         for (String s : lstr) {
@@ -30,7 +40,6 @@ public class Rough {
         //neha
         //raj
 
-
         //3
         System.out.println("reverse sorting");
         System.out.println(lstr.stream().sorted(Collections.reverseOrder()));// java.util.stream.SortedOps$OfRef@5fdef03a
@@ -41,21 +50,17 @@ public class Rough {
         Collections.sort(lstr);
         System.out.println(lstr);//[neha, raj, sumit]
 
-
         //5
 
     }
 
-
     @Test
     public void HashMapDemo() {
-
 
         Map<String, String> hm = new HashMap<>();
         hm.put("Name", "Sumit");
         hm.put("Branch", "IT");
         hm.put("Year", "2004");
-
 
         //1
         System.out.println("Normal sout");
@@ -64,7 +69,6 @@ public class Rough {
         //2
         System.out.println("viafor each");
         hm.keySet().stream().forEach(k -> System.out.println(k + "===>" + hm.get(k)));
-
 
         //3
         System.out.println("via entry set");
@@ -94,7 +98,6 @@ public class Rough {
             System.out.println(s);
         }
 
-
         //3 via stream
         ss.stream().forEach(s -> System.out.println(s));
 
@@ -104,7 +107,6 @@ public class Rough {
 
     }
 
-
     @Test
     public void ComparatorDemo(){
         Comparator<Data> dName= (a,b)-> a.name.compareTo(b.name);
@@ -113,7 +115,6 @@ public class Rough {
         Arrays.sort(arr);
         System.out.println(Arrays.toString(arr));
 
-
         Arrays.sort(arr,dName);
         System.out.println(Arrays.toString(arr));//[Data:value20 data:nameAsmit, Data:value10 data:nameZagar]
 
@@ -121,9 +122,6 @@ public class Rough {
         //[value20 nameAsmit, value222 nameZagar]  //value sorting natural
         //[value20 nameAsmit, value222 nameZagar] // name sorting s in comparator
     }
-
-
-
 
     @Test
     public void ArrayListDemo(){
@@ -134,12 +132,12 @@ public class Rough {
         st.add("amit");
         st.add("sumit");
 
-
         //remove duplicates
         System.out.println("before removing");
         System.out.println(st);
         HashSet<String> hs=new HashSet<>();
         for(int i=0;i<st.size();i++) {
+            // BUG: the inner add is redundant, and remove(i) shifts later elements.
             if (hs.add(st.get(i))) {
                 hs.add(st.get(i));
             } else {
@@ -149,8 +147,6 @@ public class Rough {
         System.out.println("after  removing");
         System.out.println(st);
 
-
-
         st.forEach(s-> System.out.println(s));
         System.out.println("Iterating------");
         Iterator<String> it=st.iterator();
@@ -158,7 +154,6 @@ public class Rough {
             System.out.println(it.next());
         }
     }
-
 
     @Test
     public void LinkedList(){
@@ -173,7 +168,6 @@ public class Rough {
 
     }
 
-
     @Test
     public void TreeMapDemo(){
 
@@ -184,15 +178,9 @@ public class Rough {
         tm.put("zone", "north");
         System.out.println(tm);
 
-
-
-
-
      //   Comparable<String> cc= ((a,b)-> Integer.compare(a);
 
     }
-
-
 
     @Test
     public void Rough(){
@@ -206,10 +194,8 @@ public class Rough {
         Collections.sort(lst);
         System.out.println(lst);//[Amit, Neha, Sumit]
 
-
         Collections.reverse(lst);
         System.out.println(lst);//[Sumit, Neha, Amit]
-
 
         //
         List<String> lstfirst=new ArrayList<>();
@@ -233,18 +219,9 @@ public class Rough {
         System.out.println(Objects.equals(lstfirst, lstthird));
         System.out.println(Objects.equals(lstfirst, lstfour));
 
-
     }
 
-
-
-
-
-
-
-
 }
-
 
 class Data implements Comparable<Data> {
     int value;

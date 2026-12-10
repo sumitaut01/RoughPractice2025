@@ -1,5 +1,11 @@
 package restassured;
 
+/**
+ * Notes-only file: Jackson access modes and null handling.
+ *
+ * <p>{@code READ_ONLY} fields are accepted from JSON but never written out
+ * (ideal for server-generated ids); {@code NON_NULL} omits null fields.
+ */
 public class ReadOnly_NonNull {
 
     //public enum Access {
@@ -25,14 +31,11 @@ public class ReadOnly_NonNull {
     //    private String email;
     //}
 
-
-
     //@JsonProperty(access = READ_ONLY) means:
     //
     //✅ Receive this field from API responses
     //❌ Don't send this field in API requests
     //Perfect for server-generated fields like: id, createdAt, updatedAt, computed values
-
 
     //@Data
     //@JsonInclude(JsonInclude.Include.NON_NULL)
@@ -42,6 +45,5 @@ public class ReadOnly_NonNull {
     //    private String name;
     //    private String email;
     //}
-
 
 }

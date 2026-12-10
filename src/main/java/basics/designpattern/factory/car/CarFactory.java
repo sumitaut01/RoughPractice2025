@@ -1,5 +1,9 @@
 package basics.designpattern.factory.car;
 
+/**
+ * Factory-pattern example: one place decides which concrete {@link Car} to
+ * create, so callers only deal with the Car interface.
+ */
 public class CarFactory {
 
    Car getCar(String carType){
@@ -10,6 +14,8 @@ public class CarFactory {
        } else if (carType.equalsIgnoreCase("Sedan")) {
            return  new Sedan();
        }
+       // Matching ignores case, so "suv" and "SUV" both work.
+       // Unknown types return null (a real factory might throw instead).
        return null;
    }
 }

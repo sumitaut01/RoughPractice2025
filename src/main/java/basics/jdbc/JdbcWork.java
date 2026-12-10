@@ -2,9 +2,17 @@ package basics.jdbc;
 
 import java.sql.*;
 
+/**
+ * JDBC end-to-end read: get a {@link java.sql.Connection} from a small {@link DbUtil},
+ * prepare a SELECT, iterate the {@link java.sql.ResultSet} with {@code next()}, then close
+ * resources in reverse order.
+ *
+ * <p>NOTE: {@code DbUtil} hard-codes localhost credentials ("postgres"/"pass") and returns
+ * null on failure (main would then NPE). Prefer try-with-resources and externalized
+ * credentials. Requires a local PostgreSQL with an employees table.
+ */
 public class JdbcWork {
     public static void main(String[] args) throws SQLException {
-
 
         String stmt = "select * from employees";
         Connection con = DbUtil.getConnection("postgres");
@@ -24,12 +32,9 @@ public class JdbcWork {
         preparedStatement.close();
         con.close();
 
-
     }
 
-
 }
-
 
 class DbUtil {
     public static Connection getConnection(String dbType) {

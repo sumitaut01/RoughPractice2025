@@ -1,5 +1,9 @@
 package basics.filehandling;
 
+/**
+ * Notes-only cheat sheet: character (text) I/O vs binary I/O - which classes to use, the
+ * data unit (char vs byte), encoding handling, and when to pick each. No executable code.
+ */
 public class Theory {
 }
 
@@ -11,8 +15,6 @@ public class Theory {
 //        Encoding	Automatically handles text encoding (like UTF-8)
 //        Use cases	Reading/writing text, config files, logs
 
-
-
 //What’s New: Binary File I/O
 //        Feature	Description
 //        File type	Binary files (e.g., .jpg, .pdf, .zip, .exe, .class)
@@ -20,7 +22,6 @@ public class Theory {
 //        Data unit	Bytes (byte)
 //        Encoding	No encoding/decoding — reads raw binary
 //        Use cases	Copying files, saving images, reading PDFs, custom binary protocols
-
 
 //    When to Use What?
 //        Situation	Use This I/O

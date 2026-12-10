@@ -9,6 +9,16 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.Set;
 
+/**
+ * Window/tab switching example.
+ *
+ * <p>getWindowHandle() returns the current window's id; getWindowHandles()
+ * returns all open window ids. After clicking "New Tab", the code finds the id
+ * that is not the parent and switches to it.
+ *
+ * <p>NOTE: comparing with {@code contains()} instead of {@code equals()} works
+ * for handle ids in practice but is fragile; use equals.
+ */
 public class R6Windows {
 
     @Test
@@ -21,12 +31,12 @@ public class R6Windows {
         driver.manage().deleteAllCookies();
         driver.get(url);
 
-        System.out.println(driver.getTitle());
+        System.out.println(driver.getTitle());//parent window title
         String sParent= driver.getWindowHandle();
        WebElement ele= driver.findElement(By.xpath("//button[contains(text(),'New Tab')]"));
-       ele.click();
+       ele.click();//opens a second window/tab
 
-
+       // Window handle order is not guaranteed, so scan for the non-parent id.
        Set<String> sHandles=driver.getWindowHandles();
        String sChild="";
        for(String s:sHandles){
@@ -38,14 +48,10 @@ public class R6Windows {
 
        driver.switchTo().window(sChild);
 
-        System.out.println(driver.getTitle());
-
-
-
+        System.out.println(driver.getTitle());//child window title
 
         driver.quit();
 
     }
-
 
 }

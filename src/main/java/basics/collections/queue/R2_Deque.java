@@ -4,6 +4,12 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 //Double ended queue
+/**
+ * Deque example: a double-ended queue, so you can add/remove at both ends.
+ *
+ * <p>ArrayDeque is the usual implementation. NOTE: the local variable uses the
+ * raw Deque type here, which skips generics safety.
+ */
 public class R2_Deque {
 
     //public interface Deque<E>
@@ -14,8 +20,6 @@ public class R2_Deque {
 
         deque.add("sumit");
         deque.add("Amit");
-
-
 
     }
 }

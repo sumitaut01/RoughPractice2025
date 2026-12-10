@@ -6,6 +6,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
 import java.time.Duration;
 
+/**
+ * Radio-button example: check state, click, then re-check state.
+ *
+ * <p>isSelected() reports whether a radio/checkbox is currently chosen;
+ * getAttribute("value") reads the underlying HTML value.
+ */
 public class R2_Checkbox {
 
     @Test

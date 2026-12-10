@@ -17,6 +17,12 @@ stores User objects in List
 
  */
 
+/**
+ * In-memory repository over a List of {@link User}: add, list, findById, delete (via
+ * {@link java.util.Iterator#remove()} to avoid ConcurrentModificationException), update, and
+ * filter by role/age using a plain loop and a Stream. This is the "data access" slice of a
+ * small layered test framework (model -&gt; repository -&gt; service/tests).
+ */
 public class UserRepository {
 
     private List<User> users = new ArrayList<>();
@@ -40,8 +46,6 @@ public class UserRepository {
         return null;
     }
 
-
-
     public boolean deleteById(int id) {
 
         Iterator<User> iterator = users.iterator();
@@ -57,7 +61,6 @@ public class UserRepository {
 
         return false;
     }
-
 
     public boolean updateUser(int id, String name, String email, int age, String role) {
 
@@ -94,7 +97,6 @@ public class UserRepository {
                 .filter(user -> user.getRole().equalsIgnoreCase(role))
                 .toList();
     }
-
 
     public List<User> findByAge(int age) {
 

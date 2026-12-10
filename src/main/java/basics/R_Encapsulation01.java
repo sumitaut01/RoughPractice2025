@@ -7,7 +7,6 @@ package basics;
 //
 //Expose access through public getters/setters
 
-
 import org.w3c.dom.ls.LSOutput;
 
 //Example: Without Encapsulation (❌ Bad Practice)
@@ -19,9 +18,6 @@ import org.w3c.dom.ls.LSOutput;
 //        Person p = new Person();
 //        p.age = -100; // ❌ No control
 
-
-
-
 //🧠 Why Encapsulation?
 //        Benefit	Description
 //        Control	Add validation logic in setters
@@ -29,15 +25,18 @@ import org.w3c.dom.ls.LSOutput;
 //        Maintainability	Change internal code without affecting outside
 //        Readability & Testing	Cleaner public API
 
-
-
 //Rule	Why
 //        Make fields private	Protect direct access
 //        Use public getters/setters	Expose safe access
 //        Add validation in setters	Control data integrity
 //        Helps future-proof your class	Change internals without breaking usage
 
-
+/**
+ * Encapsulation: keep fields {@code private} and expose them through getters/setters so the
+ * class can validate and control access (e.g. reject a negative age). The header contrasts a
+ * bad public-field class with the encapsulated version and lists the benefits (control,
+ * security, maintainability, readability).
+ */
 public class R_Encapsulation01 {
     public static void main(String[] args) {
         Person p=new Person();
@@ -54,7 +53,6 @@ public class R_Encapsulation01 {
     }
 
 }
-
 
 class Person {
     private String name;  // private = hidden

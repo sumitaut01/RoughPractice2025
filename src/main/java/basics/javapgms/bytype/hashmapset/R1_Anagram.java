@@ -1,6 +1,5 @@
 package basics.javapgms.bytype.hashmapset;
 
-
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -8,6 +7,17 @@ import java.util.HashMap;
 //admirer
 //married
 // put it in hashmap and give some count
+/**
+ * Anagram check: two strings are anagrams when they contain exactly the same
+ * characters with the same counts ("admirer" / "married").
+ *
+ * <p>Two implementations: {@code main} counts str1 into a HashMap then decrements
+ * for str2 and checks all counts are back to 0; {@link #Rough()} does the same with
+ * a for-each over char arrays. Both are O(n).
+ *
+ * <p>NOTE: {@code Rough()} prints "not an anagram" but does not {@code return}, so
+ * it still prints the zero map afterwards.
+ */
 public class R1_Anagram {
     public static void main(String[] args) {
 
@@ -57,10 +67,6 @@ public class R1_Anagram {
         System.out.println("Anagrams!");
     }
 
-
-
-
-
     @Test
     public void Rough(){
 
@@ -92,12 +98,8 @@ public class R1_Anagram {
             }
         }
 
-
        //it will be 0 if anagram
         System.out.println(hm);//{a=0, r=0, d=0, e=0, i=0, m=0}
-
-
-
 
     }
 }

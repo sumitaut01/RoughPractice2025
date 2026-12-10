@@ -1,5 +1,9 @@
 package basics.javapgms;
 
+/**
+ * Count vowels and consonants, ignoring spaces and punctuation (the
+ * {@code ch >= 'a' && ch <= 'z'} check filters them out).
+ */
 public class VowelConsonantCounter {
 
     public static void main(String[] args) {

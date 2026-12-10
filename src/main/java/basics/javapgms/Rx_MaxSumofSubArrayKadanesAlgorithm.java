@@ -1,5 +1,11 @@
 package basics.javapgms;
 
+/**
+ * Kadane's algorithm: maximum sum of a contiguous subarray.
+ *
+ * <p>At each index decide whether to extend the previous subarray or start a
+ * new one at the current element. Handles all-negative arrays correctly.
+ */
 public class Rx_MaxSumofSubArrayKadanesAlgorithm {
 
     public static int maxSubArraySum(int[] arr) {

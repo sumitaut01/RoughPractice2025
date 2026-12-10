@@ -13,6 +13,11 @@ So: it’s like a factory that produces test class objects.
 import org.testng.annotations.Factory;
 import org.testng.annotations.Test;
 
+/**
+ * Demo test class created by {@link TestFactory}.
+ * Its constructor receives the browser name, so the same test code can run
+ * once per browser.
+ */
 class LoginTest {
 
     private String browser;
@@ -31,6 +36,11 @@ class LoginTest {
 
 //notice is testng, we are mentioning this class only
 // if  only method we had added, then we could have used only the class name
+/**
+ * {@code @Factory} lets TestNG create several instances of a test class,
+ * each with different constructor data. Here it creates one LoginTest per
+ * browser, so testLogin() runs three times.
+ */
  public class TestFactory {
     @Factory
     public Object[] factoryMethod() {

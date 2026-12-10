@@ -1,6 +1,11 @@
 package basics.comparablecomparable.comparator;
 import java.util.*;
 
+/**
+ * Sort by a field with {@code Comparator.comparing(a -> a.name)} - concise, without a
+ * separate class or Comparable on {@link Dem}. NOTE: the class name says "Comparable" but
+ * it actually uses a Comparator.
+ */
 public class R2_ComparableDemo {
 
     public static void main(String[] args) {
@@ -23,16 +28,9 @@ public class R2_ComparableDemo {
         Collections.sort(lDem,aName);
         System.out.println(lDem);//[Dem{name='Amit', age=2}, Dem{name='Neha', age=23}, Dem{name='Sumit', age=12}]
 
-
-
-
-
     }
 
-
 }
-
-
 
 class Dem{
 

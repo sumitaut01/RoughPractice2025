@@ -6,6 +6,14 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Catalogue of the most common {@link ChromeOptions} settings: window/incognito,
+ * notifications, SSL bypass, headless, stability flags, a download directory and
+ * hiding the automation banner.
+ *
+ * <p>NOTE: {@code --no-sandbox}/{@code --disable-dev-shm-usage} are only needed
+ * in Linux/Docker environments, and the driver is never quit at the end.
+ */
 public class ChromeOptionsDemo {
 
     public static void main(String[] args) {
@@ -83,6 +91,8 @@ public class ChromeOptionsDemo {
 
         WebDriver driver = new ChromeDriver(options);
 
+        // This site has an expired certificate - it only loads because of
+        // setAcceptInsecureCerts(true) above.
         driver.get("https://expired.badssl.com/");
 
         System.out.println(driver.getTitle());

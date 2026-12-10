@@ -3,13 +3,23 @@ package pojo;
 import java.util.List;
 
 
+/**
+ * Request body POJO for the pricing API.
+ *
+ * <p>Jackson serialises these fields to JSON automatically when the object is
+ * passed to Rest Assured's {@code body(...)}. The nested
+ * {@link #priceRequestLines} list becomes a JSON array.
+ */
 public class PriceRequest {
+    // Customer / request identification.
     private String countryCode;
     private String companyCode;
     private String customerBranch;
     private String customerNumber;
+    // If true, the pricing call should also place the order.
     private boolean isOrder;
     private String clientSystem;
+    // One entry per product being priced.
     private List<PriceRequestLine> priceRequestLines;
 
     public String getCountryCode() {
@@ -20,6 +30,7 @@ public class PriceRequest {
         this.countryCode = countryCode;
     }
 
+    /** Readable text form - used by System.out.println(request) in the tests. */
     @Override
     public String toString() {
         return "PriceRequest{" +

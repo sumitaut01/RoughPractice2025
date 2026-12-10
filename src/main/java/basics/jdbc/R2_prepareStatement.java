@@ -1,10 +1,20 @@
 package basics.jdbc;
 
-
 //considered safe as it can avoid sql injection
 
 import java.sql.*;
 
+/**
+ * JDBC with {@link java.sql.PreparedStatement}: {@code ?} placeholders are bound with
+ * setString/setDouble/setInt, so user input is data (never SQL) and injection is
+ * prevented. Shows INSERT, SELECT, UPDATE and DELETE, plus the Statement vs
+ * PreparedStatement comparison in the trailing notes.
+ *
+ * <p>NOTE: this is illustrative and will not run as-is - the static {@code con} is null
+ * (the insert block uses an empty URL in its own try scope), so the later
+ * {@code con.prepareStatement(...)} calls throw NullPointerException. Use a real
+ * connection in each try-with-resources.
+ */
 public class R2_prepareStatement {
     public static String dbString = "jdbc:postgres://someurl:port/dbName";
     public static String dbUsername = "someUsername";
@@ -14,9 +24,7 @@ public class R2_prepareStatement {
 
     public static String query2 = "select * from  employee where id=?";
 
-
     public static Connection con = null;
-
 
     public static void main(String[] args) throws SQLException {
         //Assume we have below structure
@@ -36,7 +44,6 @@ public class R2_prepareStatement {
 
         String insert = "INSERT INTO employee (name, dept, salary) VALUES (?, ?, ?)";
 
-
         try (Connection con = DriverManager.getConnection("", "", "");
              PreparedStatement ps = con.prepareStatement(insert)) {
             ps.setString(1, "Amit");
@@ -47,9 +54,7 @@ public class R2_prepareStatement {
             System.out.println(rows + " record(s) inserted.");
         } catch (Exception e) {
 
-
         }
-
 
 //                ✅ Output:
 //                1record(s)inserted.
@@ -62,7 +67,6 @@ public class R2_prepareStatement {
         while (rs.next()) {
             System.out.println(rs.getString("name") + " | " + rs.getDouble("salary"));
         }
-
 
 //                ✅ Output:
 //

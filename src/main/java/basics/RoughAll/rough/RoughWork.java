@@ -1,5 +1,10 @@
 package basics.RoughAll.rough;
 
+/**
+ * Interface reference polymorphism: {@code myWorker worker = new WokerImplementor()} calls the
+ * implementation through the interface, then creates new instances directly. Shows the
+ * "program to an interface" style used throughout the framework.
+ */
 public class RoughWork {
 
     public static void main(String[] args) {

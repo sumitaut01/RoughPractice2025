@@ -9,14 +9,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Scratchpad of short TestNG snippets: reverse number, char frequency, two-sum,
+ * word-order reverse, card masking, sort-map-by-value, array merge, binary search.
+ *
+ * <p>Each method is self-contained. NOTE: {@link #Reverse()} starts {@code rev}
+ * at {@code Integer.MIN_VALUE}, which corrupts the result (should start at 0).
+ */
 public class Rough {
-
 
     @Test
     public void Reverse() {
         int num = 54678;
         System.out.println(num);
-        int rev = Integer.MIN_VALUE;
+        int rev = Integer.MIN_VALUE; // BUG: should be 0 (see class note)
         while (num > 0) {
             rev = rev * 10 + (num % 10);
             num = num / 10;
@@ -53,7 +59,6 @@ public class Rough {
         }
     }
 
-
     @Test
     public void stringRev() {
 
@@ -64,7 +69,6 @@ public class Rough {
         }
 
     }
-
 
     @Test
     public void maskCard() {
@@ -82,7 +86,6 @@ public class Rough {
             }
         }
         System.out.println(sb);
-
 
     }
 
@@ -111,7 +114,6 @@ public class Rough {
     @Test
     public void listtoMap() {
 
-
     }
 
     @Test
@@ -119,7 +121,6 @@ public class Rough {
 
         int a[] = {1, 2, 3, 4};
         int b[] = {5, 6, 7};
-
 
         int l1 = a.length;
         int l2 = b.length;
@@ -148,10 +149,8 @@ public class Rough {
             c[k++] = b[j++];
         }
 
-
         System.out.println(Arrays.toString(c));//[1, 2, 3, 4, 5, 6, 7]
     }
-
 
     @Test
     public void binarySearch() {

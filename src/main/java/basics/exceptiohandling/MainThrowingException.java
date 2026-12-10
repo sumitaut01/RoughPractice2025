@@ -48,6 +48,12 @@ package basics.exceptiohandling;
 //Why main must be public?
 //
 //These are very common Java interview traps 😉
+/**
+ * Notes + demo for {@code throws Exception} on {@code main}. The JVM calls main; a
+ * declared checked exception propagates out of main, so an uncaught one prints a
+ * stack trace and terminates the program. Prefer a narrower {@code throws IOException}
+ * over {@code throws Exception}. The commented throw shows the crash output.
+ */
 public class MainThrowingException {
 
     public static void main(String[] args) throws Exception {
@@ -59,7 +65,5 @@ public class MainThrowingException {
         //	at basics.exceptiohandling.MainThrowingException.main(MainThrowingException.java:56)
 
     }
-
-
 
 }

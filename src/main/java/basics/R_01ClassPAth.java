@@ -1,10 +1,14 @@
 package basics;
 
+/**
+ * Reads the runtime classpath via {@code System.getProperty("java.class.path")}. The trailing
+ * notes explain what the classpath is (where the JVM finds .class files and JARs), why it
+ * matters (project classes + dependencies under ~/.m2), and the phone-contacts analogy.
+ */
 public class R_01ClassPAth {
     public static void main(String[] args) {
         String classpath = System.getProperty("java.class.path");
         System.out.println("Current classpath: " + classpath);
-
 
     }
 }

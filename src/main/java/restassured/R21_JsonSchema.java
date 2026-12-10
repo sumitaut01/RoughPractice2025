@@ -1,6 +1,5 @@
 package restassured;
 
-
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -14,13 +13,24 @@ We need below in pom for json schema validation
             <version>5.3.2</version>
         </dependency>
  */
+/**
+ * JSON Schema validation with {@code JsonSchemaValidator.matchesJsonSchema(...)}.
+ *
+ * <p>Two schema strings are declared: one correct, one with a typo in a required
+ * field ({@code "messag"}). The first request asserts the valid schema; the second
+ * is meant to fail because the response has {@code message}, not {@code messag}.
+ *
+ * <p>Requires the {@code io.rest-assured:json-schema-validator} dependency (see the
+ * pom snippet in the header). NOTE: it posts to localhost:8080, so an API must be
+ * running; the local {@code json} string at the top is unused.
+ */
 public class R21_JsonSchema {
     public static void main(String[] args) {
 
         String json = """
-                        
+
                 """;
-        String jsonSchema = """  
+        String jsonSchema = """
                 {
                         "$schema": "http://json-schema.org/draft-04/schema#",
                         "type": "object",
@@ -70,10 +80,8 @@ public class R21_JsonSchema {
                    },
                    "required": ["message", "received"]
                  }
-                 
-                
-                """;
 
+                """;
 
         String jsonSchemaValidatorInvalid= """
                 {
@@ -104,7 +112,7 @@ public class R21_JsonSchema {
                     "messag"
                   ]
                 }
-                
+
                 """;
 
 //Valid
@@ -114,7 +122,6 @@ public class R21_JsonSchema {
                 .then().assertThat()
                 .contentType(ContentType.JSON)
                 .body(JsonSchemaValidator.matchesJsonSchema(jsonSchemaValidatorValid));
-
 
         //Invalid
 

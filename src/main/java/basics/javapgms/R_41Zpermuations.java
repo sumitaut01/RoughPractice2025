@@ -1,7 +1,5 @@
 package basics.javapgms;
 
-
-
 /*
 Generating all permutations for string: abc
 abc
@@ -10,6 +8,12 @@ bac
 bca
 cab
 cba
+ */
+/**
+ * Print all permutations of a string using recursion.
+ *
+ * <p>Pick each character in turn, recurse on the remaining substring, and stop
+ * when nothing is left. There are n! results for n distinct characters.
  */
 public class R_41Zpermuations {
 

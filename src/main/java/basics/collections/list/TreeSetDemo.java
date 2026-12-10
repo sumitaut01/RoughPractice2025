@@ -5,6 +5,13 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeSet;
 
+/**
+ * TreeSet basics: a Red-Black-tree-backed sorted set (ascending natural order, no
+ * duplicates, no nulls, O(log n) operations). A custom Comparator can reverse or
+ * reorder; here {@code -compareTo} gives descending order.
+ *
+ * <p>NOTE: adding {@code null} throws NullPointerException (commented line).
+ */
 public class TreeSetDemo {
     public static void main(String[] args) {
 
@@ -33,9 +40,6 @@ public class TreeSetDemo {
 
         System.out.println(str);//[amit, juhi, neha, sumit]
 
-
-
-
         // using custom comparator. Notice - sign for negative sorting
         TreeSet<String> ts=new TreeSet<>(new Comparator<String>() {
             @Override
@@ -54,7 +58,6 @@ public class TreeSetDemo {
         //[amit, juhi, neha, sumit]
         //--After Using comparator---
         //[sumit, neha, juhi, amit]
-
 
     }
 }

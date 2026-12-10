@@ -6,12 +6,19 @@ import com.aventstack.extentreports.Status;
 import com.aventstack.extentreports.reporter.ExtentReporter;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
+/**
+ * Minimal ExtentReports usage: create a report, attach a Spark HTML reporter,
+ * create a test, log a line, then {@code flush()} to write the file.
+ *
+ * <p>{@code flush()} is mandatory - without it the report is not written.
+ * NOTE: the static fields are shared; cleaner to keep them local (as in
+ * {@link #rough3()}).
+ */
 public class ExtentRough {
 
     static ExtentReports extentReports;
     static ExtentSparkReporter extentSparkReporter;
     static ExtentTest test;
-
 
     public static void main(String[] args) {
         extentReports=new ExtentReports();
@@ -22,9 +29,6 @@ public class ExtentRough {
         extentReports.flush();
     }
 
-
-
-
     public void Rought(){
 
       extentReports=new ExtentReports();
@@ -34,9 +38,6 @@ public class ExtentRough {
       test.log(Status.INFO,"someinfo");
       extentReports.flush();
     }
-
-
-
 
     public void rough3(){
 
@@ -50,11 +51,7 @@ public class ExtentRough {
 
         test.log(Status.INFO,"somedetails");
 
-
         extentReports.flush();
-
-
-
 
     }
 }

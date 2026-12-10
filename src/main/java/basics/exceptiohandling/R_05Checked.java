@@ -7,6 +7,11 @@ import java.io.IOException;
 //        Checked exception	✅ Either catch it OR declare it with throws
 //        Unchecked exception	❌ Nothing required (handling is optional)
 
+/**
+ * Checked-exception handling contract: {@code methodOne} declares
+ * {@code throws IOException}; {@code methodTwo} catches it; {@code methodThree}
+ * re-declares it so the caller deals with it. Unchecked exceptions would need neither.
+ */
 public class R_05Checked {
 
     // Method 1: Throws a checked exception
@@ -31,6 +36,5 @@ public class R_05Checked {
     public static void main(String[] args) {
 
     }
-
 
 }

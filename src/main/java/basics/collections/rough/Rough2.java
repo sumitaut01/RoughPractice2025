@@ -4,19 +4,21 @@ import org.testng.annotations.Test;
 
 import java.util.*;
 
+/**
+ * More collection practice: {@code List.addFirst} (List is a SequencedCollection in
+ * Java 21+), HashSet duplicate handling and clear(), and a TreeMap with a
+ * length-based Comparator.
+ *
+ * <p>NOTE: in {@link #Map()} the length Comparator makes "name" and "city" (both 4
+ * chars) equal, so {@code tm2} collapses to one entry {@code {city=sneha}} - the same
+ * compare==0 trap as {@code TreeMapTricky}.
+ */
 public class Rough2 {
-
-
 
     @Test
     public void Template(){
 
-
-
-
     }
-
-
 
     @Test
     public void ListWork(){
@@ -28,22 +30,13 @@ public class Rough2 {
         lst.addFirst("Amit");
         System.out.println(lst);//[Amit, Sumit, Neha]
 
-
         System.out.println(lst.indexOf("Neha"));//2
         System.out.println(lst.indexOf("nivi"));//-1
         System.out.println(lst.contains("Neha"));//true
 
-
-
-
         //ArrayList
 
-
-
-
-
     }
-
 
     @Test
     public void SetDemo(){
@@ -56,11 +49,9 @@ public class Rough2 {
 
         System.out.println(names);//[neha, sumit]
 
-
         for(String s:names){
             System.out.println(s);
         }
-
 
         //
 
@@ -70,10 +61,8 @@ public class Rough2 {
         //[]
     }
 
-
     @Test
     public void Map(){
-
 
         TreeMap<String,String> tm=new TreeMap<>();
 
@@ -82,7 +71,6 @@ public class Rough2 {
 
         System.out.println(tm);//{city=nagpur, name=sneha}
    //notice c key came first
-
 
         TreeMap<String,String> tm2=new TreeMap<>(new Comparator<String>() {
             @Override
@@ -97,7 +85,5 @@ public class Rough2 {
         System.out.println(tm2);//{city=sneha}
 
     }
-
-
 
 }

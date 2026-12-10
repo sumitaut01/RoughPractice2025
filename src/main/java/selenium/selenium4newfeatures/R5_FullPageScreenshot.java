@@ -10,6 +10,13 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import java.io.File;
 import java.io.IOException;
 
+/**
+ * Full-page screenshot: Firefox exposes getFullPageScreenshotAs(); Chrome only
+ * gives the visible viewport through TakesScreenshot.
+ *
+ * <p>NOTE: the "./screenshot" directory must already exist, otherwise the copy
+ * throws IOException.
+ */
 public class R5_FullPageScreenshot {
 
     //works on firefox only
@@ -20,15 +27,15 @@ public class R5_FullPageScreenshot {
         driver.manage().window().maximize();
 
         if(driver instanceof FirefoxDriver) {
-            //Full Page
+            //Full Page - Firefox-only API.
             File fullPage = ((FirefoxDriver) driver).getFullPageScreenshotAs(OutputType.FILE);
             FileUtils.copyFile(fullPage, new File("./screenshot/fullpage.jpg"));
 
         }else if(driver instanceof ChromeDriver) {
+            // Chrome: only the visible viewport.
             File pageScreenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
             FileUtils.copyFile(pageScreenshot, new File("./screenshot/page.jpg"));
 
         }
     }
 }
-

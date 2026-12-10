@@ -1,6 +1,5 @@
 package basics.collections.list;
 
-
 //What Does “Backed by Dynamic Array” Mean?
 //        🔹 A "backed by" structure means:Internally, the data structure uses another structure to store and manage its elements.
 //        So when we say:ArrayList is backed by a dynamic array
@@ -20,7 +19,6 @@ package basics.collections.list;
 //        Provides random access using index.
 //        Not thread-safe (use Collections.synchronizedList() for safety
 
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -33,7 +31,6 @@ import java.util.List;
 //        remove(index)	O(n) – shift elements
 //        contains(val)	O(n) – linear scan
 
-
 /*
 public class ArrayList<E> extends AbstractList<E>
         implements List<E>, RandomAccess, Cloneable, java.io.Serializable {
@@ -41,6 +38,13 @@ public class ArrayList<E> extends AbstractList<E>
     private Object[] elementData; // The backing array
     private int size;
 }
+ */
+/**
+ * ArrayList example: a resizable-array implementation of List.
+ *
+ * <p>Key points: insertion order is kept, duplicates are allowed, index access
+ * is O(1), and the list is not thread-safe. The notes below explain the
+ * internal backing array and the cost of each operation.
  */
 public class ArrayListDemo {
 
@@ -79,8 +83,8 @@ public class ArrayListDemo {
         System.out.println(lStr);//[Jason, Jmes, Chase]
 
         //sublist
+        // subList(from, to) is inclusive of from and exclusive of to.
         System.out.println(lStr.subList(0,1));//Jason
-
 
         //Sorting
         List<String> names=List.of("D","A","B","C");
@@ -98,7 +102,6 @@ public class ArrayListDemo {
 
         Collections.sort(names2);
         System.out.println(names2);//[A, B, D]
-
 
         Collections.reverse(names2);
         System.out.println(names2);//[D, B, A]

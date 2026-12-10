@@ -8,35 +8,35 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * ChromeOptions examples: mobile emulation, insecure certs, incognito and
+ * hiding the "Chrome is being controlled by automated software" infobar.
+ */
 public class R7_TestBrowserOptions {
- 
+
 	public static void main(String[] args) {
- 
- 
+
 		Map<String,String> mobileEm = new HashMap<String,String>();
 		mobileEm.put("deviceName", "iPhone X");
-		
+
 		ChromeOptions opt = new ChromeOptions();
 		//opt.addArguments("--headless");
 		opt.setAcceptInsecureCerts(true);
 		//opt.addArguments("disable-infobars");
 		//opt.addArguments("window-size=1400,1000");
 		opt.addArguments("incognito");
-		
+
 		opt.setExperimentalOption("excludeSwitches", Collections.singletonList("enable-automation"));
+		// Emulate an iPhone X viewport/user agent.
 		opt.setExperimentalOption("mobileEmulation",mobileEm );
-		
 
 		WebDriver driver = new ChromeDriver(opt);
 		driver.get("https://selenium.dev/");
-		
+
 		System.out.println(driver.getTitle());
 
-
 		driver.quit();
-		
-		
-		
+
 	}
- 
+
 }

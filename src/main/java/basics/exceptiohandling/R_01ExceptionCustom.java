@@ -1,10 +1,14 @@
 package basics.exceptiohandling;
 
-
 //Step 1: Extend from Exception(Checked)
 // or RuntimeException(unchecked)
 
-
+/**
+ * Custom UNCHECKED exception scenario: {@link InvalidAgeException} extends
+ * {@link RuntimeException}, so {@code registerUser} needs no {@code throws} clause and
+ * the caller may catch it or not. Age 15 triggers the exception; the catch prints its
+ * message.
+ */
 public class R_01ExceptionCustom {
 
     public static void main(String[] args)  {

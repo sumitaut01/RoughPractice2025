@@ -14,7 +14,15 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Converts a JSON array into POJOs and builds a nested request object
+ * (PriceRequest contains a list of PriceRequestLine).
+ *
+ * <p>Data file: {@code src/test/resources/PricingRequestSample.json}.
+ * The final POST is commented out, so this test only prints the object.
+ */
 public class R3_PojoJson {
+    /** Builds one PriceRequest per JSON entry from the data provider. */
     @Test(dataProvider = "jsonFlowProvider")
     public void testPriceComparison(Map<String, Object> testData) {
         // 1. Create the Main Request Object
@@ -28,6 +36,7 @@ public class R3_PojoJson {
 
         // 2. Build the List of Products (The nested "priceRequestLines")
         // Let's say your JSON data provides an array of products
+        // Unchecked cast: Jackson produced Maps, not typed objects.
         List<Map<String, Object>> productsData = (List<Map<String, Object>>) testData.get("products");
 
         List<PriceRequestLine> lines = new ArrayList<>();
@@ -55,6 +64,9 @@ public class R3_PojoJson {
     }
 
 
+    /**
+     * TestNG data provider: one Map per entry in PricingRequestSample.json.
+     */
     @DataProvider(name = "jsonFlowProvider")
     public Iterator<Object[]> getJsonData() throws IOException {
         ObjectMapper mapper = new ObjectMapper();

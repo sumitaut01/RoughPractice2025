@@ -7,6 +7,11 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+/**
+ * ThreadLocal driver pattern with TestNG lifecycle: create a driver in
+ * {@code @BeforeMethod}, store it in {@link DriverManager}, use it in the test, then
+ * quit and clear it in {@code @AfterMethod}. This keeps parallel methods isolated.
+ */
 public class TestExample {
 
     @BeforeMethod
@@ -33,5 +38,3 @@ public class TestExample {
         DriverManager.remove();
     }
 }
-
-

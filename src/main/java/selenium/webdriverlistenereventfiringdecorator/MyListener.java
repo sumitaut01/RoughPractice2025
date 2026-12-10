@@ -4,15 +4,21 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.events.WebDriverListener;
 
+/**
+ * Custom {@link WebDriverListener}: the {@code after*} callbacks fire once the
+ * wrapped driver performs an action. Implement only the hooks you need - the
+ * interface supplies no-op defaults for the rest.
+ *
+ * <p>NOTE: the overrides lack {@code @Override} (harmless but easy to mistype),
+ * and {@link #afterSendKeys} prints the keys one per line.
+ */
 public class MyListener implements WebDriverListener {
-
 
     public void afterClick(WebElement element) {
 
         System.out.println("Clicking on an Element : " + element);
 
     }
-
 
     public void afterQuit(WebDriver driver) {
         System.out.println("Test execution completed");
@@ -24,14 +30,11 @@ public class MyListener implements WebDriverListener {
 
     public void afterSendKeys(WebElement element, CharSequence... keysToSend) {
 
-
         System.out.println("Typing in an Element : " + element + " entered the value as : ");
         for (int i = 0; i < keysToSend.length; i++) {
             System.out.println(keysToSend[i] + " ");
         }
 
-
     }
-
 
 }

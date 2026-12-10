@@ -7,14 +7,19 @@ package basics.stringbuilderbuffer;
 //thread safe
 //mutable
 //slower than s builder as  thred safe
+/**
+ * StringBuffer vs String equality gotcha: {@code StringBuffer.equals} is NOT content-based
+ * (it is reference equality, inherited from Object), so {@code rev.equals(orig)} is always
+ * false even when the characters match. Compare with {@code rev.toString().equals(...)} -
+ * shown as the correct approach. Also a nice palindrome check after stripping
+ * punctuation with {@code replaceAll("[^A-Za-z0-9]", "")}.
+ */
 public class R2_StringbufferAndEqualsImportant {
 
     public static void main(String[] args) {
 
-
         StringBuffer stringBuffer=new StringBuffer();
         stringBuffer.append("f").append("u");
-
 
         //Very important:
 
@@ -31,7 +36,6 @@ public class R2_StringbufferAndEqualsImportant {
         //rev is a StringBuffer, orig is a String. StringBuffer does not override equals() to compare contents, so rev.equals(orig) just uses Object.equals (reference equality) and will always be false when comparing different objects/types.
         //
         //So even if their textual content matched, rev.equals(orig) would still be false.
-
 
         //Right Reason:
         System.out.println(rev.toString().equalsIgnoreCase(orig));//true

@@ -1,5 +1,6 @@
 package basics.collections.map;
 
+/** Notes-only file: Hashtable and where it sits in the Map hierarchy. */
 public class theory {
 }
 

@@ -8,6 +8,11 @@ import java.util.Optional;
 //Where It's Used
 //Optional is primarily used as a method return type to indicate that a method might not have a result.
 // It's not intended to be used as a field in a class, a method parameter, or in a collection.
+/**
+ * {@link java.util.Optional} as a null-safe return container: {@code Optional.ofNullable(x)}
+ * plus {@code orElse(default)} avoids NullPointerException when a field may be absent. The
+ * header explains that Optional is intended for return types, not fields or parameters.
+ */
 public class R_XOptional {
     public static void main(String[] args) {
 
@@ -28,7 +33,3 @@ public class R_XOptional {
             this.college = college;
         }
     }
-
-
-
-

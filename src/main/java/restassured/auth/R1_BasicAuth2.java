@@ -5,6 +5,10 @@ import io.restassured.response.Response;
 
 //https://the-internet.herokuapp.com/basic_auth
 //admin/admin
+/**
+ * Basic auth against the-internet.herokuapp.com (admin/admin), a common practice
+ * site. Same idea as {@link R1_BasicAuth}, returning an HTML page instead of JSON.
+ */
 public class R1_BasicAuth2 {
     public static void main(String[] args) {
         Response response= RestAssured.given().auth().basic("admin", "admin")

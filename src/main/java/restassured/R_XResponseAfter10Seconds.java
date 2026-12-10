@@ -7,7 +7,6 @@ import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import org.testng.annotations.Test;
 
-
 //Commonly Tuned Parameters
 //
 //Here are a few useful params you might see in RestAssured + Apache HttpClient:
@@ -18,17 +17,24 @@ import org.testng.annotations.Test;
 //http.connection-manager.timeout	Max time (ms) waiting for a connection from connection pool.
 //http.connection.stalecheck	Whether to check if a connection is still valid before reusing.
 
+/**
+ * Timeout tuning with {@link RestAssuredConfig} / {@code HttpClientConfig}:
+ * a short call that succeeds, then the same slow endpoint with a too-small
+ * connection timeout that throws {@link java.net.SocketTimeoutException}.
+ *
+ * <p>The {@code http.connection.timeout}/{@code http.socket.timeout} knobs are
+ * explained in the header comment. NOTE: the 10s delay comes from an external
+ * site, so the "success" case is network-dependent.
+ */
 public class R_XResponseAfter10Seconds {
 
     public static void main(String[] args) {
+       // First request: fits within the configured timeout.
        Response10SecondDelayHandled();
 
+        // Second request: same endpoint but a 1s client timeout -> SocketTimeoutException.
         Response10SecondDelayNOTHandled();//Exception in thread "main" java.net.SocketTimeoutException: Read timed out
     }
-
-
-
-
 
     static void Response10SecondDelayHandled() {
 
@@ -80,9 +86,7 @@ public class R_XResponseAfter10Seconds {
         //
         //Process finished with exit code 0
 
-
     }
-
 
     static void Response10SecondDelayNOTHandled() {
 
@@ -100,7 +104,6 @@ public class R_XResponseAfter10Seconds {
         request.config(config);
 
         request.post().then().log().all();
-
 
     }
 }

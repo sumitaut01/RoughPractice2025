@@ -4,6 +4,12 @@ import org.testng.annotations.Test;
 
 import java.util.Arrays;
 
+/**
+ * Move all 0s to the left and all 1s to the right (two-pointer partition).
+ *
+ * <p>{@code main} uses left/right pointers; the test method uses a slower
+ * one-pass swap with a "next zero position" index. Both run in O(n).
+ */
 public class R4_Segregate0and1inArray {
     public static void main(String[] args) {
         int[] arr = {1, 0, 1, 1, 0, 0, 0};
@@ -37,9 +43,6 @@ public class R4_Segregate0and1inArray {
         System.out.println("After: => " + Arrays.toString(arr));
     }
 
-
-
-
     @Test
     public void Rough() {
         int[] arr = {1, 0, 1, 1, 0, 0, 0};
@@ -58,4 +61,3 @@ public class R4_Segregate0and1inArray {
     }
 
     }
-

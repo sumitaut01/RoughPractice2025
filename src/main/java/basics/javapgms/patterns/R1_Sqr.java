@@ -1,8 +1,13 @@
 package basjcs.javapgms.patterns;
 
+/**
+ * Solid 3x3 square of stars.
+ *
+ * <p>NOTE: the package declaration says {@code basjcs...} (typo) which does not
+ * match the folder {@code basics/javapgms/patterns}. It still compiles because the
+ * package name is only metadata, but it belongs in the {@code basics} package.
+ */
 public class R1_Sqr {
-
-
 
     public static void main(String[] args) {
         for (int i = 0; i< 3; i++) {
@@ -10,10 +15,8 @@ public class R1_Sqr {
 
                 System.out.print("*");
 
-
             }
             System.out.println("");
-
 
         }
     }

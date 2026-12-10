@@ -5,12 +5,10 @@ import selenium.mywebdriver.SearchContext;
 import selenium.mywebdriver.TakesScreenshot;
 import selenium.mywebdriver.WebDriver;
 
-
 interface ISearchContext {
     void findElement();
     void findElements();
 }
-
 
  interface IJavaScriptExecutor{
     void executeScript();
@@ -19,8 +17,6 @@ interface ISearchContext {
 interface IWebDriver extends  ISearchContext{
     String getUrl();
 }
-
-
 
 interface IWebElement extends SearchContext, ITakesScreenShot {
     String click();
@@ -60,16 +56,21 @@ class CRemoteWebDriver implements  ISearchContext,IWebDriver,IJavaScriptExecutor
 
 class CChromiumDriver extends CRemoteWebDriver {
 
-
 }
 
 class CChromeDriver extends CChromiumDriver{
 
-
-
 }
 
-
+/**
+ * A hand-built model of Selenium's hierarchy to show how the pieces fit.
+ *
+ * <p>{@code IWebDriver} extends {@code ISearchContext}, {@code CChromiumDriver}
+ * extends {@code CRemoteWebDriver}, and {@code CChromeDriver} extends
+ * {@code CChromiumDriver}. Interfaces are combined via multiple inheritance, just
+ * like the real RemoteWebDriver implements WebDriver, JavascriptExecutor,
+ * TakesScreenshot and more.
+ */
 public class MyHierarchy {
     public static void main(String[] args) {
         CRemoteWebDriver remoteWebDriver=new CRemoteWebDriver();
@@ -77,29 +78,6 @@ public class MyHierarchy {
         System.out.println(((ITakesScreenShot) webDriver).getClass().descriptorString());
         ((ITakesScreenShot) webDriver).getScreenShotAs();
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 
 }
-
-
-
-
-
-
-

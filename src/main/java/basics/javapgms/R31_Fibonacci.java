@@ -2,6 +2,13 @@ package basics.javapgms;
 
 import org.testng.annotations.Test;
 
+/**
+ * Fibonacci sequences - three variants of the same iterative idea.
+ *
+ * <p>Print the first two terms, then repeatedly add the previous two.
+ * NOTE: {@link #rough()} has a bug: {@code b = c; a = b;} makes a equal to the
+ * new b, so the sequence repeats instead of advancing.
+ */
 public class R31_Fibonacci {
 
     public static void main(String[] args) {
@@ -23,7 +30,6 @@ public class R31_Fibonacci {
 //0 1 1 2 3 5
     }
 
-
     @Test
     public void rough(){
 
@@ -34,6 +40,7 @@ public class R31_Fibonacci {
 
             int c=a+b;
             System.out.println(" "+c);
+            // BUG: a must be set to the OLD b before b changes (see Rough() below).
             b=c;
             a=b;
 
@@ -56,17 +63,13 @@ public class R31_Fibonacci {
            b=c;
         }
 
-
-
     }
-
 
     public void Rough2() {
 
         int first = 0;
         int second = 1;
         System.out.println(first + " " + second);
-
 
     }
 }

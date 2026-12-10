@@ -2,6 +2,12 @@ package basics;
 
 import java.util.Date;
 
+/**
+ * Access modifiers within a package: {@code age} is package-private (default), {@code name}
+ * is {@code protected} and {@code dob} is {@code private}. The subclass
+ * {@link R_XAccess_Child} can read the default and protected members but not the private
+ * {@code methodOne()}.
+ */
 public class R_XAccess {
     int age;
     protected String name;
@@ -12,7 +18,6 @@ public class R_XAccess {
     }
 
 }
-
 
 class R_XAccess_Child extends  R_XAccess{
     public void setData(){

@@ -1,5 +1,9 @@
 package basics;
 
+/**
+ * Minimal generic class: {@code Gen<T>} holds one {@code T}, so the same class works as
+ * {@code Gen<String>} or {@code Gen<Integer>} with compile-time type safety and no casts.
+ */
 public class R_XGenerics {
 
     public static void main(String[] args) {
@@ -15,11 +19,9 @@ public class R_XGenerics {
 
 }
 
-
 class Gen<T>{
 
     private  T data;
-
 
     public void setData(T data){
         this.data=data;

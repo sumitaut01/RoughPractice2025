@@ -2,6 +2,15 @@ package basics.equalshashcodetostring;
 
 import lombok.*;
 
+/**
+ * equals/hashCode/toString by hand vs. Lombok. Plain {@link Student} has none of them, so
+ * {@code toString()} prints the default {@code Class@hash}. {@link StudentWithEquals} uses
+ * Lombok {@code @Data} + {@code @AllArgsConstructor}, which generate getters/setters,
+ * equals, hashCode and a readable toString.
+ *
+ * <p>NOTE: {@link Student}'s 4-arg constructor ignores {@code lastName}, a bug in the demo
+ * class. Also {@code @Getter/@Setter/@EqualsAndHashCode} are redundant under {@code @Data}.
+ */
 public class Demo {
     public static void main(String[] args) {
 
@@ -30,7 +39,6 @@ class Student{
         this.age=age;
         this.firstName=firstName;
     }
-
 
     public String getCollege(){
         return college;
@@ -63,8 +71,6 @@ class Student{
     }
 }
 
-
-
 @Data
 @AllArgsConstructor
 @EqualsAndHashCode// @Data will take care of this. Redundant
@@ -76,4 +82,3 @@ class StudentWithEquals{
     String firstName;
     String lastName;
 }
-

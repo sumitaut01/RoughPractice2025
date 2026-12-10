@@ -29,11 +29,17 @@ package basics.filehandling;
 //         System.out.println(line);
 //         }
 
-
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * {@link java.io.FileReader} vs {@link java.io.BufferedReader} (see the header notes):
+ * FileReader reads one char at a time (slow); BufferedReader adds a buffer and
+ * {@code readLine()}. The demo writes "first"+"second" to demo.txt then reads it back one
+ * character at a time, printing each char on its own line (including the newline from the
+ * system).
+ */
 public class FileReaderDemo {
 
     public static void main(String[] args) throws IOException {

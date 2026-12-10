@@ -8,6 +8,12 @@ import org.testng.annotations.Test;
 
 import java.util.List;
 
+/**
+ * Broken-link checker: collect all anchors, then send a HEAD request to each.
+ *
+ * <p>Status &gt;= 400 is reported as broken. NOTE: many servers reject HEAD
+ * (403/405) even for working pages, so this can produce false positives.
+ */
 public class BrokenLinksTest {
 
     @Test
@@ -43,6 +49,7 @@ public class BrokenLinksTest {
                     System.out.println("ok link=>"+url);
                 }
 
+                // NOTE: 200 is printed twice (here and in the else branch).
                 if (statusCode >= 400) {
                     System.out.println("❌ Broken link: " + url +
                                        " | Status: " + statusCode);

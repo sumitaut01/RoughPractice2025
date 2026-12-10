@@ -9,7 +9,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 //
 //Fail-safe iterators are thread-safe but slower because of internal copying.
 
-
 //Fail-Safe Iterators
 //📌 Definition:
 //
@@ -18,6 +17,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
 //
 //✅ Found in concurrent collections:
 //CopyOnWriteArrayList, ConcurrentHashMap, etc
+/**
+ * Fail-safe demonstration: {@link java.util.concurrent.CopyOnWriteArrayList} iterates over
+ * a snapshot, so adding "D" during iteration is allowed and yields [A, B, C, D, D, D].
+ *
+ * <p>NOTE: the ConcurrentHashMap block has a bug - the second loop tests
+ * {@code itr.hasNext()} (the exhausted list iterator) while calling {@code itr2.next()},
+ * so the loop never runs and "D" is never added (output stays {1=A, 2=B, 3=C}).
+ */
 public class FailSafeExample {
     public static void main(String[] args) {
         CopyOnWriteArrayList<String> list = new CopyOnWriteArrayList<>();
@@ -33,7 +40,6 @@ public class FailSafeExample {
 
         System.out.println("Final List: " + list);
 
-
     //Notice:
     //It didn’t throw an exception.
     //The iterator used an internal copy (snapshot), so modifications happened on the actual list separately.
@@ -41,7 +47,6 @@ public class FailSafeExample {
 //            B
 //    C
 //    Final List: [A, B, C, D, D, D]
-
 
         //using ConcurrentHashMap
     Map<Integer, String> cmap = new ConcurrentHashMap<>();

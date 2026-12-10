@@ -9,6 +9,10 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.Set;
 
+/**
+ * Window/tab switching: legacy getWindowHandles() loop and Selenium 4's
+ * {@code switchTo().newWindow(...)}.
+ */
 public class R3_WindowsSwitching {
 
     @Test
@@ -29,6 +33,7 @@ public class R3_WindowsSwitching {
 //Current Window title is Automation Testing Practice
         Set<String> sHandles = driver.getWindowHandles();
         for (String s : sHandles) {
+            // Every handle except the parent is (assumed to be) the child.
             if(!s.equals(sParent)) {
                 driver.switchTo().window(s);
                 System.out.println("Child Window title is "+driver.getTitle());
@@ -37,7 +42,6 @@ public class R3_WindowsSwitching {
         }
         driver.quit();
     }
-
 
     @Test
     public void SwitchToNewWindow() {
@@ -48,6 +52,7 @@ public class R3_WindowsSwitching {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(2));
         driver.get("https://testautomationpractice.blogspot.com/");
         System.out.println("Parent Window title is "+driver.getTitle());
+        // Selenium 4: opens and switches to a new window, then a new tab.
         driver.switchTo().newWindow(WindowType.WINDOW);//window
         driver.switchTo().newWindow(WindowType.TAB);//tab
 

@@ -6,6 +6,15 @@ import java.beans.Transient;
 import java.io.*;
 
 // add transient field as well which won't get serialized
+/**
+ * Java serialization with a {@code transient} field: {@link MyClass} implements
+ * {@link java.io.Serializable}, so it can be written with ObjectOutputStream and read
+ * back. {@code privateFiled} is transient, so it is NOT stored and comes back as the
+ * default 0 (contrast the printed "15" before and "0" after the round trip).
+ *
+ * <p>NOTE: the {@code java.beans.Transient} import is the wrong type and unused - the
+ * keyword {@code transient} is what matters.
+ */
 public class R2_Serializable {
 
     public static void main(String[] args) throws IOException, ClassNotFoundException {
@@ -17,13 +26,11 @@ public class R2_Serializable {
         //Object Crated
         //MyClass{batch=12, collegeCode=1200 privatefiled 15}
 
-
         //below line possible only because MyClass implements Serializable
         // //Serialize- Writing Object State
         ObjectOutputStream objectOutputStream = new ObjectOutputStream(new FileOutputStream("MyClass.ser"));
         objectOutputStream.writeObject(obj1);
         objectOutputStream.close();
-
 
         //Deserialize
         ObjectInputStream objectInputStream = new ObjectInputStream(new FileInputStream("MyClass.ser"));
@@ -33,9 +40,7 @@ public class R2_Serializable {
         //Object Deserialized
         //MyClass{batch=12, collegeCode=1200 privatefiled 0}
 
-
     }
-
 
     @Test
     public void rough() throws IOException, ClassNotFoundException {
@@ -44,7 +49,6 @@ public class R2_Serializable {
         ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream("right.ser"));
         outputStream.writeObject(myClass);
 
-
         ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream("right.ser"));
 
         MyClass obj = (MyClass) inputStream.readObject();
@@ -52,9 +56,6 @@ public class R2_Serializable {
 
     }
 }
-
-
-
 
 class MyClass implements Serializable {
     int batch;

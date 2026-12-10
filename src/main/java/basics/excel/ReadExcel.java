@@ -8,6 +8,12 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+/**
+ * Read Users.xlsx with POI using a {@link org.apache.poi.ss.usermodel.DataFormatter}, which
+ * renders numeric and string cells uniformly (so ages print correctly). The {@code main}
+ * reads row 0..last inclusive; the {@code @Test} variant loops {@code i < rowCount} and so
+ * skips the last row.
+ */
 public class ReadExcel {
     public static void main(String[] args) throws IOException {
         FileInputStream fis = new FileInputStream("Users.xlsx");
@@ -29,9 +35,6 @@ public class ReadExcel {
         fis.close();
     }
 
-
-
-
     @Test
     public void test() throws IOException {
 
@@ -51,8 +54,3 @@ public class ReadExcel {
         workbook.close();
     }
 }
-
-
-
-
-

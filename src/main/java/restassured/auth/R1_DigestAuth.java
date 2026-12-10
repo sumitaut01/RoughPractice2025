@@ -4,6 +4,13 @@ import io.restassured.RestAssured;
 import io.restassured.response.Response;
 
 //Same as basis but encrypts credentials
+/**
+ * HTTP Digest auth via {@code auth().digest(user, pass)}.
+ *
+ * <p>Unlike Basic, the password is never sent; the server sends a nonce and the
+ * client returns a hash challenge response. The comment "encrypts credentials" is
+ * imprecise - it is a challenge/response hash, not encryption.
+ */
 public class R1_DigestAuth {
 
     public static void main(String[] args) {
@@ -26,7 +33,6 @@ public class R1_DigestAuth {
         //Multiparts:		<none>
         //Body:			<none>
 
-
         //HTTP/1.1 200 OK
         //Date: Wed, 20 Aug 2025 04:38:23 GMT
         //Content-Type: application/json; charset=utf-8
@@ -39,10 +45,6 @@ public class R1_DigestAuth {
         //{
         //    "authenticated": true
         //}
-
-
-
-
 
     }
 }

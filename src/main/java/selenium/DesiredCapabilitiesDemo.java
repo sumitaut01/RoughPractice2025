@@ -27,6 +27,15 @@ cap.setCapability("acceptInsecureCerts", true);
 
 WebDriver driver = new ChromeDriver(cap);
  */
+/**
+ * Legacy {@link DesiredCapabilities} usage.
+ *
+ * <p>Selenium 4 prefers browser-specific option classes ({@code ChromeOptions},
+ * {@code FirefoxOptions}, ...) which implement capabilities internally.
+ * DesiredCapabilities still works and is common in old frameworks and Grid
+ * setups. NOTE: the WebDriver creation is commented out, so this test only
+ * builds the capability object.
+ */
 public class DesiredCapabilitiesDemo {
 
     @Test
@@ -35,6 +44,7 @@ public class DesiredCapabilitiesDemo {
         DesiredCapabilities cap = new DesiredCapabilities();
         cap.setBrowserName("chrome");
         cap.setCapability("acceptInsecureCerts", true);
+        // Modern replacement: new ChromeOptions().setAcceptInsecureCerts(true)
         //WebDriver driver = new ChromeDriver(cap);
     }
 }

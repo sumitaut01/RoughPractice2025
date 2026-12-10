@@ -1,7 +1,6 @@
 package selenium;
 
 import org.apache.commons.io.FileUtils;
-import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
@@ -9,12 +8,17 @@ import org.testng.annotations.Test;
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
-import java.util.List;
 
+/**
+ * Screenshot examples.
+ *
+ * <p>{@code getScreenshotAs(OutputType.FILE)} returns a temp file that is copied
+ * to {@code test.png} in the project root. BASE64 returns the image as text,
+ * useful for embedding in reports.
+ */
 public class R_10ScreenShot {
 
     public static void main(String[] args) throws IOException, InterruptedException {
-
 
         WebDriver driver = new ChromeDriver();
 
@@ -26,12 +30,11 @@ public class R_10ScreenShot {
         driver.get("https://www.selenium.dev/");
         JavascriptExecutor js=(JavascriptExecutor)driver;
 
-
-
         TakesScreenshot tsc = (TakesScreenshot) driver;
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
         File srcFile = tsc.getScreenshotAs(OutputType.FILE);
+        // Saves into the working directory (project root).
         File dest = new File("test.png");
         FileUtils.copyFile(srcFile,dest);
 
@@ -45,14 +48,11 @@ public class R_10ScreenShot {
 
     }
 
-
-
     @Test
     public void Rough(){
 
         WebDriver driver = new ChromeDriver();
         String image=((TakesScreenshot)driver).getScreenshotAs(OutputType.BASE64);
-
 
     }
 }

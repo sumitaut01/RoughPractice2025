@@ -5,14 +5,17 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
+/**
+ * Quick round-up of the four core functional interfaces (custom {@link fa}, Supplier,
+ * Predicate, Function, Consumer). Most return values are ignored here - the point is
+ * the lambda shapes, not the output.
+ */
 public class Rough {
-
 
     public static void main(String[] args) {
 
         fa ff=()->System.out.println("runn");
         ff.test();
-
 
         //supplier
         Supplier<String> st= ()->"Sumit";
@@ -28,16 +31,13 @@ public class Rough {
 
         //map
 
-
         //consumer
 
         Consumer<String> dd= s-> System.out.println(s);
         dd.accept("sumit");
 
-
     }
 }
-
 
 interface  fa{
     void test();

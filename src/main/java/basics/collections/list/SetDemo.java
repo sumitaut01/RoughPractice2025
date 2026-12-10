@@ -1,6 +1,5 @@
 package basics.collections.list;
 
-import java.sql.SQLOutput;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -14,14 +13,12 @@ import java.util.Set;
 //        LinkedHashSet	✅ Insertion Order	❌ No	Hash table + linked list
 //        TreeSet	✅ Sorted (natural/comparator)	❌ No	Red-black tree (BST)
 
-
 //Let’s Focus on HashSet
 //        🔧 Internal Working
 //        Uses a hash table
 //        Elements are hashed to a bucket
 //        No ordering is guaranteed
 //        Duplicates are silently ignored
-
 
 //Common Operations
 //        Method	Return Type	Description
@@ -31,7 +28,6 @@ import java.util.Set;
 //        isEmpty()	boolean	True if set is empty
 //        size()	int	Number of elements in set
 //        clear()	void	Removes all elements
-
 
 //Behind the Scenes
 //        When you do:
@@ -52,7 +48,12 @@ import java.util.Set;
 //        Thread-safe?	❌ No
 //        Performance	✅ Fast (O(1) operations)
 
-
+/**
+ * Set example (HashSet): no duplicates and no guaranteed order.
+ *
+ * <p>add() returns false when the element is already present. The notes above
+ * the class compare HashSet, LinkedHashSet and TreeSet.
+ */
 public class SetDemo {
 
     public static void main(String[] args) {
@@ -60,14 +61,14 @@ public class SetDemo {
         Set<String> hs=new HashSet<>();
         System.out.println(hs.add("First"));//true
         System.out.println(hs.add("Second"));//true
-        System.out.println(hs.add("Second"));//false
+        System.out.println(hs.add("Second"));//false - duplicate is ignored
 
+        // Four equivalent ways to walk a set; order is not guaranteed.
         for(String s:hs){
             System.out.println(s);
             //Second
             //First
         }
-
 
         hs.forEach(s-> System.out.println(s));
         //Second
@@ -76,11 +77,9 @@ public class SetDemo {
         //
        hs.forEach(System.out::println);
 
-
         hs.stream().forEach(s-> System.out.println(s));
         //Second
         //First
-
 
     }
 }

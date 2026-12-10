@@ -5,8 +5,6 @@ package basics.exceptiohandling;
 //        For example:
 //        int x = 5 / 0;  // ❌ ArithmeticException: / by zero
 
-
-
 //Step 2: Exception Hierarchy
 //        java.lang.Throwable
 //        ├── Error            (e.g., OutOfMemoryError, StackOverflowError)
@@ -15,13 +13,11 @@ package basics.exceptiohandling;
 //        └── Unchecked Exception
 //        └── RuntimeException (e.g., NullPointerException, ArithmeticException)
 
-
 //Step 3: Types of Exceptions
 //        Type	Examples	Needs handling?
 //        Checked	IOException, SQLException	✅ Must handle (or declare)
 //        Unchecked	NullPointerException, ArithmeticException	❌ Optional to handle
 //        Error	OutOfMemoryError, StackOverflowError	❌ Should not handle (JVM-level issues)
-
 
 //Step 4: try-catch Basics
 //        try {
@@ -69,7 +65,6 @@ package basics.exceptiohandling;
 //    }
 //}
 
-
 //Summary Table
 //        Keyword	Purpose
 //        try	Wrap risky code
@@ -78,5 +73,10 @@ package basics.exceptiohandling;
 //        throw	Manually raise an exception
 //        throws	Declare that a method might throw it
 //        Custom class	Create your own checked exceptions
+/**
+ * Notes-only cheat sheet for the whole topic: definition, Throwable hierarchy
+ * (Error / Exception / RuntimeException), checked vs unchecked, try-catch, multiple
+ * catches, finally, throw/throws and custom exceptions. No executable code here.
+ */
 public class R_0ExceptionTheory {
 }

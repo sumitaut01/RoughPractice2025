@@ -28,7 +28,6 @@ package basics;
 //    // void show() {} ❌ Error: cannot override final method
 //}
 
-
 //        2. finally — Always Executes (Exception Handling)
 //        The finally block is used with try-catch to ensure that important code always runs, even if an exception occurs.
 
@@ -46,8 +45,6 @@ package basics;
 //        or break from a loop…
 //        …the finally block will still execute.
 
-
-
 //        ✅ 3. finalize() — Called by Garbage Collector (Deprecated)
 //        finalize() was a method in Object class, used to run cleanup code before an object is garbage collected.
 
@@ -64,7 +61,6 @@ package basics;
 //        Not reliable for resource cleanup
 //        ✅ Use try-with-resources or manual close instead.
 
-
 import net.javacrumbs.jsonunit.core.internal.JsonUtils;
 import org.testng.annotations.Test;
 
@@ -78,6 +74,12 @@ import java.util.List;
 //        Prevent method override	final void method() {}
 //        Prevent class extension	final class Utility {}
 //    Avoid finalize()	Use AutoCloseable / manual close
+/**
+ * The three confusingly-similar keywords: {@code final} (no reassignment / no override / no
+ * subclassing), {@code finally} (block that always runs after try-catch, even on exception),
+ * and {@code finalize()} (deprecated pre-GC cleanup hook - do not rely on it). The header is a
+ * comparison table; main demonstrates {@code finally} running before {@code System.exit}.
+ */
 public class R_finalFinllyfinalize {
 
     public static void main(String[] args) {
@@ -97,7 +99,5 @@ public class R_finalFinllyfinalize {
         final List<Integer> lst2=new ArrayList<>();
         //lst=lst2;//Cannot assign a value to final variable 'lst'
     }
-
-
 
 }

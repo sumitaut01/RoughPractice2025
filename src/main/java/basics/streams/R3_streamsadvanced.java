@@ -9,8 +9,15 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/**
+ * Advanced stream shape: collect a Set into a primitive {@code int[]} with
+ * {@code mapToInt(Integer::intValue).toArray()}. (flatMap is mentioned but left as a
+ * placeholder.)
+ *
+ * <p>NOTE: no terminal operation is called on the {@code range} calls in the original
+ * draft, so those lines alone produce nothing.
+ */
 public class R3_streamsadvanced {
-
 
     public static void main(String[] args) {
         //1 Set to stream to array
@@ -26,22 +33,14 @@ public class R3_streamsadvanced {
                 .toArray();
         System.out.println(Arrays.toString(uniqueArr));
 
-
         //flatmap
 
        // Stream<List<List<String>>> str=Stream.of
-
-
 
        // )
 
         //
 
-
     }
-
-
-
-
 
 }

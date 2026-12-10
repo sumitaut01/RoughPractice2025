@@ -17,6 +17,12 @@ import java.net.URL;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
+/**
+ * A real in-process mock server with the JDK's {@code com.sun.net.httpserver.HttpServer}: a
+ * {@code /employee} context returns JSON plus a custom {@code X-Environment: TEST} header.
+ * The two tests verify it with {@code HttpURLConnection} (manual) and with RestAssured
+ * (fluent matchers), then {@code @AfterClass} stops the server. Starts on port 8080.
+ */
 public class MockServerTest {
 
     private HttpServer server;
@@ -68,7 +74,6 @@ public class MockServerTest {
         System.out.println("Content-Type : " + contentType);
         System.out.println("X-Environment : " + envHeader);
     }
-
 
     @Test
     public void verifyEmployeeEndpoint_RA() {

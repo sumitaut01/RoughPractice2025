@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Enums with state: each constant ({@code IT("Sumit","Manager")}) is constructed with the
+ * private enum constructor and carries its own name/role fields exposed via getters. Enum
+ * constants are singletons, so this is a clean way to associate fixed data with a value.
+ */
 public class R_XEnumWithConstructor {
 
     public static void main(String[] args) {
@@ -8,7 +13,6 @@ public class R_XEnumWithConstructor {
         System.out.println(personel.getRole());
     }
 }
-
 
 enum Personnel {
 

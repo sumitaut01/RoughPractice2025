@@ -10,12 +10,24 @@ import org.testng.annotations.Test;
 import java.io.File;
 import java.time.Duration;
 
+/**
+ * Wait for a file download to finish by polling the filesystem, not the browser.
+ *
+ * <p>Chrome saves the file independently of WebDriver, so there is no page event
+ * to wait for. {@link FluentWait} over a {@link File} checks existence/readability
+ * every 2s for up to 5 minutes.
+ *
+ * <p>NOTE: the download path is hard-coded to a macOS "naveenautomationlabs" home
+ * directory and Chrome's default download folder is not configured, so the file
+ * will not land there on another machine. Set prefs download.default_directory
+ * (see {@code ChromeOptionsDemo}) to match.
+ */
 public class FileDownload {
 
 	public static void main(String[] args) {
 		WebDriver driver = new ChromeDriver();
 		driver.get("https://get.jenkins.io/windows-stable/2.426.1/jenkins.msi");
-		String downloadPath = "/Users/naveenautomationlabs/Downloads";
+		String downloadPath = "/Users/naveenautomationlabs/Downloads"; // hard-coded (see note)
 		String fileName = "jenkins.msi";
 		File file = new File(downloadPath, fileName);
 
@@ -24,7 +36,6 @@ public class FileDownload {
 				.pollingEvery(Duration.ofSeconds(2))
 				.ignoring(Exception.class)
 				.withMessage("file is not downloaded");
-
 
 		try {
 			boolean isDownloaded = wait.until(f -> f.exists() && f.canRead());
@@ -41,11 +52,6 @@ public class FileDownload {
 		driver.quit();
 
 	}
-
-
-
-
-
 
 	@Test
 	public void rough(){

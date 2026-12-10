@@ -1,5 +1,12 @@
 package basics.designpattern.builder;
 
+/**
+ * Builder-pattern example: assemble a Product step by step instead of calling a
+ * constructor with many parameters.
+ *
+ * <p>{@link ProductBuilder} collects the values and {@code Build()} creates the
+ * immutable-ish Product at the end.
+ */
 public  class Product {
 
     String productName;
@@ -7,9 +14,10 @@ public  class Product {
     String prodDescription;
 
     //Private Constructor
+    // NOTE: only prodDescription is copied; name and price are lost.
     public Product(ProductBuilder productBuilder){
         this.prodDescription=productBuilder.prodDescription;
-    };
+    }
 
     @Override
     public String toString() {
@@ -20,7 +28,7 @@ public  class Product {
                 '}';
     }
 
-
+    /** Collects Product fields; each setter returns {@code this} for chaining. */
     static class ProductBuilder{
         String productName;
         double productPrice;
@@ -36,6 +44,7 @@ public  class Product {
             return this;
         }
 
+        /** Final step: creates the Product from the collected values. */
         public Product Build(){
             return new Product(this);
         }
@@ -50,6 +59,5 @@ public  class Product {
             return this;
         }
     }
-
 
 }

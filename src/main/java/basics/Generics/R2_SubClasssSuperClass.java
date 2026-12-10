@@ -1,37 +1,33 @@
 package basics.Generics;
 
+/**
+ * Upper-bounded generics: {@code Test<C extends P>} accepts only P or its subclasses, so
+ * {@code c.msg()} is guaranteed to compile. Passing any unrelated type (e.g. String, or the
+ * unrelated class X defined below but never used) is rejected at compile time. The long
+ * trailing comment explains upper bounds, why they enable calling P's methods, and the
+ * variants {@code <T extends Interface>} and {@code <T extends Class & Interface>}.
+ */
 public class R2_SubClasssSuperClass {
 
     public static void main(String[] args) {
-
 
         Test<P> t= new Test<>();
 
         t.print(new P());//from parent
 
-
-
         Test<C> tc= new Test<>();
         tc.print(new C());//from child
 
-
-
-
         Test<C> tcc= new Test<>();
-
 
     }
 }
 
-
 class Test<C extends P>{
-
 
     public void print(C c){
         c.msg();
     }
-
-
 
 }
 
@@ -57,7 +53,6 @@ class X{
     }
 
 }
-
 
 //Context
 //In Java Generics, the syntax <T extends Something> defines an upper bound.

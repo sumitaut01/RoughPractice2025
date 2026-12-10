@@ -9,8 +9,16 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
+/**
+ * Write-then-read round trip with POI: {@code Rought1} creates a workbook with one cell and
+ * writes it; {@code Rought2} opens it and prints the cells.
+ *
+ * <p>NOTE: the file is named "roughExcel.xls" but is written by {@link XSSFWorkbook}
+ * (the .xlsx format), so the extension is misleading - name it .xlsx. Also, in
+ * {@code Rought2}, because there is only row 0, {@code getLastRowNum()==0} makes the
+ * {@code i < rowCount} loop body never execute.
+ */
 public class Rough {
-
 
     @Test
     public void Rought1() throws IOException {
@@ -27,12 +35,10 @@ public class Rough {
         fileOutputStream.close();
     }
 
-
     @Test
     public void Rough2() throws IOException {
 
         FileInputStream fis=new FileInputStream("roughExcel.xls");
-
 
         Workbook workbook=new XSSFWorkbook(fis);
         Sheet sheet=workbook.getSheetAt(0);
@@ -50,16 +56,9 @@ public class Rough {
             System.out.println(row.getCell(j).getStringCellValue());
         }
 
-
         workbook.close();
         fis.close();
         }
-
-
-
-
-
-
 
     }
 }

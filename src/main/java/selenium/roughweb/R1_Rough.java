@@ -14,9 +14,15 @@ import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Demowebshop flow: hover the Computers menu, open Desktops, sort A-Z, then pick
+ * the first product, the "Slow" radio and the "Image Viewer" checkbox.
+ *
+ * <p>Wrap-everything-in-try/catch keeps the test green even on failure.
+ * NOTE: the {@code finally} only prints a message - it does NOT call
+ * {@code driver.quit()}, even though the message says it is closing the driver.
+ */
 public class R1_Rough {
-
-
 
     @Test
     public void Test1(){
@@ -83,20 +89,9 @@ public class R1_Rough {
         }
         finally
         {
+            // NOTE: only logs; it does not actually quit the browser.
             System.out.println("Closing driver using finally ");
         }
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

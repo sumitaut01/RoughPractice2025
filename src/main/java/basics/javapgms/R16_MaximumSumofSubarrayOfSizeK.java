@@ -2,6 +2,12 @@ package basics.javapgms;
 
 import org.testng.annotations.Test;
 
+/**
+ * Maximum sum of any subarray of size k (fixed-size sliding window).
+ *
+ * <p>Compute the first window's sum, then slide it: add the new element and
+ * subtract the element that left the window. This keeps it O(n).
+ */
 public class R16_MaximumSumofSubarrayOfSizeK {
 
     public static void main(String[] args) {
@@ -15,12 +21,12 @@ public class R16_MaximumSumofSubarrayOfSizeK {
         int windSum = 0;
         int maxSum = 0;
 
-
+        // Sum of the first window: 2 + 1 + 5 = 8.
         for(int i=0;i<k;i++){
             windSum+=arr[i];//8
         }
 
-        //8
+        // Slide one position at a time: add arr[j], drop arr[j-k].
         for(int j=k;j<arr.length;j++){
             windSum+=arr[j]-arr[j-k];
             maxSum=Math.max(windSum,maxSum);
@@ -28,16 +34,13 @@ public class R16_MaximumSumofSubarrayOfSizeK {
         System.out.println(maxSum);
     }
 
-
-
-
+    /** Brute-force comparison: sum every window explicitly. */
     public class MaxSubarrayBruteForce {
 
         public static void bruteForce(int[] arr) {
             int part = 3; // size of the subarray
             int maxsum = Integer.MIN_VALUE;
             int currSum;
-
 
             //length 6
             //
@@ -61,9 +64,7 @@ public class R16_MaximumSumofSubarrayOfSizeK {
         }
     }
 
-
-
-
+    /** Practice version of the brute force (uses an explicit j loop). */
     @Test
     public void Rough(){
 
@@ -84,10 +85,6 @@ public class R16_MaximumSumofSubarrayOfSizeK {
 
         }
         System.out.println(maxsum);
-
-
-
-
 
     }
 

@@ -6,8 +6,15 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 
+/**
+ * Deserialize responses into POJOs, including generic collections.
+ *
+ * <p>{@code as(User.class)} works for a single object. For {@code List<User>},
+ * Java type erasure means {@code as(List.class)} returns maps, so {@link TypeRef}
+ * is used to keep the generic type. NOTE: no base URI is set, so the relative
+ * "/users" calls fail as written.
+ */
 public class R_10ResponseAsTypeDef {
-
 
     /*
 
@@ -55,7 +62,6 @@ Solution — use TypeRef:
                 .extract().response().as(new TypeRef<List<User>>() {});
 
         System.out.println(users.get(0).getName()); // John
-
 
     }
 }

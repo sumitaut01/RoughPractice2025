@@ -1,5 +1,10 @@
 package basics.exceptiohandling;
 
+/**
+ * A try block may be followed by only {@code finally} (no catch): it compiles, the
+ * finally still runs, and the exception then propagates up. Here the divide-by-zero
+ * prints "finally printed" and then crashes main with ArithmeticException.
+ */
 public class R_XTryWithoutCatchPossibleIfFinallyisThere {
 
     public static void main(String[] args) {

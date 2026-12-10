@@ -16,7 +16,14 @@ Input: s = "axc", t = "ahbgdc"
 Output: false
  */
 
-
+/**
+ * Is {@code t} a subsequence of {@code s} (LeetCode 392)?
+ *
+ * <p>Two pointers: walk {@code s}, advancing {@code j} whenever a character
+ * matches {@code t}. If all of {@code t} was matched, it is a subsequence.
+ * NOTE: the parameter names are the reverse of the LeetCode statement
+ * (s = haystack, t = needle); the logic is still correct.
+ */
 public class R34_IsSubsequence {
 
     public static void main(String[] args) {
@@ -31,6 +38,7 @@ public class R34_IsSubsequence {
         int j = 0;
 
         while (i < s.length() && j < t.length()) {
+            // Match found: consume one char of the needle.
             if (s.charAt(i)==(t.charAt(j))) {
                 j++;
             }

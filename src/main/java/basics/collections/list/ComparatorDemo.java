@@ -4,6 +4,13 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Comparator example: sort objects by different rules without changing the
+ * class itself.
+ *
+ * <p>{@link AgeComparator} sorts by age; the lambda sorts by name. Compare this
+ * with {@code ComparableDemo}, where the class defines one natural order.
+ */
 public class ComparatorDemo {
 
     public static void main(String[] args) {
@@ -16,8 +23,6 @@ public class ComparatorDemo {
         dl.sort(new AgeComparator());
         System.out.println(dl);
         //[D{age=2, name='Amit'}, D{age=12, name='Sumit'}, D{age=20, name='Neha'}]
-
-
 
         Comparator<D>  strComp= (a,b)->  a.getName().compareTo(b.getName());
         //
@@ -33,20 +38,18 @@ public class ComparatorDemo {
         //after name sorting
         //[D{age=2, name='Amit'}, D{age=20, name='Neha'}, D{age=12, name='Sumit'}]
 
-
-
     }
 }
-
 
 class AgeComparator implements Comparator<D> {
     @Override
     public int compare(D o1, D o2) {
+        // Ascending by age (same rule as compareTo in ComparableDemo).
         return o1.age - o2.age;
     }
 }
 
-
+/** Simple data class used by the comparator examples. */
 class D {
     int age;
     String name;

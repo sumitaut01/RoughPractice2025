@@ -28,6 +28,12 @@ class TestPerson2 implements Cloneable {
     }
 }
 
+/**
+ * Deep copy via {@code clone()}: {@link TestPerson2#clone()} also clones its {@code Address},
+ * so the clone and original hold distinct Address objects. Mutating the clone's city to
+ * "Delhi" leaves the original as "Pune" - the key difference from a shallow copy, which
+ * would share the Address. Strings need no cloning because they are immutable.
+ */
 public class DeepCopyDemo {
     public static void main(String[] args) throws CloneNotSupportedException {
         Address addr = new Address("Pune");
@@ -39,7 +45,6 @@ public class DeepCopyDemo {
         System.out.println("After: " + p1.address.city + " | " + p2.address.city);//After: Pune | Delhi
     }
 }
-
 
 //Deep Copy vs Shallow Copy in your code
 //✔ You implemented deep copy properly because:

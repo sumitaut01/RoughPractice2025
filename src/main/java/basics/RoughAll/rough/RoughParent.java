@@ -29,6 +29,13 @@ Overloading vs overriding
 Regular expressions
 Access modifiers
  */
+/**
+ * Overloading vs overriding rules: {@link RoughParent} overloads {@code sum_original_two} for
+ * (int,int) and (Integer,Integer). {@link RoughChild} may override the boxed version with a
+ * covariant return type (Number -&gt; Integer is allowed, Integer -&gt; Number is not), but
+ * changing a primitive return (int -&gt; long) or returning String is a compile error - the
+ * commented cases show why. The header is a personal study checklist of OOP/Selenium topics.
+ */
 public class RoughParent {
    static int counter=1;
 

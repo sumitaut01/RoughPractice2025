@@ -4,6 +4,14 @@ import lombok.Data;
 
 import java.util.List;
 
+/**
+ * POJO model for a customer/order payload, picked up by Jackson through Lombok
+ * {@code @Data} (getters/setters/toString/equals/hashCode).
+ *
+ * <p>Nested types are package-private and live in the same file to keep the
+ * example compact. {@code Item.details} uses {@code Object} because its keys vary;
+ * a {@code Map<String,Object>} or a concrete subclass is safer.
+ */
 @Data
 class Customer {
     private String id;

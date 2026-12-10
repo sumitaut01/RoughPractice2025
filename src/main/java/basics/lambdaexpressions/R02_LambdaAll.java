@@ -2,6 +2,11 @@ package basics.lambdaexpressions;
 import java.util.*;
 import java.util.function.*;
 
+/**
+ * A stream pipeline composed from the four core functional interfaces: a Supplier creates
+ * the names, a Predicate filters those starting with "C", a Function upper-cases them, and
+ * a Consumer prints. Output: "Name: CHARLIE" (only Charlie passes the filter).
+ */
 public class R02_LambdaAll {
     public static void main(String[] args) {
 
@@ -26,4 +31,3 @@ public class R02_LambdaAll {
         //Name: CHARLIE
     }
 }
-

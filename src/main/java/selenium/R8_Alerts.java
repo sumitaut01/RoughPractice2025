@@ -11,6 +11,13 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * JavaScript alert / confirm / prompt handling.
+ *
+ * <p>Alerts are browser dialogs outside the DOM, so they are handled with
+ * {@code switchTo().alert()} (accept, dismiss, getText, sendKeys) or by waiting
+ * until {@code alertIsPresent()}.
+ */
 public class R8_Alerts {
 
     public static void main(String[] args) {
@@ -21,7 +28,6 @@ public class R8_Alerts {
 //            String getText();
 //            void sendKeys(String keysToSend);
 //        }
-
 
         //  Alert alert=new WebDriverWait(driver,Duration.ofSeconds(10))
         //                .until(ExpectedConditions.alertIsPresent());
@@ -36,19 +42,16 @@ public class R8_Alerts {
         driver.get("https://www.selenium.dev/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
+        // NOTE: selenium.dev does not open an alert, so these four calls throw
+        // NoAlertPresentException. Kept to show the Alert API only.
         driver.switchTo().alert().accept();
         driver.switchTo().alert().dismiss();
         driver.switchTo().alert().sendKeys("");
         driver.switchTo().alert().getText();
 
-
-
        // Alert alert=
 
-
     }
-
-
 
     @Test
     public void ViaWebDriverWait(){
@@ -61,6 +64,7 @@ public class R8_Alerts {
         driver.get("https://www.selenium.dev/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
+        // Best practice: wait for the alert before touching it.
         Alert alert=new WebDriverWait(driver,Duration.ofSeconds(10))
                 .until(ExpectedConditions.alertIsPresent());
         alert.accept();
@@ -69,8 +73,8 @@ public class R8_Alerts {
 //        alert.getText();
     }
 
-
     //untested.. did not work for me...
+    // The capability is set AFTER the driver is created, so it has no effect.
     @Test
     public void ViaChromeOptions(){
         WebDriver driver=new ChromeDriver();

@@ -10,10 +10,8 @@ public class RoughRefresher {
         Supplier<String> st=()-> "Supplies String";
         System.out.println(st.get());//Supplies String
 
-
         Consumer<String> cs= s-> System.out.println(s);
         cs.accept("provided string");//provided string
-
 
         Predicate<String> ps= s->s.startsWith("S");
 
@@ -25,26 +23,13 @@ public class RoughRefresher {
         BiFunction<String,Integer,String> bifunc=(a,b)->a+b;
         System.out.println(bifunc.apply("Sumit", 39));
 
-
-
-
-
-
-
-
-
     }
-
-
 
     @Test
     public void Rough(){
 
         Supplier<String> st=()->"this is it";
         System.out.println(st.get());//this isit
-
-
-
 
     }
 }

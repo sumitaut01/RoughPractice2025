@@ -1,6 +1,5 @@
 package basics.functionalinterface;
 
-
 import java.util.function.Supplier;
 
 //Built-in Functional Interfaces in java.util.function
@@ -16,10 +15,12 @@ import java.util.function.Supplier;
 //        BiConsumer<T,U>	void accept(T,U)	Takes 2 inputs, returns nothing
 //        UnaryOperator<T>	T apply(T)	Function where input and output are same type
 //        BinaryOperator<T>	T apply(T, T)	Two same-type inputs → same-type output
+/**
+ * Notes-only reference table of the built-in {@code java.util.function} interfaces:
+ * Supplier, Consumer, Function, BiFunction, Predicate, BiConsumer, UnaryOperator and
+ * BinaryOperator.
+ */
 public class Rx_FunctionalInterfaceTheory {
     public static void main(String[] args) {
     }
 }
-
-
-

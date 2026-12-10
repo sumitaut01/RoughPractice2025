@@ -3,6 +3,12 @@ package basics.multithreading;
 // To create a new thread, you must call the start() method on the Thread object.
 // When start() is invoked, the JVM allocates resources
 // for a new thread and then calls the run() method in that newly created thread.
+/**
+ * Creating threads from a {@link Runnable}: {@code new Thread(runnable).start()}
+ * spawns a new thread that runs {@code run()}. Two threads run concurrently, printing
+ * interleaved output (Thread-0 / Thread-1). NOTE: the trailing comment claims both lines
+ * show "Thread-0", but the second thread is normally "Thread-1".
+ */
 public class R1_1thread {
 
     public static void main(String[] args) {
@@ -13,7 +19,6 @@ public class R1_1thread {
         MyThread t2 = new MyThread();
         // Create the second thread
         Thread thread2 = new Thread(t2);
-
 
         thread1.start();//Thread is running...Thread-0
         thread2.start();//Thread is running...Thread-0

@@ -4,6 +4,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+/**
+ * Runtime polymorphism via a factory: {@link DriverManagerNew} is the abstraction; Chrome and
+ * Firefox managers are implementations; {@link DriverManagerFactory} picks one at runtime by
+ * {@code BrowserType}. The caller ({@link TestSetup}) only depends on the interface, so a new
+ * browser needs no change there - classic factory + strategy in a Selenium driver setup.
+ */
 public interface DriverManagerNew {
     public WebDriver getDriver(); // This method doesn't need BrowserType as an argument anymore
 }
@@ -31,7 +37,6 @@ public interface DriverManagerNew {
     }
 }
 
-
  class DriverManagerFactory {
     public static DriverManagerNew getManager(BrowserType browserType) {
         switch (browserType) {
@@ -44,7 +49,6 @@ public interface DriverManagerNew {
         }
     }
 }
-
 
  class TestSetup {
     public void setup(String browser) {

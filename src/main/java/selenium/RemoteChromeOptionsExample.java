@@ -5,6 +5,11 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import java.net.URL;
 
+/**
+ * Selenium Grid example: run Chrome headless on a remote Grid node.
+ *
+ * <p>Requires a Grid hub listening on http://localhost:4444/.
+ */
 public class RemoteChromeOptionsExample {
 
     public static void main(String[] args) throws Exception {
@@ -23,7 +28,7 @@ public class RemoteChromeOptionsExample {
         try {
             driver.get("https://www.google.com");
             System.out.println("Page title is: " + driver.getTitle());
-            
+
         } finally {
             // Always quit the driver to release resources on the Node
             if (driver != null) {

@@ -7,6 +7,10 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * Checkbox example: same isSelected()/click()/isSelected() pattern as the radio
+ * demo, but with a checkbox and the "sunday" value.
+ */
 public class R5_Checkbox {
 
     @Test

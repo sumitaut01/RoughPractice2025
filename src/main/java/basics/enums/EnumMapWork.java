@@ -2,6 +2,11 @@ package basics.enums;
 
 import java.util.EnumMap;
 
+/**
+ * {@link java.util.EnumMap} keyed by a local enum {@code Day}. EnumMap is backed by an
+ * array indexed by the enum's ordinal, so it is faster and lighter than HashMap and
+ * iterates in enum declaration order (see the trailing notes).
+ */
 public class EnumMapWork {
 
     public static void main(String[] args) {
@@ -14,7 +19,6 @@ public class EnumMapWork {
         schedule.put(Day.MONDAY, "Office");
         schedule.put(Day.TUESDAY, "Gym");
         System.out.println(schedule.get(Day.MONDAY));//Office
-
 
 /*
 Why not HashMap?

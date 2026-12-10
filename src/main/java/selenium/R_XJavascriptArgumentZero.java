@@ -52,5 +52,12 @@ package selenium;
 //JS in browser becomes:
 //arguments[0].value = arguments[1];
 //// which means: input.value = "Sumit"
+/**
+ * Notes-only file: what {@code arguments[0]} means in a JavascriptExecutor call.
+ *
+ * <p>{@code js.executeScript("arguments[0].click();", element)} passes the
+ * WebElement to JS as the first argument. Extra Java arguments become
+ * {@code arguments[1]}, {@code arguments[2]}, and so on.
+ */
 public class R_XJavascriptArgumentZero {
 }

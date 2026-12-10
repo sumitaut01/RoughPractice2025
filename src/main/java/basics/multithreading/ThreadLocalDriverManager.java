@@ -1,3 +1,8 @@
+/**
+ * Notes-only (fully commented out) example of a ThreadLocal WebDriver store: each thread
+ * gets its own driver, which keeps parallel tests isolated. Shows get/set/remove plus a
+ * small DriverFactory that initializes and quits the driver. Not compiled as-is.
+ */
 //package basics.multithreading;
 //
 ////What is ThreadLocal?

@@ -2,6 +2,15 @@ package basics.characters;
 
 import org.testng.annotations.Test;
 
+/**
+ * {@link java.lang.Character} wrapper/utility methods: char&lt;-&gt;int conversion, incrementing
+ * a char, and the classification helpers (isAlphabetic, isDigit, isLowerCase, compare,
+ * isWhitespace, isLetterOrDigit). The @Test methods then count character frequencies of
+ * "sumit raut" using an int[256] bucket array.
+ *
+ * <p>NOTE: {@code Rough3} has a bug - it loops {@code for (int i : data)} where {@code i} is
+ * a COUNT, then indexes {@code data[i]}, which is not the intended char lookup.
+ */
 public class CharacterDemo {
 
     public static void main(String[] args) {
@@ -19,7 +28,6 @@ public class CharacterDemo {
         System.out.println(Character.isAlphabetic('^'));//false
         System.out.println(Character.isAlphabetic('9'));//false
 
-
         System.out.println(Character.isDigit('a'));//false
         System.out.println(Character.isDigit('9'));//true
 
@@ -29,7 +37,6 @@ public class CharacterDemo {
         System.out.println(Character.compare('a', 'b'));//-1
         System.out.println(Character.compare('a', 'a'));//0
         System.out.println(Character.compare('b', 'a'));//1
-
 
         System.out.println(Character.isWhitespace(' '));//true
 
@@ -56,7 +63,6 @@ public class CharacterDemo {
         }
     }
 
-
     @Test
     public void R2(){
 
@@ -67,14 +73,12 @@ public class CharacterDemo {
            all[ (int)name.charAt(i)]++;
         }
 
-
        for(int i=0;i<all.length;i++){
 
            if(all[i]!=0){
                System.out.println( i +" "+ (char)i +" "+all[i]);
            }
         }
-
 
 //32   1
 //97 a 1
@@ -85,12 +89,7 @@ public class CharacterDemo {
 //116 t 2
 //117 u 2
 
-
-
-
-
     }
-
 
     @Test
     public void Rough3(){
@@ -107,11 +106,6 @@ public class CharacterDemo {
            // if(data[i]>0)
                 System.out.println( (char)i +" "+ data[i]);
         }
-
-
-
-
-
 
     }
 }

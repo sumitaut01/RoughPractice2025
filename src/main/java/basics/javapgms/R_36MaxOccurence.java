@@ -5,6 +5,12 @@ import org.testng.annotations.Test;
 import java.util.Arrays;
 import java.util.HashMap;
 
+/**
+ * Find the most frequent character in a string.
+ *
+ * <p>{@code main} uses a 256-slot frequency array (ASCII); the test method uses
+ * a HashMap, which also works for Unicode characters.
+ */
 public class R_36MaxOccurence {
 
     public static void main(String[] args) {
@@ -33,7 +39,7 @@ public class R_36MaxOccurence {
 
     }
 
-
+    /** HashMap version: count with getOrDefault, then scan the entries. */
     @Test
     public void rough(){
         String st = "Learning a little each dayaddsupxxxxxx";
@@ -55,11 +61,5 @@ public class R_36MaxOccurence {
 
         System.out.println(c +" "+count); //x 6
     }
-
-
-
-
-
-
 
 }

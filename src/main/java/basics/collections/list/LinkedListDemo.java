@@ -6,13 +6,11 @@ package basics.collections.list;
 //        The data A reference to the next node
 //A reference to the previous node
 
-
 //public class LinkedList<E>
 //    extends AbstractSequentialList<E>
 //    implements List<E>,
 //    Deque<E>     //interface Deque<E> extends Queue<E>
 //    , Cloneable, java.io.Serializable
-
 
 //Basic Operations
 //        1. Add Elements
@@ -38,7 +36,6 @@ package basics.collections.list;
 //        names.size();                   // number of elements
 //        names.clear();                  // removes all
 
-
 import java.util.LinkedList;
 
 //Internal Working (Compared to ArrayList)
@@ -49,6 +46,13 @@ import java.util.LinkedList;
 //        Insert/remove at start	❌ Slow (shifting needed)	✅ Fast (O(1))
 //        Insert in middle	❌ Costly (shifts needed)	✅ Moderate (just re-link nodes)
 //        Memory usage	Compact	More (stores 2 pointers/node)
+/**
+ * LinkedList example: a doubly-linked list that also implements Deque/Queue.
+ *
+ * <p>Compared with ArrayList: fast add/remove at both ends, slow index access
+ * because the list must be traversed. The notes above the class list the full
+ * operation set; {@code main} exercises the first/last operations.
+ */
 public class LinkedListDemo {
     public static void main(String[] args) {
 
@@ -62,7 +66,7 @@ public class LinkedListDemo {
         linkedList.addLast("Last");
         System.out.println(linkedList);//[First, Sumit, Amit, Last]
 
-
+        // getFirst/getLast only read; removeFirst/removeLast remove and return.
         System.out.println(linkedList.getFirst());//First
         System.out.println(linkedList.getLast());//Last
 
@@ -70,7 +74,6 @@ public class LinkedListDemo {
         System.out.println(linkedList.removeLast());//Last
 
         System.out.println(linkedList);//[Sumit, Amit]
-
 
     }
 }

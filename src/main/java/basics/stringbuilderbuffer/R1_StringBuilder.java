@@ -1,6 +1,5 @@
 package basics.stringbuilderbuffer;
 
-
 //not thread safe
 //mutable
 //faster than s buffer as not thread safe
@@ -21,10 +20,15 @@ package basics.stringbuilderbuffer;
 //        setLength()	Truncates or extends the buffer
 //        capacity()	Shows current buffer capacity
 
-
 import org.testng.annotations.Test;
 
-class R1_StringBuilder{
+/**
+ * StringBuilder basics: it is mutable (unlike String), so append/insert/delete/reverse
+ * modify the same buffer instead of creating new String objects, and it is not
+ * thread-safe (hence faster than StringBuffer). The header lists the common methods and
+ * the class hierarchy.
+ */
+public class R1_StringBuilder {
     public static void main(String[] args) {
 
         StringBuilder sb = new StringBuilder("Smumit");
@@ -33,7 +37,6 @@ class R1_StringBuilder{
         sb.append("sagar");
         System.out.println(sb);////Smumitsagar
 
-
         System.out.println(sb.delete(0, 1));
         System.out.println(sb);
         //mumitsagar
@@ -41,17 +44,11 @@ class R1_StringBuilder{
 
         System.out.println(sb.reverse());//ragastimum
 
-
         System.out.println(sb.indexOf("Z"));//-1
-
 
         System.out.println(sb.insert(0, "A"));//Aragastimum
 
         System.out.println(sb.delete(1, 100));  //deletes everything
-
-
-
-
 
         //rough
 
@@ -64,13 +61,10 @@ class R1_StringBuilder{
 
         System.out.println(sbx);//0a
 
-
         System.out.println(sbx.indexOf("g"));//-1
-
 
         sbx.delete(0, 1);
         System.out.println(sbx);//a
-
 
         sbx.append("bc");
 
@@ -78,10 +72,6 @@ class R1_StringBuilder{
         sbx.reverse();
         System.out.println(sbx);//cba
 
-
     }
-
-
-
 
 }

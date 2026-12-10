@@ -7,6 +7,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * Highest-occurring character in a string.
+ *
+ * <p>Count characters in a TreeMap (alphabetical order), then keep the entry
+ * with the largest count. On a tie the alphabetically first character wins
+ * because of the TreeMap ordering. NOTE: {@link #Rough()} is unfinished.
+ */
 public class R_XHighetOccuringChar {
 
     public static void main(String[] args) {
@@ -31,12 +38,9 @@ public class R_XHighetOccuringChar {
 
     }
 
-
-
     @Test
     public void Rough(){
         String str="aaaaxxxxccdddvvvvvvvv";
-
 
         LinkedHashMap<Character,Integer> lhm=new LinkedHashMap<>();
         int max=0;
@@ -44,17 +48,6 @@ public class R_XHighetOccuringChar {
         for(Character c:str.toCharArray()){
             lhm.put(c,lhm.getOrDefault(c, 0)+1);
         }
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

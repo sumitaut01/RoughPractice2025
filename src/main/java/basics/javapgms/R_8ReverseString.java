@@ -1,5 +1,8 @@
 package basics.javapgms;
 
+/**
+ * Reverse a string by walking it backwards and printing each character.
+ */
 public class R_8ReverseString {
 
     public static void main(String[] args) {

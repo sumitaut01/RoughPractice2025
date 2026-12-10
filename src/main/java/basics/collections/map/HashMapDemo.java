@@ -4,6 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * HashMap example plus notes on how HashMap works internally.
+ *
+ * <p>Key points: unique keys, one null key allowed, unordered iteration.
+ * The comments above {@code main} explain hashing, buckets and resizing.
+ */
 public class HashMapDemo {
 //    A HashMap stores key-value pairs, where:
 //    Keys must be unique
@@ -45,6 +51,7 @@ public class HashMapDemo {
 
     public static void main(String[] args) {
 
+        // put() stores a value under a key; the same key replaces the old value.
         Map<String,String> hm=new HashMap<>();
         hm.put("name","sumit");
         hm.put("college","kits");
@@ -53,6 +60,7 @@ public class HashMapDemo {
         System.out.println(hm);//{college=kits, name=sumit}
 
         //2
+        // forEach gives you key and value directly.
         hm.forEach((k,v)-> System.out.println(k+" "+v));
         //college kits
         //name sumit

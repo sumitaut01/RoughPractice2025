@@ -1,6 +1,5 @@
 package selenium;
 
-import groovy.transform.ASTTest;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -11,6 +10,13 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * Explicit-wait examples.
+ *
+ * <p>WebDriverWait is a FluentWait specialised for WebDriver. Both demos wait
+ * for a title that never appears, so they end in TimeoutException - that is the
+ * expected output recorded in the comments below.
+ */
 public class R4_Waits {
 
     //public class WebDriverWait
@@ -19,14 +25,15 @@ public class R4_Waits {
         WebDriver driver = new ChromeDriver();
         driver.get("https://www.selenium.dev/");
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // Intentional timeout: the real title is "Selenium", not this text.
         wait.until(ExpectedConditions.titleIs("somr random text"));
         driver.quit();
     }
 
-
     @Test
     public void Test() {
         WebDriver driver = new ChromeDriver();
+        // FluentWait configured by hand: poll every second, ignore all errors.
         Wait<WebDriver> wait = new FluentWait<>(driver)
                 .ignoring(Exception.class)
                 .pollingEvery(Duration.ofSeconds(1))
@@ -34,10 +41,10 @@ public class R4_Waits {
                 .withMessage("--failed to find something");
 
         driver.get("http://www.google.com");
+        // Same intentional timeout as above.
         wait.until(ExpectedConditions.titleIs("some title"));
         driver.quit();
     }
-
 
 //Exception in thread "main" org.openqa.selenium.TimeoutException: Expected condition failed: waiting for title to be "somr random text". Current title: "Selenium" (tried for 10 second(s) with 500 milliseconds interval)
 //Build info: version: '4.34.0', revision: '707dcb4246*'
@@ -51,7 +58,6 @@ public class R4_Waits {
 //
 //    Process finished with exit code 1
 
-
     @Test
     public void Rough() {
 
@@ -59,6 +65,7 @@ public class R4_Waits {
         driver.manage().deleteAllCookies();
 
         driver.get("http://www.rediff.com");
+        // Chained configuration; the cast is redundant but harmless.
         WebDriverWait wait= (WebDriverWait) new WebDriverWait(driver,Duration.ofSeconds(10))
                 .pollingEvery(Duration.ofSeconds(1))
                 .withMessage("In progress..")

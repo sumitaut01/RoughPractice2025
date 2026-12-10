@@ -38,7 +38,12 @@ package basics.exceptiohandling;
 //        Local variable e	Stack	Just a reference to the heap object
 //        Stack trace	Stack	Printed by JVM walking the call stack
 
-
+/**
+ * Stack traces, explained by forcing an ArithmeticException through a chain of calls
+ * (main -> first -> second -> third). The printed trace is the call history from the
+ * crash point down. Notes at the top contrast the stack (method frames + the local
+ * reference) with the heap (the exception object itself).
+ */
 public class R_06StackTrace {
     public static void main(String[] args) {
         first(); // stack frame 1

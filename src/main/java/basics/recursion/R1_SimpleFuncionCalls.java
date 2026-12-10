@@ -1,5 +1,10 @@
 package basics.recursion;
 
+/**
+ * Baseline before recursion: a plain chain of method calls main -&gt; print1 -&gt; print2 -&gt;
+ * print3 -&gt; print4. Each method calls the next, which is the same call-stack shape
+ * recursion produces - just without the self-call or base case.
+ */
 public class R1_SimpleFuncionCalls {
 
     public static void main(String[] args) {

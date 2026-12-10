@@ -1,15 +1,17 @@
 package basics.collections.map;
 
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 
-import static org.apache.commons.lang3.StringUtils.compare;
-
+/**
+ * Map iteration demo.
+ *
+ * <p>{@code main} only creates a map and prints it, so the entrySet() comment
+ * on line 20 is stale (all three entries are actually printed). The long
+ * comment below the class lists the six common ways to loop over a Map.
+ */
 public class loopmap {
     public static void main(String[] args) {
-
 
         HashMap<String, String> hm = new HashMap<>();
         System.out.println(hm.entrySet());//[]
@@ -17,16 +19,11 @@ public class loopmap {
         hm.put("lastname", "raut");
         hm.put("college", "kits");
 
-        System.out.println(hm.entrySet());//[name=sumit, lastname=raut]
-        System.out.println(hm);//{name=sumit, lastname=raut}
-
-
-
+        // NOTE: this comment is stale - all three entries are printed.
+        System.out.println(hm.entrySet());//[name=sumit, lastname=raut, college=kits]
+        System.out.println(hm);//{name=sumit, lastname=raut, college=kits}
 
     }
-
-
-
 
 }
 

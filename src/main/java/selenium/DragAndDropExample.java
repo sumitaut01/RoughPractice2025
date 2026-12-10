@@ -6,6 +6,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/**
+ * Drag-and-drop example on jQuery UI's droppable demo.
+ *
+ * <p>Key point: the widgets live inside class "demo-frame", so the driver must
+ * switch into that iframe before locating source and target.
+ */
 public class DragAndDropExample {
 
     public static void main(String[] args) {
@@ -27,7 +33,7 @@ public class DragAndDropExample {
         actions.dragAndDrop(source, target).perform();
 
         System.out.println("Drag and drop successful.");
-        
+
         // Close the browser
         driver.quit();
     }

@@ -17,7 +17,14 @@ import java.util.Stack;
 //
 //        Push = add to top, Pop = remove from top
 
-
+/**
+ * {@link java.util.Stack} basics: push, peek (top without removing), pop (remove and
+ * return), and the LIFO order [A, B, C] -&gt; peek/pop C.
+ *
+ * <p>{@code Stack} is a legacy, synchronized (slower) class; prefer
+ * {@code ArrayDeque} for a stack in new code. NOTE: the second half is an unrelated
+ * pre/post-increment demo (x++ vs ++x).
+ */
 public class R5_Stack {
 
     public static void main(String[] args) {
@@ -35,7 +42,6 @@ public class R5_Stack {
         my.push("D");
         System.out.println(my);//[A, B, D]
 
-
         int x = 10;
 
         System.out.println(x++);  // prints 10, x becomes 11
@@ -44,14 +50,12 @@ public class R5_Stack {
         System.out.println(x--);  // prints 12, x becomes 11
         System.out.println(--x);  // x becomes 10, then prints 10
 
-
 //        Summary
 //        Form	Order	Example Outcome
 //        x++	Use → Then Increment	int b = x++; → b = x, x++
 //                ++x	Increment → Then Use	int b = ++x; → x++, b = x
 //        x--	Use → Then Decrement	Same idea as above
 //        --x	Decrement → Then Use	Same idea as above
-
 
     }
 }

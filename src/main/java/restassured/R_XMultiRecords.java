@@ -18,14 +18,21 @@ import java.util.Map;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 
+/**
+ * WireMock + Rest Assured round trip for a LIST of records: stub POST /api/users
+ * to return a JSON array, then deserialize into {@code List<User>} with Jackson
+ * {@link TypeReference} (generics-safe) and inspect it.
+ *
+ * <p>Also shows per-field renaming with Jackson {@code @JsonProperty} and reading
+ * into a list of maps.
+ */
 public class R_XMultiRecords {
-
 
     public static void main(String[] args) throws JsonProcessingException {
 
-
         WireMockServer wireMockServer = new WireMockServer(8089); // custom port
         wireMockServer.start();
+        // Stub a fixed array response so the test needs no real backend.
         wireMockServer.stubFor(post(urlEqualTo("/api/users"))
                 .willReturn(aResponse()
                         .withHeader("Content-Type", "application/json")
@@ -132,10 +139,8 @@ public class R_XMultiRecords {
                                 "  }\n" +
                                 "]")));
 
-
         Response response = RestAssured.given().baseUri("http://localhost:8089/api/users").post();
         System.out.println(response.then().log().all());
-
 
        //Orders[] orders= response.as(Orders[].class);
 
@@ -143,17 +148,13 @@ public class R_XMultiRecords {
         ArrayList<Orders> orders = (ArrayList<Orders>)
                 objectMapper.readValue(response.asString(), new TypeReference<List<Orders>>() {});
 
-
         System.out.println(response.jsonPath().getString("[0].orderId"));//ORD-123456789
         System.out.println(response.jsonPath().getString("[0].customer.customerId"));//CUST-987654321
 
-
         System.out.println(orders.toString());
-
 
     }
 }
-
 
 @Data
 @AllArgsConstructor

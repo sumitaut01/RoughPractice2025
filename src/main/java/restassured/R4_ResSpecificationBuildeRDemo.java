@@ -10,10 +10,18 @@ import io.restassured.specification.ResponseSpecification;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 
+/**
+ * ResponseSpecification example: define the expected response (status, content
+ * type, headers...) once and reuse it on every call with {@code then().spec()}.
+ *
+ * <p>The later parts deliberately build wrong specs to show what an assertion
+ * failure looks like.
+ */
 public class R4_ResSpecificationBuildeRDemo {
 
     public static void main(String[] args) {
 
+        // Reusable expectations: 200 + JSON.
         ResponseSpecBuilder builder = new ResponseSpecBuilder();
         builder.expectStatusCode(200);
         builder.expectContentType("application/json");
@@ -27,16 +35,16 @@ public class R4_ResSpecificationBuildeRDemo {
                         .withStatus(200)
                         .withBody("{ \"id\": 1, \"name\": \"Sumit\" }")));
 
-
-
         RequestSpecification request= RestAssured.given();
         request.baseUri("http://localhost:8089/");
+        // NOTE: the trailing space is likely a typo, but the stub still matches.
         request.basePath("/api/user/1 ");
         request.accept(ContentType.JSON);
 //        request.accept(ContentType.HTML);
 //        A 406 Not Acceptable HTTP status code means:
 //        The server cannot produce a response matching the list of acceptable values defined in the request's Accept header.
         Response response = request.get();
+        // spec() applies all the reusable expectations and fails if any is wrong.
         response.then().spec(responseSpec);
 
         response.then().log().all();
@@ -51,7 +59,7 @@ public class R4_ResSpecificationBuildeRDemo {
         //    "name": "Sumit"
         //}
 
-
+        // Intentional typo "application/jso" so the content-type check fails.
         builder.expectStatusCode(200);
         builder.expectContentType("application/jso");
         responseSpec = builder.build();
@@ -61,15 +69,11 @@ public class R4_ResSpecificationBuildeRDemo {
         //Exception in thread "main" java.lang.AssertionError: 1 expectation failed.
         //Expected status code <400> but was <200>.
 
-
-
-
-
-        // Also we can use RestAssure.expect to
-
+        // Also we can use RestAssured.expect() to build the spec inline.
         ResponseSpecification responseSpecification=RestAssured.expect();
         responseSpecification.contentType(ContentType.JSON);
         //responseSpecification.header("","");
+        // Deliberately wrong status code to demonstrate the failure message.
         responseSpecification.statusCode(2003);
         request.get().then().spec(responseSpecification);
         //Exception in thread "main" java.lang.AssertionError: 1 expectation failed.

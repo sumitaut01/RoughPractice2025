@@ -1,10 +1,14 @@
 package basics.javapgms;
 
+/**
+ * Prime check by trial division.
+ *
+ * <p>Numbers &lt;= 1 are not prime. For larger numbers, test every divisor from
+ * 2 up to number - 1 (an optimised version would stop at sqrt(number)).
+ */
 public class R_XPrimeCheck {
 
-
     public static void main(String[] args) {
-
 
         int number = 17;
         // Assume the number is prime initially

@@ -6,6 +6,13 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 
+/**
+ * EnumMap example: a Map whose keys are enum constants.
+ *
+ * <p>Internally an EnumMap is an array indexed by the enum's ordinal, so it is
+ * faster and smaller than HashMap, iterates in enum declaration order, and
+ * rejects null keys.
+ */
 public class EnumMapDemo {
     //EnumMap is a Map implementation where keys must be enum constants.
 
@@ -17,7 +24,6 @@ public class EnumMapDemo {
     //Key type	Only enum	Any object
     //Ordering	Enum order	No guarantee
 
-
     public static void main(String[] args) {
         Map<Day, String> schedule = new EnumMap<>(Day.class);
         schedule.put(Day.MONDAY, "Gym");
@@ -26,11 +32,9 @@ public class EnumMapDemo {
 
         System.out.println(schedule); //{TUESDAY=Office, MONDAY=Gym, WEDNESDAY=Work From Home}
 
-
     }
 
-
-
+    /** EnumMap can also hold behaviour (a BiFunction per operation). */
     @Test
     public void demo(){
 
@@ -45,7 +49,6 @@ public class EnumMapDemo {
         System.out.println(ops.get(Operation.ADD).apply(5, 3)); // 8
     }
 
-
 }
 
 enum Day {
@@ -53,7 +56,6 @@ enum Day {
              MONDAY,
     WEDNESDAY
 }
-
 
 //10. When NOT to use EnumMap
 //When keys are not enums

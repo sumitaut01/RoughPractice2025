@@ -22,6 +22,13 @@ import java.util.Base64;
  * library (jjwt, nimbus-jose-jwt, auth0 java-jwt) which handles edge cases,
  * algorithm-confusion attacks, clock skew, etc.
  */
+/**
+ * Dependency-free JWT demo: builds a signed token as
+ * {@code base64url(header).base64url(payload).base64url(HMAC-SHA256)} using only the JDK,
+ * then verifies it, decodes the payload without verifying (JWT is signed, not encrypted),
+ * and shows that a wrong secret or tampered payload is rejected. Uses constant-time
+ * signature comparison to avoid timing attacks. See the header for production caveats.
+ */
 public class PureJwt {
 
     private static final Base64.Encoder ENCODER = Base64.getUrlEncoder().withoutPadding();

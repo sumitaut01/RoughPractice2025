@@ -4,6 +4,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WindowType;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+/**
+ * Selenium 4 new-window API: switchTo().newWindow(TAB/WINDOW) creates the new
+ * context and switches to it in one call, so no handle loop is needed.
+ */
 public class R1_tabandwindow {
 
     public static void main(String[] args) throws InterruptedException {
@@ -16,7 +20,6 @@ public class R1_tabandwindow {
 
         Thread.sleep(3000);
         driver.get("http://www.rediff.com");
-
 
 // Open a new browser window and switch to it
         driver.switchTo().newWindow(WindowType.WINDOW);

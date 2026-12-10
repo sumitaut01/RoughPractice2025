@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Private interface methods (Java 9+): {@code Random.decorate()} is a private helper used by
+ * the default methods {@code sum} and {@code mul} but hidden from implementors and callers.
+ * This lets an interface share code between its default methods without exposing it as public
+ * API - something that previously required a separate utility class.
+ */
 public class R_18XPrivateMethodInterface implements  Random{
 
     public static void main(String[] args) {
@@ -8,7 +14,6 @@ public class R_18XPrivateMethodInterface implements  Random{
 
         System.out.println(r1.sum(2, 3));
         System.out.println(r1.mul(2, 3));
-
 
        Random r2= new R_18XPrivateMethodInterface();
         System.out.println(r2.sum(2, 3));
@@ -22,10 +27,7 @@ public class R_18XPrivateMethodInterface implements  Random{
 
     }
 
-
-
 }
-
 
 interface  Random{
 
@@ -43,6 +45,5 @@ interface  Random{
         decorate();
         return a*b;
     }
-
 
 }

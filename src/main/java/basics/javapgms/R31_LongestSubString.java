@@ -1,16 +1,25 @@
 package basics.javapgms;
 
 //abcabcbb
-import basics.characters.CharacterDemo;
 import org.testng.annotations.Test;
-import selenium.xpathcss.Rough;
 
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+
 //The length of the longest substring without repeating characters is
+/**
+ * Longest substring without repeating characters (sliding window).
+ *
+ * <p>{@link #lengthOfLongestSubString(String)} is the clean solution: expand the
+ * window with {@code end}, move {@code start} past the previous occurrence of a
+ * repeated character. The other methods are practice/brute-force variants.
+ */
 public class R31_LongestSubString {
 
+    /**
+     * Sliding-window solution. Runs in O(n): each index is visited at most once.
+     */
     public static int lengthOfLongestSubString(String str) {
         int start = 0;
         int maxLength = 0;
@@ -43,7 +52,8 @@ public class R31_LongestSubString {
         int ml = lengthOfLongestSubString(input);
         System.out.println("The length of the longest substring without repeating characters is: " + ml);
 
-
+        // Second attempt below is incomplete: it clears the map each round and
+        // never prints max, so it is only here for comparison.
         int s=0,e=0,max=0,curr=0;
 
         HashMap< Character,Integer> hm=new HashMap<>();
@@ -59,8 +69,7 @@ public class R31_LongestSubString {
         }
     }
 
-
-
+    /** Brute-force version: try every starting index and stop at the first repeat. */
     @Test
     public void Rough(){
        //brute
@@ -68,7 +77,6 @@ public class R31_LongestSubString {
         int maxLength = 0;
         String input = "abcfhagcd";
         int max=0;
-
 
         HashSet<Character> hs;
         for(int i=0;i<input.length();i++){
@@ -88,8 +96,7 @@ public class R31_LongestSubString {
         System.out.println(max);
     }
 
-
-
+    /** Incomplete practice attempt - kept for reference (composes a string but never uses it). */
     @Test
     public void Rough2(){
         String input = "abcagcd";
@@ -103,7 +110,6 @@ public class R31_LongestSubString {
                     max++;
                 }
             }
-
 
         }
     }

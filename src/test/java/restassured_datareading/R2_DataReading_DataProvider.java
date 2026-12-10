@@ -16,14 +16,27 @@ import java.util.Map;
 
 
 
+/**
+ * Shows two ways to drive a test from a JSON array:
+ * <ol>
+ *   <li>a {@code @DataProvider} that returns one Map per scenario</li>
+ *   <li>the same data accessed with JsonPath dot notation</li>
+ * </ol>
+ * Data file: {@code src/test/resources/test-data_array.json}.
+ */
 public class R2_DataReading_DataProvider {
 
+    /**
+     * Runs once per entry in test-data_array.json. Each entry has a
+     * "registration" block and an "order" block.
+     */
     @Test(dataProvider = "jsonFlowProvider")
     public void testIntegratedEndpoints_JsonArray(Map<String, Object> testData) {
 
         System.out.println("Running Scenario: " + testData.get("scenario"));
 
         // --- STEP 1: Registration ---
+        // ObjectMapper turns JSON objects into Map<String,Object>, so we cast.
         Map<String, Object> reg = (Map<String, Object>) testData.get("registration");
 
         System.out.println(reg);
@@ -54,11 +67,16 @@ public class R2_DataReading_DataProvider {
 
 
 
+    /**
+     * TestNG data provider. Reads the JSON file as a List of Maps (one Map per
+     * scenario) and converts each Map into a one-element Object[] row.
+     */
     @DataProvider(name = "jsonFlowProvider")
     public Iterator<Object[]> getJsonData() throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
         // Read the file as a List of Maps
+        // TypeReference is needed because List.class alone loses the generic type.
         List<Map<String, Object>> list = mapper.readValue(
                 new File("src/test/resources/test-data_array.json"),
                 new TypeReference<List<Map<String, Object>>>() {}
@@ -70,6 +88,10 @@ public class R2_DataReading_DataProvider {
                 .iterator();
     }
 
+    /**
+     * Same data, but read through JsonPath instead of manual Map casts.
+     * "registration.type" is dot notation into the nested object.
+     */
     @Test(dataProvider = "jsonFlowProvider")
     public void testWithJsonPath(Map<String, Object> testData) throws JsonProcessingException {
         // 1. Convert Map to JSON String

@@ -19,7 +19,6 @@ import java.util.ArrayList;
 //for (int i = 1; i < 50; i += 2)
 //    li.add(i);
 
-
 /*
 Converting an object of a wrapper type (Integer) to its corresponding primitive (int) value is called unboxing. The Java compiler applies unboxing when an object of a wrapper class is:
 
@@ -52,7 +51,12 @@ public class Unboxing {
     }
 }
 
-
+ */
+/**
+ * Autoboxing/unboxing: Java converts primitives to wrappers automatically (int -&gt; Integer,
+ * e.g. when adding to an {@code ArrayList<Integer>}) and back (Integer -&gt; int). The header
+ * explains both directions; the code uses {@code Integer.valueOf} explicitly, including
+ * {@code valueOf("01", 2)} which parses the binary "01" as decimal 1.
  */
 public class R1_ {
 

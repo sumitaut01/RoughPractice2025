@@ -4,6 +4,12 @@ import org.testng.annotations.Test;
 
 import java.util.Arrays;
 
+/**
+ * Rotate an array to the left by a given number of positions.
+ *
+ * <p>Each output index i receives the element from {@code (i + shift) % length},
+ * which wraps the end of the array back to the start.
+ */
 public class R3_ShiftArraytoLeft {
 
     public static void main(String[] args) {
@@ -17,6 +23,7 @@ public class R3_ShiftArraytoLeft {
         for (int i = 0; i < arr.length; i++) {
             // Shift each element to the left by `shiftLeft` positions
 
+            // Prints the source index used for each destination index.
             System.out.println(i+"=>"+(i + shiftLeft) % arr.length);
             temp[i] = arr[(i + shiftLeft) % arr.length];
         }
@@ -24,12 +31,10 @@ public class R3_ShiftArraytoLeft {
         System.out.println("After : " + Arrays.toString(temp));
     }
 
-
     @Test
     public void rough() {
         //Before: [0, 1, 2, 3, 4, 5]
         //After : [1, 2, 3, 4, 5, 0]
-
 
         int arr[]={0, 1, 2, 3, 4, 5};
         int temp[]=new int[arr.length];
@@ -42,8 +47,6 @@ public class R3_ShiftArraytoLeft {
         System.out.println(Arrays.toString(temp));
 
     }
-
-
 
     @Test
     public void Rough(){

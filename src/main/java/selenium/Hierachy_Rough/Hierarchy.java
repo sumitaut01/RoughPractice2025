@@ -10,8 +10,15 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.Wait;
 
+/**
+ * Notes-only file: the Selenium class/interface hierarchy, declared as unused
+ * local variables so the types and their relationships are documented in place.
+ *
+ * <p>SearchContext <- WebDriver <- RemoteWebDriver <- ChromiumDriver <-
+ * ChromeDriver. WebElement and JavascriptExecutor/TakesScreenshot are sibling
+ * capabilities, not part of the WebDriver chain.
+ */
 public class Hierarchy {
-
 
     public static void main(String[] args) {
 
@@ -80,11 +87,6 @@ implements org.openqa.selenium.HasAuthentication,
         Select select;
         //public class Select
         //implements org.openqa.selenium.support.ui.ISelect, org.openqa.selenium.WrapsElement
-
-
-
-
-
 
     }
 }

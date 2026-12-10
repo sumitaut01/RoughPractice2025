@@ -1,5 +1,12 @@
 package basics.singleton;
 
+/**
+ * Lazy singleton with double-checked locking: the instance is created on first use, a
+ * fast null check avoids locking once it exists, a second null check inside the
+ * {@code synchronized} block prevents a duplicate creation by a thread that was waiting,
+ * and {@code volatile} ensures other threads see a fully constructed instance. The long
+ * trailing comment explains each piece in detail.
+ */
 public class SingletonLazyInstantiation {
 
     /*
@@ -8,7 +15,6 @@ public class SingletonLazyInstantiation {
 Think of it as telling Java:
 
 "Whenever one thread changes this variable, other threads must see the latest value."
-
 
      */
     private static volatile SingletonLazyInstantiation instance;
@@ -36,8 +42,6 @@ Think of it as telling Java:
 
 Key points: private constructor + static instance + getInstance() + volatile + double-checked locking.
 
-
-
             /*
 1. Why do we need synchronized?
 
@@ -52,8 +56,6 @@ creates object                   creates object
 Without synchronization, both threads could create different objects.
 
 That violates the Singleton requirement:
-
-
 
 2. Then why the first null check?
 

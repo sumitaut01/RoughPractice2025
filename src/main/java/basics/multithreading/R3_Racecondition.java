@@ -1,7 +1,5 @@
 package basics.multithreading;
 
-
-
 class Counter {
     int count = 0;
 
@@ -10,6 +8,14 @@ class Counter {
     }
 }
 
+/**
+ * Race condition: two threads each call {@code count++} 1000 times. {@code ++} is not
+ * atomic (read, add, write), so interleavings can lose updates and the final count may
+ * be less than 2000 (e.g. the "Final Count: 1992" in the comment).
+ *
+ * <p>Fixes: {@code synchronized} (see {@link R_4RaceSolvedSyn}), or an
+ * {@link java.util.concurrent.atomic.AtomicInteger}.
+ */
 public class R3_Racecondition {
     public static void main(String[] args) throws InterruptedException {
         Counter c = new Counter();
@@ -33,4 +39,3 @@ public class R3_Racecondition {
         //Final Count: 1992
     }
 }
-

@@ -1,3 +1,8 @@
+// Fully commented-out example: use Chrome DevTools (CDP) to print request and
+// response headers, and to inject a custom header before navigation.
+// NOTE: it imports the v96 CDP package, which must match the Selenium version.
+// Uncomment every line to compile and run it.
+//
 //package selenium.devtoolsreqandresponseheaders;
 //
 //import java.util.HashMap;

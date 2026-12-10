@@ -7,6 +7,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import static java.lang.Thread.sleep;
 
+/**
+ * ThreadLocal basics - the same idea the framework uses to give each test its
+ * own WebDriver.
+ *
+ * <p>A {@link ThreadLocal} stores one value per thread. Setting the value on
+ * thread A does not affect thread B, and the main thread still sees {@code null}.
+ */
 public class R_XThreadlocal {
     // The ThreadLocal variable should be a static field
     private static final ThreadLocal<Integer> integer = new ThreadLocal<>();
@@ -62,6 +69,7 @@ public class R_XThreadlocal {
 
 
 
+/** Minimal alternative holder showing get/set/remove on a ThreadLocal. */
 class RR{
     public static ThreadLocal<Integer> myInt=new ThreadLocal<>();
     public static Integer getInt(){

@@ -9,8 +9,15 @@ import java.io.FileOutputStream;
 import java.nio.file.Files;
 import java.time.Duration;
 
+/**
+ * Read a web table: count its header columns and rows, then print each data cell
+ * (row 1 is the header, so data starts at row 2).
+ *
+ * <p>NOTE: the screenshot {@code f} is captured but never saved to disk, and
+ * {@code scrollIntoView()} is the JS (lowercase) form - "scrollIntoview" would
+ * silently do nothing.
+ */
 public class R2_RoughWebtable {
-
 
     public static void main(String[] args) throws FileNotFoundException {
 
@@ -25,14 +32,13 @@ public class R2_RoughWebtable {
         By by_headers = By.xpath("//table[@name='BookTable']//tr/th");
         By by_rows = By.xpath("//table[@name='BookTable']//tr");
 
-
         TakesScreenshot sc=(TakesScreenshot) driver;
 
         JavascriptExecutor js=(JavascriptExecutor) driver;
         // Arguments , scrollintoview fails... js is casesentisive inside below
         js.executeScript("arguments[0].scrollIntoView()", driver.findElement(webTable));
 
-        File f=sc.getScreenshotAs(OutputType.FILE);
+        File f=sc.getScreenshotAs(OutputType.FILE); // captured but never saved
         int cols = driver.findElements(by_headers).size();
         int rows = driver.findElements(by_rows).size();
         for (int i = 2; i <= rows; i++) {

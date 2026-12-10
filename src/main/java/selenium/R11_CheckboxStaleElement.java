@@ -10,13 +10,20 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
+/**
+ * {@link StaleElementReferenceException} demos on the Amazon search page.
+ *
+ * <p>A stale element happens when the DOM node a {@link WebElement} points to is
+ * replaced (page refresh, AJAX re-render, React/Angular re-render...). The fix
+ * is to re-locate the element - see the retry loop in {@link #checkBox()} and
+ * the try/catch in {@link #Demo_Catching()}.
+ */
 public class R11_CheckboxStaleElement {
 
     //note  //<input type="checkbox" name="" value="" aria-hidden="true" checked= tabindex="-1"> means same as @checked=""
     ////*[@id="p_90/6741118031"]/span/a/div/label/input
     //<input type="checkbox" name="" value="" aria-hidden="true" checked="" tabindex="-1">
     ////input[@checked=""]
-
 
     /*
 
@@ -35,7 +42,7 @@ popup closes/reopens
 Even without full page refresh.
      */
 
-
+    // Tiny helper so the element can be re-located after it goes stale.
     public WebElement getElement(WebDriver driver, By by) {
         return driver.findElement(by);
     }
@@ -64,11 +71,12 @@ Even without full page refresh.
         System.out.println(checkbox.isSelected());
         System.out.println(checkbox.isDisplayed());
 
-
         //driver.findElement(checkBox).click();//ElementClickInterceptedException
 
         actions.moveToElement(checkbox).click().build().perform();
 
+        // Retry loop: if the checkbox is re-rendered after the click, the old
+        // handle throws StaleElementReferenceException and is re-located.
         int count = 0;
         while (count < 2) {
             try {
@@ -93,7 +101,6 @@ Even without full page refresh.
 
     }
 
-
     @Test
     public void Demo() throws InterruptedException {
 
@@ -109,10 +116,10 @@ Even without full page refresh.
         // driver.navigate().back();
         // driver.navigate().forward();
         Thread.sleep(5000);
+        // After the refresh the old handle is stale - this line throws on purpose.
         ele.sendKeys("again");//org.openqa.selenium.StaleElementReferenceException: stale element reference: stale element not found
 
     }
-
 
     @Test
     public void Demo_Catching() throws InterruptedException {
@@ -131,6 +138,7 @@ Even without full page refresh.
             ele.sendKeys("again");
         }
         catch (StaleElementReferenceException e) {
+            // Re-locate the element, then retry the action.
             ele = driver.findElement(By.id("name"));
             ele.sendKeys("again");
         }
@@ -141,20 +149,4 @@ Even without full page refresh.
     //        ExpectedConditions.presenceOfElementLocated(By.id("name"))
     //));
 
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

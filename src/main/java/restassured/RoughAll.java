@@ -10,10 +10,19 @@ import org.testng.annotations.Test;
 
 import java.util.Map;
 
+/**
+ * Scrapbook of Rest Assured idioms: request building with path/query params and
+ * OAuth2, timing, reading into POJOs with {@code response.as(...)} or
+ * {@link ObjectMapper}, and the main response accessors (body, status, headers,
+ * pretty print vs raw string).
+ *
+ * <p>Most of the request builders use empty URIs as placeholders and are not
+ * runnable. {@code Rough020626()} is the one that actually hits a live API
+ * (swapi.info) and demonstrates the accessor differences.
+ */
 public class RoughAll {
 
     public static void main(String[] args) throws JsonProcessingException {
-
 
         Response response = RestAssured.given().header("", "")
                 .contentType(ContentType.JSON)
@@ -26,18 +35,14 @@ public class RoughAll {
 
         System.out.println("titme take is " + response.getTime());
 
-
         JsonPath jsonpath = response.jsonPath();
 
         Temp t = response.as(Temp.class);
 
-
         ObjectMapper objectMapper = new ObjectMapper();
         Temp xx = objectMapper.readValue(response.asString(), Temp.class);
 
-
     }
-
 
     @Test
     public void roughagain() {
@@ -52,15 +57,12 @@ public class RoughAll {
                 .body("")
                 .post();
 
-
         JsonPath resp = response.jsonPath();
 
         resp.get("");
         resp.getMap("");
 
-
     }
-
 
     @Test
     public void RoughRA() {
@@ -72,12 +74,9 @@ public class RoughAll {
                 .queryParam("", "")
                 .post();
 
-
         //new ObjectMapper().readValue(resp, TypeReferenceDemo)
 
-
     }
-
 
     @Test
     public void Rough290426() {
@@ -93,10 +92,8 @@ public class RoughAll {
         var x = response.as(Map[].class);
     }
 
-
     @Test
     public void Rough020626() {
-
 
         Response response = RestAssured.given().baseUri("https://swapi.info/").basePath("api")
                 .get();
@@ -118,10 +115,6 @@ public class RoughAll {
 
         System.out.println("---------");
         System.out.println(jsonPath.getString("films"));//https://swapi.info/api/films
-
-
-
-
 
         //
         System.out.println("pathparametr");
@@ -160,7 +153,7 @@ CF-RAY=a05b9d32c926387e-BOM
 alt-svc=h3=":443"; ma=86400
 
          */
-        System.out.println(response.body());//comes as object  io.restassured.internal.RestAssuredResponseImpl@440ba649
+        System.out.println(response.body());//response.body() is a ResponseBody wrapper, not the text itself
 
         System.out.println(response.body().asString());
         /*
@@ -189,11 +182,8 @@ alt-svc=h3=":443"; ma=86400
 
     }
 
-
 }
 
-
 class Temp {
-
 
 }

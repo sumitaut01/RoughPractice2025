@@ -12,6 +12,14 @@ import java.util.List;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.*;
 
+/**
+ * Deserialize a JSON array into {@code List<Users>} with Jackson
+ * {@link TypeReference}, using WireMock to stub the endpoint so no real backend is
+ * needed.
+ *
+ * <p>This is the canonical fix for type erasure: {@code List.class} loses the
+ * element type, while {@code new TypeReference<List<Users>>() {}} keeps it.
+ */
 public class TypeReferenceDemo {
 
     public static void main(String[] args) throws JsonProcessingException {
@@ -55,7 +63,6 @@ public class TypeReferenceDemo {
                 response.asString(),new TypeReference<List<Users>>() {}
         );
 
-
         // Verify output
         users.forEach(u ->
                 System.out.println(u.getFirsName() + " -> " + u.getSalary())
@@ -66,7 +73,8 @@ public class TypeReferenceDemo {
     }
 }
 
-// POJO
+// POJO used above. Note the field is spelled "firsName" to match the stubbed JSON
+// exactly - a typo in the JSON would otherwise leave it null.
 class Users {
 
     private String firsName;

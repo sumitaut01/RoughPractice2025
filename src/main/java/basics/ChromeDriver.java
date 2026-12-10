@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Notes-only scratchpad (everything is commented out) about which methods each Selenium
+ * interface exposes: SearchContext shows only findElement/findElements, while WebDriver adds
+ * navigation/get/quit, etc. Useful for understanding interface-based reference widening.
+ */
 //public class myChromeDriver extends myRemoteWebDriver {
 //
 //

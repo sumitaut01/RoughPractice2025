@@ -8,6 +8,11 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
+/**
+ * Create an .xlsx workbook from scratch with Apache POI: build a sheet, header row and
+ * data rows, then write the workbook to Users.xlsx via a FileOutputStream. This is the
+ * file that {@link ReadExcel} and {@link WriteExcel} consume.
+ */
 public class CreateExcel {
     public static void main(String[] args) throws IOException {
         Workbook workbook = new XSSFWorkbook();

@@ -3,6 +3,12 @@ package basics.javapgms;
 import java.util.*;
 
 //MCMXCIV
+/**
+ * Roman numeral to integer conversion.
+ *
+ * <p>Scan right to left: a value smaller than the value to its right belongs to
+ * a subtractive pair (IV, IX, XC...), so subtract it; otherwise add it.
+ */
 public class R1_RomanToInteger {
 
     // Map Roman characters to their values

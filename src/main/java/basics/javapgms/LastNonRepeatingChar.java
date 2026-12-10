@@ -5,6 +5,16 @@ import org.testng.annotations.Test;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Last non-repeating character in a string.
+ *
+ * <p>Count frequencies (LinkedHashMap keeps insertion order), then scan from the
+ * end and return the first char whose count is 1. Returns null if none.
+ *
+ * <p>NOTE: {@link #Rough()} has a bug - without a {@code break} it keeps
+ * overwriting {@code last}, so it ends up reporting the leftmost non-repeating
+ * character instead of the rightmost.
+ */
 public class LastNonRepeatingChar {
 
     public static Character findLastNonRepeatingChar(String str) {
@@ -17,7 +27,6 @@ public class LastNonRepeatingChar {
         for (char ch : str.toCharArray()) {
             freqMap.put(ch, freqMap.getOrDefault(ch, 0) + 1);
         }
-
 
         System.out.println(freqMap);
 
@@ -39,18 +48,11 @@ public class LastNonRepeatingChar {
         System.out.println(findLastNonRepeatingChar("aabbcc"));     // Output: null
     }
 
-
-
-
-
-
     @Test
     public void Rough(){
 
         String str="aabbccdee";
         LinkedHashMap<Character,Integer> lhm=new LinkedHashMap<>();
-
-
 
         for(Character c:str.toCharArray()){
             lhm.put(c, lhm.getOrDefault(c, 0)+1);
@@ -59,6 +61,7 @@ public class LastNonRepeatingChar {
         String last="";
         for(int i=str.length()-1;i>=0;i--){
             if(lhm.get(str.charAt(i))==1){
+                // NOTE: no break, so "last" is overwritten on every match.
                 last=(str.charAt(i)+"").trim();
             }
         }

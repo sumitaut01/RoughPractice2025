@@ -2,7 +2,13 @@ package basics;
 
 //# Java Anonymous Class – `Checker<Boolean>`
 
-
+/**
+ * Anonymous class implementing a generic interface: instead of writing a named class,
+ * {@code new Checker<Boolean>() { ... }} creates an object whose {@code check} method is
+ * supplied inline. The result ("I like apple".contains("apple")) prints true. The long
+ * trailing comment walks through generics, object creation vs. method invocation, and why
+ * the class is "anonymous".
+ */
 public class AnonymousClassDemo {
 
     // Generic interface

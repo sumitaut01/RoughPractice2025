@@ -1,5 +1,12 @@
 package basics.javapgms;
 
+/**
+ * Placeholder for LeetCode 35 (search insert position).
+ *
+ * <p>NOT IMPLEMENTED: the loop condition {@code while(j < i)} is false from the
+ * start (i = 0, j = length-1), so the body never runs. The intended solution is
+ * a binary search returning the first index whose value >= target.
+ */
 public class R_XInsertPositionOfNumber {
 
     public static void main(String[] args) {
@@ -17,7 +24,6 @@ public class R_XInsertPositionOfNumber {
 //Input: nums = [1,3,5,6], target = 7
 //Output: 4
 
-
         int [] nums={1,3,5,6};
         int target=5;
         int i=0;
@@ -25,10 +31,7 @@ public class R_XInsertPositionOfNumber {
 
         while(j<i){
 
-
-
         }
-
 
     }
 }

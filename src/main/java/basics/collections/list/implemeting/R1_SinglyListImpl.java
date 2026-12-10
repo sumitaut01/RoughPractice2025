@@ -1,5 +1,13 @@
 package basics.collections.list.implemeting;
 
+/**
+ * Hand-rolled singly linked list: {@link SinglyBP} is the node (data + next) and
+ * {@link SinglyBPImpl} keeps a {@code head} with {@code insert} (append at tail,
+ * O(n) since it walks to the end) and {@code print}.
+ *
+ * <p>This mirrors what {@code java.util.LinkedList} does internally, to show the
+ * pointer mechanics.
+ */
 public class R1_SinglyListImpl {
 
     public static void main(String[] args) {
@@ -13,7 +21,6 @@ public class R1_SinglyListImpl {
     }
 }
 
-
 //BluePrint
 class SinglyBP{
     int data;
@@ -24,7 +31,6 @@ class SinglyBP{
         this.next=null;
     }
 }
-
 
 class SinglyBPImpl{
     SinglyBP head;
@@ -53,5 +59,3 @@ class SinglyBPImpl{
         }
     }
 }
-
-

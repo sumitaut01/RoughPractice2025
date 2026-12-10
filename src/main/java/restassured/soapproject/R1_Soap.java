@@ -5,8 +5,6 @@ package restassured.soapproject;
 //src/main/resources	Application resources
 //src/test/resources	Test resources
 
-
-
 //http://www.dneonline.com/calculator.asmx?op=Add
 /*
 POST /calculator.asmx HTTP/1.1
@@ -41,7 +39,6 @@ Content-Length: length
   </soap:Body>
 </soap:Envelope>
 
-
  */
 
 import io.restassured.RestAssured;
@@ -54,6 +51,18 @@ import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasXPath;
 
+/**
+ * SOAP call with Rest Assured against the dneonline calculator: POST a SOAP
+ * envelope, extract the result with {@link XmlPath}, and assert with XPath.
+ *
+ * <p>SOAP differs from REST in the {@code text/xml} content type, the SOAPAction
+ * (implied by the Add element here) and the envelope/body structure - the header
+ * comment shows the raw request and response.
+ *
+ * <p>NOTE: the XSD assertion at the end is marked "failing right now" - the
+ * {@code xsd1.xsd} on the classpath may not match the response, and SOAP responses
+ * always include namespace prefixes that a naive schema does not allow.
+ */
 public class R1_Soap {
 
     @Test
@@ -79,11 +88,10 @@ public class R1_Soap {
                 .body(SBody)
                 .post();
 
-
+        // 2 + 3 from the two intA/intB elements in the body.
         XmlPath  xmlPath=response.xmlPath();
         System.out.println(xmlPath.get());//5
         System.out.println(response.statusCode());//200
-
 
         response.then()
                 .statusCode(200)
@@ -92,14 +100,11 @@ public class R1_Soap {
                         equalTo("5")
                 ));
 
-
         //failing right now
 
         response.then()
                 .assertThat()
                 .body(matchesXsdInClasspath("xsd1.xsd"));
-
-
 
     }
 }

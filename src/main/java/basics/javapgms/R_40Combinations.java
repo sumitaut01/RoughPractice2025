@@ -1,6 +1,5 @@
 package basics.javapgms;
 
-
 /*
 
 abc
@@ -12,13 +11,19 @@ b
 c
 
  */
+/**
+ * Print every subsequence (combination) of a string using recursion.
+ *
+ * <p>Each character is either included or excluded, giving 2^n results.
+ * NOTE: the empty subsequence is printed first because the recursion reaches
+ * the base case before adding any character.
+ */
 public class R_40Combinations {
 
         public static void main(String[] args) {
             String s = "abc";
             subsequence(s, "");
         }
-
 
         static void subsequence(String str, String ans) {
             if (str.length() == 0) {
@@ -36,7 +41,4 @@ public class R_40Combinations {
             subsequence(remaining, ans);
         }
 
-
     }
-
-

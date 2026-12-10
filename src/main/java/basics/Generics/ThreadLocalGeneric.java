@@ -2,6 +2,11 @@ package basics.Generics;
 
 import java.util.function.Supplier;
 
+/**
+ * Generic ThreadLocal holder: each thread gets its own {@code T}. Shows get/set plus a
+ * Supplier-based initializer (the workaround for the "can't do {@code new T()}" problem
+ * with type erasure) and {@code remove()} to avoid leaking thread-local values.
+ */
 public class ThreadLocalGeneric<T> {
     // We mark it private and final for safety
     private final ThreadLocal<T> context = new ThreadLocal<>();

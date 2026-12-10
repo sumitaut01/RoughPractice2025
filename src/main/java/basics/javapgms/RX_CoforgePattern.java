@@ -4,6 +4,12 @@ import org.testng.annotations.Test;
 
 import java.util.HashMap;
 
+/**
+ * Run-length encoding ("coforge pattern"): compress consecutive characters.
+ * Example: {@code aabbccadd -> a2b2c2a1d2}.
+ *
+ * <p>Outer loop jumps by the previous run length; inner loop counts the run.
+ */
 public class RX_CoforgePattern {
 
     public static void main(String[] args) {
@@ -27,10 +33,7 @@ public class RX_CoforgePattern {
         }
     }
 
-
 //a2b2c2a1d2
-
-
 
     @Test
     public void Rough(){
@@ -50,10 +53,10 @@ public class RX_CoforgePattern {
 
         }
 
-
     }
 
     //inprocess
+    // NOTE: incomplete - it counts runs but never appends to a result string.
     @Test
     public void Rough3(){
 
@@ -79,5 +82,3 @@ public class RX_CoforgePattern {
         }
 
     }
-
-

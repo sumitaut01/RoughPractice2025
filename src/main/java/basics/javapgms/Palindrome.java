@@ -21,9 +21,17 @@ Output: true
 Explanation: s is an empty string "" after removing non-alphanumeric characters.
 Since an empty string reads the same forward and backward, it is a palindrome.
  */
+/**
+ * Palindrome check for a phrase (ignores case and non-alphanumeric characters).
+ *
+ * <p>The example shows a common trap: {@code StringBuffer.equals()} is
+ * reference equality, not content equality, so it always returns false.
+ * Compare {@code toString()} values instead (or use StringBuilder.reverse()).
+ */
 public class Palindrome {
 
     public static void main(String[] args) {
+      // NOTE: this regex removes non-letters only; digits would also be removed.
       String orig="A man, a plan, a canal: Panama".replaceAll("[^A-Za-z]", "");
       StringBuffer rev=new StringBuffer();
       for(int i=orig.length()-1;i>=0;i--){
@@ -38,8 +46,8 @@ public class Palindrome {
         //
         //So even if their textual content matched, rev.equals(orig) would still be false.
 
-
         //Right Reason:
+        // Convert the buffer to a String before comparing contents.
         System.out.println(rev.toString().equalsIgnoreCase(orig));//true
     }
 }
