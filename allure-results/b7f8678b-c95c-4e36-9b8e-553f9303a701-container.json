@@ -1,0 +1,1 @@
+{"uuid":"b7f8678b-c95c-4e36-9b8e-553f9303a701","name":"testng.R3_ITestResultUsage.bm","children":["7bc36e0b-1ace-4988-8bbf-6df9076c2f5f"],"description":"","befores":[{"name":"bm","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1789626409711,"stop":1789626409715}],"afters":[],"start":1789626409711,"stop":1789626409715}
