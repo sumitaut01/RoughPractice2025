@@ -24,6 +24,7 @@ public class XmlRequest {
                 .body("")
                 .post();
 
+       // xmlPath() parses the XML response so fields can be read with XPath/GPath.
        XmlPath xmlPath=response.xmlPath();
 
     }

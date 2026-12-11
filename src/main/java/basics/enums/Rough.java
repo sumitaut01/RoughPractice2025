@@ -11,11 +11,13 @@ public class Rough {
 
     public static void main(String[] args) {
 
-        String curr="pass";
+        String curr = "pass";
 
-        TEST currEnum=TEST.valueOf(curr.trim().toUpperCase());
+        // valueOf matches the enum constant name exactly, so uppercase first.
+        TEST currEnum = TEST.valueOf(curr.trim().toUpperCase());
 
-        switch (currEnum){
+        // Branch on the enum constant using an enhanced switch.
+        switch (currEnum) {
             case PASS -> System.out.println("passed");
             case FAIL -> System.out.println("fail");
             default -> System.out.println("general");
@@ -24,8 +26,9 @@ public class Rough {
     }
 }
 
-enum TEST{
- PASS,
+// The enum constants used by the switch in main above.
+enum TEST {
+    PASS,
     FAIL,
     SKIP
 }

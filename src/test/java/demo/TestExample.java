@@ -17,6 +17,7 @@ public class TestExample {
     @BeforeMethod
     public void setup() {
         WebDriver driver = DriverFactory.getDriver(BrowserType.CHROME);
+        // Store the driver in the ThreadLocal so this thread's tests use it (parallel-safe).
         DriverManager.setDriver(driver);
     }
 
@@ -35,6 +36,7 @@ public class TestExample {
     @AfterMethod
     public void tearDown() {
         DriverManager.getDriver().quit();
+        // Always clear the ThreadLocal entry, otherwise the thread leaks the driver.
         DriverManager.remove();
     }
 }

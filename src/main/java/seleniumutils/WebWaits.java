@@ -1,3 +1,11 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>This file preserves a {@code WebWaits} utility class from another project
+ * ({@code com.utils.seleniumutils}). It wraps Selenium's WebDriverWait and FluentWait for
+ * common waits: element clickable/present/visible/invisible, page load, new tabs and files.
+ * The whole body is disabled with {@code //}, so it does not participate in the build.
+ */
 //package com.utils.seleniumutils;
 //
 //import org.openqa.selenium.*;

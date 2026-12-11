@@ -1,11 +1,16 @@
 package basics;
 
+/**
+ * Overriding {@code toString()}: {@code Something} returns a readable
+ * {@code "values from class Something ..."} instead of the default
+ * {@code ClassName@hashcode}. Run the main method to see the custom string.
+ */
 public class RX_toString {
 
     public static void main(String[] args) {
 
         Something something=new Something(12,"Sumit");
-        System.out.println(something.toString());
+        System.out.println(something.toString()); // calls the overridden toString below
     }
 }
 
@@ -19,7 +24,7 @@ public class RX_toString {
         }
 
         @Override
-        public String toString(){
+        public String toString(){ // override gives a human-readable representation
             return "values from class Something "+ someval1 +" "+someStringval2;
         }
 

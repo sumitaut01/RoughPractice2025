@@ -3,6 +3,12 @@ package basics;
 import javax.mail.Address;
 import java.util.Objects;
 
+/**
+ * Shallow vs deep copy: {@code TestPerson.clone()} calls {@code super.clone()} (shallow),
+ * so primitives are copied but the nested {@code TestAddress} is shared. Reassigning the
+ * address on the clone replaces only the clone's reference. Run main to see primitive
+ * changes are independent while object references are shared.
+ */
 public class ShallowCopyDeepCopy implements  Cloneable{
 
     public static void main(String[] args) throws CloneNotSupportedException {
@@ -31,7 +37,7 @@ public class ShallowCopyDeepCopy implements  Cloneable{
         //if we change object then it wil be different
         //default behaviour of object closne is shalow
 
-        testPerson2.setAddress(new TestAddress("nagpur","something"));
+        testPerson2.setAddress(new TestAddress("nagpur","something")); // reassigns only the clone's address reference
         System.out.println(testPerson2);
         //TestPerson{age=40, name='sumit', address=TestAddress{city='nagpur', street='something'}}
         System.out.println(testPerson);
@@ -66,7 +72,7 @@ class TestPerson implements  Cloneable {
 
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        return super.clone(); // shallow copy
+        return super.clone(); // shallow copy - nested TestAddress reference is shared, not duplicated
     }
 
     public TestPerson(int age, String name, TestAddress testAddress) {

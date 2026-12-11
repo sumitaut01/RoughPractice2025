@@ -1,11 +1,17 @@
 package basics;
 
+/**
+ * Shallow copy via {@code clone()}: {@code X.clone()} calls {@code super.clone()}, which
+ * copies primitive fields by value (and shares any object references). Changing the
+ * primitive {@code salary} on the clone leaves the original untouched. Contrast with a deep
+ * copy. Run main to see the two objects diverge.
+ */
 public class ShallowCopy {
 
     public static void main(String[] args) throws CloneNotSupportedException {
 
         X o1 = new X(12,1000);
-        X o2=(X)o1.clone();
+        X o2=(X)o1.clone(); // shallow clone: primitives copied, references shared
 
         System.out.println(o1);
         System.out.println(o2);
@@ -41,7 +47,7 @@ class X implements Cloneable {
 
     @Override
     protected Object clone() throws CloneNotSupportedException {
-        return super.clone();   // <--- shallow copy
+        return super.clone();   // <--- shallow copy: default Object.clone is field-by-field, no deep cloning
     }
 
     @Override

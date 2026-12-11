@@ -24,7 +24,7 @@ public class SortMapByValue {
         for (Entry<String, Integer> e : list)
             System.out.println(e.getKey() + " → " + e.getValue());
     }
-    }
+}
 
 //qa → 1
 //dev → 2

@@ -2,6 +2,10 @@ package zzRough;
 
 import java.util.HashMap;
 
+/**
+ * HashMap character count using getOrDefault, plus a demo that interfaces can hold static
+ * methods (IReport.dummy) and be implemented by a class (ExtentReport). Run main.
+ */
 public class RoughTCS {
 
     public static void main(String[] args) {
@@ -36,6 +40,7 @@ class ExtentReport implements  IReport{
 
 interface IReport{
  void print();
+ // Interfaces can define static methods; call it as IReport.dummy().
  static void dummy(){
      System.out.println("This is dummy");
  }

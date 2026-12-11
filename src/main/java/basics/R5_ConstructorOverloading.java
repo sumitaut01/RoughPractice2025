@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Constructor overloading: a no-arg and a parameterized constructor, plus a
+ * {@code toString} override so {@code System.out.println(obj)} prints readable fields
+ * instead of the default hash. Run the main method to see each constructor in action.
+ */
 public class R5_ConstructorOverloading {
 
     int age;

@@ -8,6 +8,11 @@ package basics;
 //        Use of raw int/String constants	Type-safe named constants
 //        Typos & invalid values are common	Compile-time safety
 //        No associated behavior	Enums can have methods too
+/**
+ * Enums: a fixed set of type-safe constants. Shows a {@code switch} with arrow cases over a
+ * {@code Day} enum, plus {@code valueOf}/{@code values} on an {@code Env} enum whose
+ * constants hold a string via a private constructor. Run main to see the switch branch.
+ */
 public class RXX_EnumDemo01 {
 
     public static void main(String[] args) {
@@ -20,8 +25,8 @@ public class RXX_EnumDemo01 {
 
 
 
-        Env env=Env.valueOf("QA");
-        Env[] envs=Env.values();
+        Env env=Env.valueOf("QA"); // lookup a constant by name
+        Env[] envs=Env.values();    // all constants as an array
 
 
     }
@@ -33,7 +38,7 @@ enum Env{
     UAT("Uat Env");
     String s;
 
-    Env(String s) {
+    Env(String s) { // enum constructors are implicitly private
         this.s=s;
     }
 

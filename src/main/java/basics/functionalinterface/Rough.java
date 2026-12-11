@@ -39,6 +39,7 @@ public class Rough {
     }
 }
 
+/** Custom functional interface: one abstract method, usable as a lambda target. */
 interface  fa{
     void test();
 }

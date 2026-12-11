@@ -26,9 +26,13 @@ public class Demo {
 
 }
 
-class Work{
- String worker;
- Integer salary;
+/**
+ * Simple value object used by {@link Demo}: a worker name and salary, with a
+ * {@code toString} so the list prints readably.
+ */
+class Work {
+    String worker;
+    Integer salary;
 
     public Work(String worker, Integer salary) {
         this.worker = worker;

@@ -15,6 +15,7 @@ public class Rx_Cookie {
 
     public static void main(String[] args) {
 
+        // Build a cookie: "token" is the name, "abc" the value; setSecured marks it HTTPS-only.
         Cookie cookie = new Cookie.Builder("token","abc").setSecured(true).build();
 
         Response response=RestAssured.given()

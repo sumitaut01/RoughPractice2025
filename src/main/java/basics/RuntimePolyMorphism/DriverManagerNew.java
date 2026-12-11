@@ -14,12 +14,14 @@ public interface DriverManagerNew {
     public WebDriver getDriver(); // This method doesn't need BrowserType as an argument anymore
 }
 
- enum BrowserType {
+/** Supported browser types that the factory can resolve to a driver manager. */
+enum BrowserType {
     CHROME,
     FIREFOX
 }
 
- class ChromeDriverManager implements DriverManagerNew {
+/** Returns a concrete ChromeDriver, hidden behind the DriverManagerNew interface. */
+class ChromeDriverManager implements DriverManagerNew {
     @Override
     public WebDriver getDriver() {
         // Code to initialize and return ChromeDriver
@@ -28,7 +30,8 @@ public interface DriverManagerNew {
     }
 }
 
- class FirefoxDriverManager implements DriverManagerNew {
+/** Returns a concrete FirefoxDriver, hidden behind the DriverManagerNew interface. */
+class FirefoxDriverManager implements DriverManagerNew {
     @Override
     public WebDriver getDriver() {
         // Code to initialize and return FirefoxDriver
@@ -37,7 +40,8 @@ public interface DriverManagerNew {
     }
 }
 
- class DriverManagerFactory {
+/** Factory that maps a BrowserType to the matching driver manager implementation. */
+class DriverManagerFactory {
     public static DriverManagerNew getManager(BrowserType browserType) {
         switch (browserType) {
             case CHROME:
@@ -50,7 +54,8 @@ public interface DriverManagerNew {
     }
 }
 
- class TestSetup {
+/** Client that depends only on the interface + factory, never on a concrete driver. */
+class TestSetup {
     public void setup(String browser) {
         // Get browser type from a configuration or test parameter
         BrowserType browserType = BrowserType.valueOf(browser.toUpperCase());

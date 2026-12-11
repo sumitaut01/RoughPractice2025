@@ -9,6 +9,14 @@ import org.openqa.selenium.chrome.ChromeDriver;
 //That’s all.
 //
 //🛠️ STEP 1: Create a Provider for WebDriver
+/**
+ * Guice {@link Provider} that builds a fresh, maximized ChromeDriver whenever a
+ * {@link WebDriver} is requested.
+ *
+ * <p>A Provider is Guice's factory pattern: instead of binding a fixed instance, you bind
+ * a class that knows how to construct one on demand. Bound in {@link AppModule}, consumed
+ * via injection (see {@link MyApplication}).
+ */
 public class WebDriverProvider implements Provider<WebDriver> {
 
     @Override

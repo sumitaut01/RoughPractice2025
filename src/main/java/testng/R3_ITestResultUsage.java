@@ -5,6 +5,14 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+/**
+ * How to inspect a test result after it runs: {@code @AfterMethod} receives an
+ * {@link ITestResult} whose status, method name and throwable describe the last
+ * test. {@link #demo()} deliberately divides by zero so the after-method shows a
+ * FAILURE (status 2) and prints the stack trace.
+ *
+ * <p>Run as a TestNG test (there is no {@code main} method).
+ */
 public class R3_ITestResultUsage {
 
 
@@ -12,7 +20,7 @@ public class R3_ITestResultUsage {
     public void demo() {
         System.out.println("This is demo");
 
-        System.out.println(2 / 0);
+        System.out.println(2 / 0); // deliberate ArithmeticException so @AfterMethod sees a failure
     }
 
 

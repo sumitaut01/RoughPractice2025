@@ -4,6 +4,11 @@ import org.apache.http.io.SessionOutputBuffer;
 
 
 
+/**
+ * Interface basics: a constant field (implicitly public static final) and an abstract
+ * method, implemented by RoughImpl. Shows reading the interface constant directly and
+ * invoking the method through the implementation. Run main to see the output.
+ */
 class RoughOOO {
     public static void main(String[] args) {
 
@@ -30,6 +35,7 @@ class RoughOOO {
 
 
 interface  myInterface{
+    // Interface constants are implicitly public static final.
     int mix_bal=500;
 
      void checkBal();

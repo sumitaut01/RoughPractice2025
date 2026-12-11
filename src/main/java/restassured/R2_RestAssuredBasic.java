@@ -17,7 +17,6 @@ import org.eclipse.jetty.http.HttpTester;
  */
 public class R2_RestAssuredBasic {
 
-
     public static void main(String[] args) {
         // RequestSpecification = reusable request settings (base URI, headers...).
         RequestSpecification request=RestAssured.given();
@@ -28,7 +27,7 @@ public class R2_RestAssuredBasic {
 //        request.accept(ContentType.HTML);
 //        A 406 Not Acceptable HTTP status code means:
 //        The server cannot produce a response matching the list of acceptable values defined in the request's Accept header.
-       Response response = request.get();
+        Response response = request.get();
         // Status code = HTTP result (200 OK, 404 Not Found, 406 Not Acceptable...).
         System.out.println(response.getStatusCode());
         // asString() returns the body exactly as received (useful for debugging).

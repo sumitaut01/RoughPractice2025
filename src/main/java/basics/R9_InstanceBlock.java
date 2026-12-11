@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Instance initialization blocks: they run every time an object is created, just before
+ * the constructor body. Both blocks execute for each {@code new R9_InstanceBlock()}, so
+ * creating two objects prints the block output twice. Run the main method to see the order.
+ */
 public class R9_InstanceBlock {
 //    An instance block is a block of code without any name or keyword like static, that runs:
 //    Every time an object is created.
@@ -10,7 +15,7 @@ public class R9_InstanceBlock {
 //    Object-level setup logic	Logging, validation, init routines
 
     {
-        // instance block
+        // instance block - runs before the constructor, once per object creation
         System.out.println("first Instance block executed");
     }
 

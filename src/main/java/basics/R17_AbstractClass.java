@@ -6,6 +6,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Abstract classes: {@code R17_AbstractClass} mixes an abstract method ({@code am_print})
+ * with concrete fields, a constructor and a non-abstract method, and cannot be
+ * instantiated directly. The {@code abstractimpl} subclass calls {@code super(name)},
+ * implements {@code am_print}, and reuses the inherited {@code print()}. Run the main
+ * method inside {@code abstractimpl} to see the flow.
+ */
 public abstract  class R17_AbstractClass {
 //    Can have both abstract and concrete methods
 //    Cannot be instantiated (no new R17_AbstractClass())

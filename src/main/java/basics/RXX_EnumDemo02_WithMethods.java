@@ -14,13 +14,18 @@ package basics;
 //        Can have methods	getCode(), toString()
 //        Can implement interfaces	✅ Yes
 //        Can override methods	e.g., toString() per constant
+/**
+ * Enums with fields and methods: each {@code StatusCodes} constant carries a numeric
+ * {@code code} set through a private constructor, exposed by {@code getCode()}. Constants
+ * must be declared first, before any fields. Run main to print the constant and its code.
+ */
 public class RXX_EnumDemo02_WithMethods {
 
     public static void main(String[] args) {
 
         StatusCodes sc = StatusCodes.COMPLETED;
-        System.out.println(sc);
-        System.out.println(sc.getCode());
+        System.out.println(sc); // uses the default toString -> "COMPLETED"
+        System.out.println(sc.getCode()); // 2
 //        COMPLETED
 //        2
     }
@@ -28,10 +33,10 @@ public class RXX_EnumDemo02_WithMethods {
 
 
 enum StatusCodes {
-    NEW(0), IN_PROGRESS(1), COMPLETED(2);
+    NEW(0), IN_PROGRESS(1), COMPLETED(2); // constants must come first
     private int code;
 
-    StatusCodes(int code) {
+    StatusCodes(int code) { // implicitly private constructor
         this.code = code;
     }
 

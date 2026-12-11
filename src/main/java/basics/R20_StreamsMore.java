@@ -7,6 +7,12 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+/**
+ * More stream operations: skip/limit, sorted (natural and reverse), distinct, filter, map,
+ * reduce, groupingBy, joining, and toMap. Note that intermediate ops are lazy (a stream
+ * without a terminal op, like the first skip/limit line, does nothing). Run the main
+ * method to see each result.
+ */
 public class R20_StreamsMore {
 
 
@@ -36,7 +42,7 @@ public class R20_StreamsMore {
 
 
         //1 Skip  Limit
-        myList.stream().skip(2).limit(2);
+        myList.stream().skip(2).limit(2); // no terminal op, so this line does nothing
         //[Sumit, Neha, Amit, Saswat, Kapil, Aabha, Aastha]
 
         myList.stream().skip(2).limit(2).forEach(System.out::println);
@@ -123,13 +129,13 @@ public class R20_StreamsMore {
         //..group by name
         List<String> names = Arrays.asList("Sumit", "Neha", "Amit", "Raj");
         Map<Integer, List<String>> grouped =
-                names.stream().collect(Collectors.groupingBy(String::length));
+                names.stream().collect(Collectors.groupingBy(String::length)); // group names by their length
         System.out.println(grouped);//{3=[Raj], 4=[Neha, Amit], 5=[Sumit]}
 
 
        // Example 2: Group by first letter
         Map<Character, List<String>> groupedByFirstChar =
-                names.stream().collect(Collectors.groupingBy(name -> name.charAt(0)));
+                names.stream().collect(Collectors.groupingBy(name -> name.charAt(0))); // group by first letter
         System.out.println(groupedByFirstChar);  //{A=[Amit], R=[Raj], S=[Sumit], N=[Neha]}
 
 
@@ -138,7 +144,7 @@ public class R20_StreamsMore {
      //   {N=[Neha], S=[Sumit], A=[Amit], R=[Raj]}
       //  Example 3: Group + Count
         Map<Integer, Long> countByLength =
-                names.stream().collect(Collectors.groupingBy(String::length, Collectors.counting()));
+                names.stream().collect(Collectors.groupingBy(String::length, Collectors.counting())); // group by length, count each group
 
         System.out.println(countByLength);
 
@@ -156,7 +162,7 @@ public class R20_StreamsMore {
 
 
         //list to map
-       Map<String,Integer> hmx= words.stream().collect(Collectors.toMap(s ->s, s->s.length()));
+       Map<String,Integer> hmx= words.stream().collect(Collectors.toMap(s ->s, s->s.length())); // key = word, value = its length
         System.out.println(hmx);//{Java=4, Stream=6, API=3}
 
 

@@ -2,6 +2,10 @@ package zzRough;
 
 import org.apache.http.io.SessionOutputBuffer;
 
+/**
+ * Inheritance/abstraction drills: extending an abstract class, implementing two interfaces
+ * that share a method, and using enums (plain and with constructors) in a switch. Run main.
+ */
 public class RoughTemp extends Test implements  D1,D2 {
 
 
@@ -62,6 +66,7 @@ public class RoughTemp extends Test implements  D1,D2 {
 
 
 abstract class Test {
+    // Subclasses must provide this method's body.
     abstract void myMethod();
 }
 
@@ -74,6 +79,7 @@ enum BrowserType {
 
 enum ENV {
 
+    // Enum constants can carry data via a constructor (here: url + dburl).
     QA("http://qa.someurl", "qadburl"),
     UAT("http://uat.someurl", "uatdburl");
     private String url;
@@ -103,5 +109,6 @@ interface  D1{
 
 interface D2{
 
+    // Same method signature as D1; a class implementing both defines it once.
     void m1();
 }

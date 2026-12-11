@@ -9,6 +9,11 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.List;
 
+/**
+ * Writing POJOs to JSON files with Jackson's writeValue - no Serializable needed, just
+ * getters/setters. Writes writefromobject.json and writefromobjectwithlist.json. Run the
+ * @Test method via TestNG.
+ */
 public class R_02WriteObjectToJson {
 
 
@@ -65,7 +70,7 @@ class TestObject {
  private int  salary;
  private String name;
 
-
+ // NOTE: this constructor assigns this.salary=salary (the field), not the Salary param, so it stays 0.
  public TestObject(int Salary, String name){
    this.name=name;
      this.salary=salary;

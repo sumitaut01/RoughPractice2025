@@ -11,6 +11,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+/**
+ * A mixed scratchpad of short @Test demos: abstract-class implementation, enums, regex,
+ * 2-D arrays, finding the map entry with the max value via streams and a loop, TreeMap
+ * ordering, and a TestNG DataProvider. The file also sketches a browser DriverManager and
+ * an {@code ENV} enum. Run individual @Test methods in your IDE/TestNG.
+ */
 public class Rough {
 
 
@@ -103,6 +109,7 @@ public class Rough {
         String output="";
 
        //Method 1//x=30
+        // stream the entries, sort by value ascending, then take the last (max) entry
         System.out.println(hm.entrySet().stream().sorted(Map.Entry.comparingByValue()).collect(Collectors.toList()).get(hm.size()-1));
 
 
@@ -111,7 +118,7 @@ public class Rough {
         maxCount=0;
         String result="";
         for( Character s: hm.keySet()){
-            if(hm.get(s)>maxCount){
+            if(hm.get(s)>maxCount){ // find the key with the largest value
                 maxCount=hm.get(s);
                 result= s+" "+maxCount;
             }
@@ -232,7 +239,7 @@ class DriverManager {
     public static WebDriver getDriverInstance(BrowserType browserType) {
 
         if (browserType == BrowserType.CHROME) {
-            return new ChromeDriver().getDriver();
+            return new ChromeDriver().getDriver(); // enum-based dispatch, a simple factory
         } else if (browserType == BrowserType.FIREFOX) {
             return new FireFoxDriver().getDriver();
         } else {

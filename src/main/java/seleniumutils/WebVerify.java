@@ -1,3 +1,10 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>Preserved from another project: a {@code WebVerify} assertion utility that wraps
+ * TestNG {@code Assert} for common UI checks (present, displayed, enabled, clickable, text
+ * and page-title validation), built on top of a {@code WebActions} helper.
+ */
 //package reporters;
 //
 //import org.openqa.selenium.By;

@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Static initialization blocks: they run once when the class is loaded, before main, and
+ * in the order they appear. Here two static blocks each increment {@code age}, so main
+ * prints 32. The in-class comments list typical uses (init static fields, load libraries).
+ */
 public class R8_StaticBlock {
 
 //    A static block in Java is a block of code that:
@@ -18,7 +23,7 @@ public class R8_StaticBlock {
 //            No return, no parameters.
 
 
-    static int age = 30;
+    static int age = 30; // initialized once when the class loads
     static {
         System.out.println("Executing first static block");
         age++;

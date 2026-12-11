@@ -3,6 +3,10 @@ package basics;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;;
 
+/**
+ * A shorter regex demo: compile {@code \d+}, match it against a sentence and print only the
+ * matched groups (the digit sequences). Run the main method to see the numbers extracted.
+ */
 public class RegexExamples2 {
 
 	int count = 0;

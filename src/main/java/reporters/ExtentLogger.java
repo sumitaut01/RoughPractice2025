@@ -9,11 +9,18 @@ import java.util.List;
 
 
 
+/**
+ * Static helpers that write into the Extent report: pass/fail/warn/info/skip
+ * messages, screenshots, JSON code blocks and request-header tables. Every method
+ * routes through {@link ExtentManager} to the current thread's test.
+ */
 public class ExtentLogger {
     private ExtentLogger(){}
 
     public static void logPass(String message) {
    // if (getConfig().screenshot().toLowerCase().contains("all"))
+        // Leftover config check: this is always true, so every pass also captures
+        // a screenshot before logging the PASS entry.
         if ("all".toLowerCase().contains("all"))
     {
         addScreenShotInReport();
@@ -54,6 +61,8 @@ public class ExtentLogger {
 
 
     public static void logHeaders(List<Header> headersList) {
+        // Convert each Header to a [name, value] row so MarkupHelper can render
+        // them as an HTML table in the report.
         String[][] arrayHeaders = headersList.stream().map(header -> new String[] {header.getName(), header.getValue()})
                 .toArray(String[][] :: new);
         ExtentManager.getExtentTest().info(MarkupHelper.createTable(arrayHeaders));

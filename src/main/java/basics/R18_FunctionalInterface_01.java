@@ -20,9 +20,15 @@ package basics;
 //        Function<T,R>	R apply(T t)	Takes input, returns output
 //        Predicate<T>	boolean test(T t)	Takes input, returns boolean
 //        BiFunction<T,U,R>	R apply(T t, U u)	Two inputs, one output
+/**
+ * A functional interface (exactly one abstract method) implemented with a lambda. The
+ * {@code Greeting} interface's {@code sayHello()} is supplied inline as
+ * {@code () -> System.out.println("some text")}. The header lists the built-in functional
+ * interfaces (Runnable, Supplier, Consumer, Function, Predicate). Run main to see it execute.
+ */
 public class R18_FunctionalInterface_01 {
     public static void main(String[] args) {
-        Greeting greet=()->System.out.println("some text");
+        Greeting greet=()->System.out.println("some text"); // lambda body = the single abstract method
         greet.sayHello();//some text
         }
     @FunctionalInterface//not mandatory

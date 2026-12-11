@@ -20,6 +20,12 @@ import java.util.regex.Pattern;
 import static zzRough.ExcelReader.CreateExcel;
 import static zzRough.ExcelReader.xReadExcel;
 
+/**
+ * Grab-bag of interview-style exercises (regex, reverse number, second max, sliding window,
+ * char counts, streams) plus object serialization, an Apache POI Excel writer, and a
+ * ThreadLocal-based driver factory. Run main (writes an Excel file and opens Google), or any
+ * @Test method via TestNG.
+ */
 public class Rough implements  Serializable {
     @Test
     public void Test1() {
@@ -253,6 +259,7 @@ public class Rough implements  Serializable {
 
 
 
+// Simple factory interface: a manager knows how to produce its own WebDriver.
 interface  DriverManager{
     WebDriver getDriver();
 }
@@ -267,11 +274,13 @@ class ChromeDriverManager implements  DriverManager{
 
 
 enum BrowserTypeX{
+    // Enum of supported browsers used by DriverFactory below.
     CHROME,
     EDGE
 }
 
 class DriverFactory{
+     // Resolves the enum and returns the matching driver (Edge is an unfinished TODO).
      static WebDriver getDriver(BrowserTypeX browserType) throws Exception {
          BrowserTypeX type = BrowserTypeX.valueOf("CHROME");
 
@@ -288,6 +297,7 @@ class DriverFactory{
      }
  class DriverManagerTL {
 
+    // ThreadLocal isolates the driver per thread, then unload() quits and removes it.
     private static final ThreadLocal<WebDriver> driverThreadLocal = new ThreadLocal<>();
 
     public static void setDriver(BrowserTypeX browserType) throws Exception {
@@ -309,6 +319,7 @@ class DriverFactory{
 class ExcelReader{
 
 
+    // Minimal Apache POI helpers: CreateExcel writes one cell to CreateExcel.xlsx, ReadExcel reads it back.
     static void xReadExcel(){
 
 

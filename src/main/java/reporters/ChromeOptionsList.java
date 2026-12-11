@@ -5,6 +5,11 @@ import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.util.ArrayList;
 
+/**
+ * Builder for {@link ChromeOptions}: returns a plain options object (no extra
+ * arguments) to pass to {@code new ChromeDriver(...)}. The real configuration
+ * lines are commented out, so this is mostly a placeholder.
+ */
 public final class ChromeOptionsList {
 
     public static ChromeOptions setlocalChromeOptions() {

@@ -41,6 +41,7 @@ public class ComparatorDemo {
     }
 }
 
+/** Comparator that sorts D by ascending age (same result as D's natural order). */
 class AgeComparator implements Comparator<D> {
     @Override
     public int compare(D o1, D o2) {

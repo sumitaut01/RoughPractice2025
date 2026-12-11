@@ -19,7 +19,10 @@ public class Whatsapp {
         //without disturbing the space
 
         String str="software";
+        // LinkedHashMap keeps insertion order, which lets us report the FIRST
+        // non-repeated character after counting.
         LinkedHashMap<Character,Integer> lhm=new LinkedHashMap<>();
+        // Count how many times each character appears in the string.
         for(Character c:str.toCharArray()){
             if(!lhm.containsKey(c)){
                lhm.put(c,1);
@@ -28,6 +31,8 @@ public class Whatsapp {
                 lhm.put(c, lhm.get(c)+1);
             }
         }
+        // Keep entries that appear exactly once, then take the first one
+        // (insertion order makes it the first non-repeated character).
         System.out.println(lhm.entrySet().stream().filter(entry->entry.getValue()==1).findFirst().orElse(null));
     }
 

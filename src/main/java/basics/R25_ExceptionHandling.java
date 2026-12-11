@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Checked vs unchecked exceptions. {@code m1} throws an unchecked
+ * {@code TestUncheckedException} (no handling required), while {@code m2} throws a checked
+ * {@code TestCheckedException}, so it must either declare {@code throws} or be caught. The
+ * in-class comment summarises the two categories. Run the main method to see the flow.
+ */
 public class R25_ExceptionHandling {
     /*
     //Checked

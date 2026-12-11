@@ -6,6 +6,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
+/**
+ * Jackson {@link com.fasterxml.jackson.databind.JsonNode} in action: parse a nested JSON
+ * string with readTree, extract scalars/objects/arrays, then mutate the tree (ObjectNode.put,
+ * ArrayNode.add) and pretty-print the result. Run main to see the original and updated JSON.
+ */
 public class R03_JsonNode {
 
 

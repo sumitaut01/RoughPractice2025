@@ -53,12 +53,4 @@ public class R1_DataReadingJson {
                 .then()
                 .statusCode(201);
     }
-
-
-
-
-
-
-
-
 }

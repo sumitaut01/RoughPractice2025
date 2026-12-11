@@ -3,15 +3,21 @@ package basics;
 import org.testng.annotations.Test;
 
 import java.util.regex.*;
+/**
+ * Regex matching with {@link java.util.regex.Pattern} and {@code Matcher}. Shows
+ * {@code find()} plus {@code start()}/{@code end()}/{@code group()} to locate matches, and
+ * a @Test method that counts occurrences of a character in a string. Run main or the
+ * {@code Rough} test to see match positions.
+ */
 public class RegexDetail {
 
 	public static void main(String[] args) {
 		
 	
 		//Example 1
-	    Pattern p=	 Pattern.compile("b");
-		Matcher m= p.matcher("abbbbb");
-		while(m.find()) {
+	    Pattern p=	 Pattern.compile("b"); // compiled regex pattern
+		Matcher m= p.matcher("abbbbb"); // matcher bound to the input string
+		while(m.find()) { // find() advances to the next match
 			System.out.println("Start with "+m.start() +" Ends at "+m.end() + " m.group returns "+m.group());
 		}
 		
@@ -48,7 +54,7 @@ public class RegexDetail {
 		Matcher m=p.matcher(str);
 
 		int count=0;
-		while(m.find()){
+		while(m.find()){ // each match's start/end index and matched text
 
 			System.out.println(m.start() + " "+m.end() + " "+m.group());
 			count++;

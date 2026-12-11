@@ -2,6 +2,12 @@ package oopsbank;
 
 import java.io.Serializable;
 
+/**
+ * Abstract base for bank accounts: holds the balance and account number, declares the
+ * abstract deposit/withdraw contract, and exposes a protected {@code adjustBalance} so
+ * subclasses can change the balance in a controlled way. Serializable so account objects
+ * can be persisted and restored.
+ */
 public abstract class Account implements Transactionable,Serializable {
 
     private double balance;
@@ -11,7 +17,7 @@ public abstract class Account implements Transactionable,Serializable {
         this.balance = bal;
         this.accountNumber = accountNumber;
     }
-    //serialzation fails if no argument cosntructor
+    // serialization fails if there is no no-argument constructor
     // 🏆 Add this public or protected no-argument constructor
     public Account() {
 

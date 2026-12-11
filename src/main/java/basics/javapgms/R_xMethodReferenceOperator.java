@@ -37,11 +37,19 @@ public class R_xMethodReferenceOperator {
 //    ArrayList::new	() -> new ArrayList<>()
 }
 
+/**
+ * Simple value object with a single {@code name} field, used to demonstrate the
+ * {@code Employee::new} constructor reference in {@link Demo}.
+ */
 class Employee {
     String name;
     Employee(String name) { this.name = name; }
 }
 
+/**
+ * Entry point that builds a list of {@link Employee} objects from names using a
+ * constructor reference, then prints each name with a method reference.
+ */
  class Demo {
     public static void main(String[] args) {
         List<String> names = List.of("Sumit", "Amit", "Neha");

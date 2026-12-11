@@ -13,6 +13,11 @@ import java.sql.DriverManager;
 import java.time.Duration;
 
 
+/**
+ * Selenium + JDBC sandbox: picks a driver by enum (CHROME/FIREFOX) and stores it in a
+ * ThreadLocal, sets an input's value via JavascriptExecutor, and sketches a PreparedStatement
+ * JDBC query. Run the @Test methods via TestNG (requires browser drivers).
+ */
 public class RoghDec28 {
     @Test
     public void Demo() {
@@ -76,6 +81,7 @@ public class RoghDec28 {
 
 
 class DriverManagerX {
+    // ThreadLocal keeps one WebDriver per test thread, so parallel tests don't share a driver.
     static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     public static WebDriver getDriver() {
@@ -94,12 +100,14 @@ class DriverManagerX {
 
 
 enum Browser {
+    // Enum listing the supported browser names; used to switch the driver in Demo().
     CHROME,
     FIREFOX
 }
 
 
 
+// Simple strategy interface: one implementation per browser returns its own driver.
 interface  dProvider{
     WebDriver getDriver(String browser);
 
@@ -125,6 +133,7 @@ class  dFirefoximplementer implements dProvider{
 
 class DriverFactorydd {
 
+    // Private constructor blocks instantiation; use the static factory method instead.
     private  DriverFactorydd(){};
     static WebDriver getDriver(String browser) {
         if (browser.equalsIgnoreCase("chrome")) {

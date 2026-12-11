@@ -15,10 +15,11 @@ public class R2_RestAssuredBaseicRequestBodyTypes {
     public void withJsonObject(){
 
         JSONObject jsonObject=new JSONObject();
+        // put() adds key/value pairs that will become the JSON request body.
         jsonObject.put("username", "sumit");
         jsonObject.put("lastname", "raut");
         System.out.println(jsonObject.toJSONString());//{"username":"sumit","lastname":"raut"}
-        // this can be passed in bosy jsonObject.toJSONString()
+        // this string can be passed to Rest Assured body(): jsonObject.toJSONString()
 
     }
 

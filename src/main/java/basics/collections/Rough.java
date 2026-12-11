@@ -223,6 +223,7 @@ public class Rough {
 
 }
 
+/** Helper value/name POJO with a natural order by {@code value}; used in {@code ComparatorDemo()}. */
 class Data implements Comparable<Data> {
     int value;
     String name;

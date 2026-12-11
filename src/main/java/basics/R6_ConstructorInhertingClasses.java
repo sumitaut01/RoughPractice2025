@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Constructors across inheritance: a child class extending {@code R5_ConstructorOverloading}
+ * inherits its no-arg constructor, which runs automatically before the child's own
+ * constructor. A commented {@code super(...)} shows how a child could instead invoke a
+ * specific parent constructor. Run the main method to see the order.
+ */
 public class R6_ConstructorInhertingClasses extends R5_ConstructorOverloading  {
     int year;
     R6_ConstructorInhertingClasses(){

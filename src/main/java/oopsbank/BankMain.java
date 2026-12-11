@@ -6,6 +6,11 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Demo entry point for the bank package: creates savings accounts, deposits money, sorts
+ * accounts with a Comparator (ascending and descending), filters them with streams, and
+ * shows serialization/deserialization of a SavingsAccount. Run main to see it all.
+ */
 public class BankMain {
     public static void main(String[] args) throws IOException, ClassNotFoundException {
 
@@ -48,7 +53,7 @@ public class BankMain {
         //1234
         //12344
 
-        //this also works
+        // This also works: negate the compare result to sort in descending order
         Comparator<Account> accComp3= (a,b)->-Integer.compare(a.getAccountNumber(),b.getAccountNumber());
         lstAct.sort(accComp3);
         lstAct.forEach(acct-> System.out.println(acct.getAccountNumber()));
@@ -84,7 +89,7 @@ public class BankMain {
         ois.writeObject(s1);
 
 
-        //Deseriali
+        // Deserialization: reconstruct the object from the saved file
         ObjectInputStream oiss=new ObjectInputStream(new FileInputStream("Savings.ser"));
         SavingsAccount x1= (SavingsAccount) oiss.readObject();
         System.out.println(s1.getAccountNumber());//1234

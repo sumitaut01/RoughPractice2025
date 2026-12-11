@@ -5,22 +5,18 @@ import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 /**
- * TestNG tests for PureJwt.
- *
- * Add testng jar to your classpath (e.g. via your existing TestNG setup in
- * eclipse/IntelliJ, or `mvn test` if you drop this into a Maven project with
- * the testng dependency). No JWT library dependency is needed - PureJwt.java
- * only uses the JDK.
- *
- * Run standalone (no build tool) like:
- *   javac -cp testng.jar PureJwt.java PureJwtTest.java
- *   java -cp .:testng.jar org.testng.TestNG -testclass PureJwtTest
- */
-/**
  * TestNG suite for {@link PureJwt}: asserts a fresh token has three dot-separated parts,
  * verification succeeds with the right secret and throws with the wrong one, the payload
  * can be decoded without the secret, a tampered payload is rejected, and a malformed token
  * raises IllegalArgumentException.
+ *
+ * <p>No JWT library dependency is needed - PureJwt.java only uses the JDK; just add the
+ * TestNG jar to your classpath (via your IDE's existing TestNG setup, or drop this into a
+ * Maven project with the testng dependency). Run standalone (no build tool) like:
+ * <pre>
+ *   javac -cp testng.jar PureJwt.java PureJwtTest.java
+ *   java -cp .:testng.jar org.testng.TestNG -testclass PureJwtTest
+ * </pre>
  */
 public class PureJwtTest {
 

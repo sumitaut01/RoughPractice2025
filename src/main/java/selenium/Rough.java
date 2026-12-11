@@ -12,6 +12,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Mixed Selenium practice: window/tab switching, textbox/radio/checkbox/Select
+ * dropdowns, JS alerts, hover (Actions), web-table scraping, plus two pure-Java
+ * puzzles (find duplicates and the two largest numbers). Run any {@code @Test}
+ * method via TestNG (there is no {@code main} here).
+ */
 public class Rough {
 
     @Test
@@ -56,17 +62,14 @@ public class Rough {
         System.out.println(childTitle);
         driver.close();
 
-
         // now we need to switch  back to parent
         driver.switchTo().window(sParentWindow);
         System.out.println(driver.getTitle());
-
 
         driver.switchTo().newWindow(WindowType.WINDOW);
         driver.navigate().to("https://www.rediff.com");
         System.out.println(driver.getTitle());
         driver.close();
-
 
         //again we need to switch to parent else it will be error
 //        String whatWindowNow = driver.getTitle();
@@ -74,7 +77,6 @@ public class Rough {
         System.out.println("Again Switching to parent");
         driver.switchTo().window(sParentWindow);
         System.out.println(driver.getTitle());
-
 
         //textbox
 
@@ -97,7 +99,6 @@ public class Rough {
         System.out.println("isRadioMaleSelected");
         System.out.println(driver.findElement(radioBtnMale).isSelected());//
 
-
         //checkboxes
         By checkboxMonday = By.id("monday");
         boolean ischeckboxMonday = driver.findElement(checkboxMonday).isSelected();
@@ -107,7 +108,6 @@ public class Rough {
         System.out.println("ischeckboxMonday");
         System.out.println(driver.findElement(checkboxMonday).isSelected());
 
-
         //drop downs//select
         WebElement country = driver.findElement(By.id("country"));
         Select sel = new Select(country);
@@ -116,12 +116,10 @@ public class Rough {
         String selected = sel.getFirstSelectedOption().getText();////keypoint
         List<WebElement> els = sel.getAllSelectedOptions();
 
-
         for (WebElement el : els) {
             System.out.println(el.getText());
             System.out.println(el.isSelected());
         }
-
 
         //pop ups
         By popupPrompt = By.id("promptBtn");
@@ -129,7 +127,6 @@ public class Rough {
         System.out.println(driver.switchTo().alert().getText());
         driver.switchTo().alert().accept();
         System.out.println("pop up accepted");
-
 
         // myFluent
 
@@ -142,10 +139,8 @@ public class Rough {
         Actions act = new Actions(driver);
         act.moveToElement(ele).build().perform();
 
-
         // act.contextClick()
         //act.doubleClick()
-
 
         WebElement flyOutMEnu = driver.findElement(By.xpath("//div[@class='dropdown-content']/a[text()='Mobiles']"));
         System.out.println(flyOutMEnu.isDisplayed());
@@ -153,13 +148,12 @@ public class Rough {
 
         System.out.println(driver.getCurrentUrl());
 
-
         driver.quit();
-
 
     }
 
-
+    // FluentWait is generic: here it polls a String, showing the wait API is
+    // not limited to WebDriver/WebElement.
     public static Wait<String> fluentString(String myStr) {
         Wait<String> mywait = new FluentWait<>(myStr)
                 .pollingEvery(Duration.ofMillis(1000))
@@ -168,16 +162,14 @@ public class Rough {
         return mywait;
     }
 
-
     @Test
     public void Iteration() {
 
         Set<Integer> str = new HashSet<>();
 
-
         int[] arr = {1, 2, 3, 4, 6, 5, 5};
 
-
+        // Set.add returns false when the value is already present -> duplicate.
         for (int i : arr) {
             if (!str.add(i))
                 System.out.println("Duplicates below");
@@ -185,13 +177,13 @@ public class Rough {
         }
     }
 
-
     @Test
     public void SecondInArray() {
         int arr[]={1,2,4,0,9,2,120,150};
         int first=0;
         int second=0;
 
+        // Single pass tracking the two largest values; a new max pushes the old max down to second.
         for(int i=0;i<arr.length;i++){
             if(arr[i]>first){
                 second=first;
@@ -207,7 +199,6 @@ public class Rough {
 
     }
 
-
     @Test
     public void RoughAgain(){
 
@@ -217,13 +208,11 @@ public class Rough {
         driver.manage().window().maximize();
         driver.manage().deleteAllCookies();
 
-
         driver.get(url);
 
         WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
         WebElement name=wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("name")));
       //  WebElement name=driver.findElement(By.xpath("name"));
-
 
         name.click();
         name.sendKeys("sumit");
@@ -240,11 +229,8 @@ public class Rough {
        // js.executeScript("arguments[0].scrollintoView(true)", table);
         js.executeScript("arguments[0].scrollIntoView(true);", table);
 
-
         Actions act=new Actions(driver);
         act.scrollToElement(table);
-
-
 
         int intRows=rows.size();
         for(int i=2;i<=intRows;i++) {
@@ -257,7 +243,6 @@ public class Rough {
 
             System.out.println("");
         }
-
 
         System.out.println("Parent Window handle is below");
         String sParent=driver.getWindowHandle();
@@ -295,24 +280,5 @@ public class Rough {
             }
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }
-
-
-

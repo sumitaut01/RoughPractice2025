@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Notes-only class (empty body) introducing {@code CompletableFuture} for async/concurrent
+ * programming. The trailing comments are a step-by-step cheat sheet: runAsync/supplyAsync,
+ * thenApply/thenAccept/thenRun, thenCombine, allOf/anyOf, exceptionally/handle, timeouts
+ * and custom executors. No runnable code in this file.
+ */
 public class RX_FutureandCompletableFuture {
 }
 

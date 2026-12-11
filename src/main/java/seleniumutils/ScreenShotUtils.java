@@ -1,3 +1,9 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>Preserved from another project: a small {@code ScreenShotUtils} helper that captures
+ * the current page as a BASE64 string (typically for embedding in reports).
+ */
 //package com.utils.seleniumutils;
 //
 //import com.driver.DriverManager;

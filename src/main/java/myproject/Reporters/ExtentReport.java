@@ -1,3 +1,6 @@
+// NOTE: This whole file is commented out - it is a kept-for-reference copy of an older
+// ExtentReports setup (Spark reporter, flush, createTest, TestCaseDescription annotation).
+// It is not compiled; see ExtentReportNew.java for the active, working version.
 //package myproject.Reporters;
 //
 //import reporters.ExtentLogger;

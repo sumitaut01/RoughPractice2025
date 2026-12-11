@@ -2,6 +2,12 @@ package basics;
 
 import java.util.ArrayList;
 
+/**
+ * {@code final} vs immutable: {@code final} prevents reassigning the reference, but the
+ * object itself can still be mutated (a final ArrayList can still add/remove). Immutability
+ * is a design property of the object (e.g. String never changes). Run main to see a final
+ * list both accept and lose elements.
+ */
 public class RX_FinalVsImmutable {
 
 //8. Final vs immutable
@@ -24,7 +30,7 @@ public class RX_FinalVsImmutable {
 
         final ArrayList<Integer> al2=new ArrayList<>()  ;
 
-       // al=al2; //Cannot assign a value to final variable 'al'
+       // al=al2; //Cannot assign a value to final variable 'al' - final blocks reassignment, not mutation
         //we cant assign new list
 
 

@@ -104,6 +104,7 @@ public class TreeSetComparator {
 //TreeSet needs some way to compare elements — either Comparable or Comparator.
 //If Comparator is provided, it always overrides Comparable.
 
+/** Plain POJO with no Comparable: adding it to a natural-order TreeSet would throw. */
 class Box{
     int height;
     int width;
@@ -115,6 +116,7 @@ class Box{
 
 }
 
+/** POJO sorted by {@code height} via the anonymous Comparator created in main. */
 class Box2{
     int height;
     int width;

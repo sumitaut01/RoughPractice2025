@@ -15,10 +15,10 @@ public class HashMapDemo {
 
     public static void main(String[] args) {
 
-        Map<String,String> hm=new HashMap<>();
+        Map<String, String> hm = new HashMap<>();
 
         System.out.println(hm.put("name", "sumit"));//null
-        System.out.println(hm.put("name", "sumit"));//Sumit
+        System.out.println(hm.put("name", "sumit"));//sumit
         System.out.println(hm.put("name", "sumitNew"));//sumit
 
         System.out.println(hm.containsValue("xx"));//false
@@ -29,6 +29,10 @@ public class HashMapDemo {
         System.out.println(hm.containsKey("name"));//true
 
         System.out.println(hm.get("nonExiting"));//null
+
+        System.out.println(hm.getOrDefault("college", "kits"));
+        System.out.println(hm);//
+        // note it won't add college key in original hashmap
 
     }
 }

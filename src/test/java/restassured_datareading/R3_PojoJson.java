@@ -50,7 +50,6 @@ public class R3_PojoJson {
         // 3. Attach the list to the main request
         request.setPriceRequestLines(lines);
 
-
         System.out.println(request);
 
         // 4. Send the Request - RestAssured handles the conversion to JSON automatically
@@ -62,7 +61,6 @@ public class R3_PojoJson {
 //                .then()
 //                .statusCode(200);
     }
-
 
     /**
      * TestNG data provider: one Map per entry in PricingRequestSample.json.

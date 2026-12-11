@@ -2,9 +2,14 @@ package oopsbank;
 
 import java.io.Serializable;
 
+/**
+ * A savings account that enforces a minimum balance: deposits succeed if positive, but a
+ * withdrawal is rejected when it would drop the balance below {@code minBal}. Serializable
+ * so instances can be saved to disk.
+ */
 public class SavingsAccount extends Account implements Serializable {
 
-    private double minBal;
+    private double minBal; // the floor the balance must not go below
 
     public SavingsAccount(int accountNumber, double bal, double minBal) {
         super(accountNumber, bal);

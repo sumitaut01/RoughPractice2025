@@ -13,8 +13,8 @@ import org.testng.annotations.Test;
  */
 public class logifFails {
 
-  @Test
-          public void Pass(){
+    @Test
+    public void Pass(){
 
         RestAssured.given().
                 baseUri("").basePath("")

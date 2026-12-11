@@ -1,5 +1,10 @@
 package zzRough;
 
+/**
+ * Explains the String constant pool vs the heap: string literals are interned in the SCP,
+ * so {@code ==} compares references while {@code equals()} compares content. Run the
+ * main method to see each comparison's result.
+ */
 public class R2_StringWork {
 
     public static void main(String[] args) {

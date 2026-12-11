@@ -1,5 +1,13 @@
 package oopsbank.rough;
 
+/**
+ * Abstract bank account holding an account number and balance, with an abstract
+ * {@code withdraw(double)} that every account type must implement. The two
+ * concrete subclasses in this file ({@code SavigngsAccount} and
+ * {@code CheckinsAccount}) show the same method behaving differently - one
+ * enforces a minimum balance, the other does not. No main method; see
+ * {@code BankTester}.
+ */
 public abstract class Account {
 
     int accountNumber;
@@ -22,13 +30,13 @@ public abstract class Account {
     }
 
 
-    //absctract method
-
+    // Abstract method: each account type must define its own withdrawal rules.
     public abstract void withdraw(double money);
 
 }
 
 
+ // Savings account: enforces a minimum balance of 500 before allowing a withdrawal.
  class SavigngsAccount extends  Account{
 
     int MIN_BAL=500;
@@ -40,6 +48,7 @@ public abstract class Account {
 
      @Override
      public void withdraw(double money) {
+         // Guard: the balance must stay at/above MIN_BAL after the withdrawal.
          if(getAccountBalance()-money< MIN_BAL) {
              throw new RuntimeException("Balance of 500 is required. Aborting thetransaction");
          }
@@ -56,6 +65,7 @@ public abstract class Account {
  }
 
 
+// Checking account: allows withdrawal down to zero (no minimum balance).
 class CheckinsAccount extends  Account{
 
     public CheckinsAccount(int accountNumber, double accountBalance) {

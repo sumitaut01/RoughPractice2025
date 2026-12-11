@@ -1,3 +1,10 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>Preserved from another project: a large {@code WebActions} interaction utility
+ * covering click/sendKeys, dropdowns (Select), frames, window/alert switching, date
+ * pickers, JS execution, retry-based findElement and HTTP reachability checks.
+ */
 //package reporters;
 //
 //

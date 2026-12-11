@@ -5,6 +5,10 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Sorting a list of objects with custom {@link java.util.Comparator}s - an anonymous class
+ * for salary and a lambda for name (the leading '-' reverses to descending order). Run main.
+ */
 public class R_XDelete {
 
     public static void main(String[] args) {

@@ -10,14 +10,14 @@ package basjcs.javapgms.patterns;
 public class R1_Sqr {
 
     public static void main(String[] args) {
-        for (int i = 0; i< 3; i++) {
+        // Outer loop: each pass prints one row of the square.
+        for (int i = 0; i < 3; i++) {
+            // Inner loop: print three stars side by side on the current row.
             for (int j = 0; j < 3; j++) {
-
                 System.out.print("*");
-
             }
+            // End the row.
             System.out.println("");
-
         }
     }
 }

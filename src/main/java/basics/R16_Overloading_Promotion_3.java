@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Overload resolution with widening: passing a {@code char} and a {@code byte} shows that
+ * when there is no exact-match overload, the argument is promoted (byte -> int, char ->
+ * int) to the next compatible overload. The trailing comment lists the full widening order.
+ */
 public class R16_Overloading_Promotion_3 {
 //    Now What About byte, short, char?
 //    These types are automatically promoted to int if there's no exact match.
@@ -10,8 +15,8 @@ public class R16_Overloading_Promotion_3 {
         short s=2;
         char c='C';
 
-        ol.sum(c);//int version
-        ol.sum(b);//byte version
+        ol.sum(c);//char has no char overload, so it widens to int -> "int version"
+        ol.sum(b);//byte matches exactly -> "byte version"
 
     }
 

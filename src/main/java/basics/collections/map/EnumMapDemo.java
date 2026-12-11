@@ -51,9 +51,14 @@ public class EnumMapDemo {
 
 }
 
+/**
+ * Sample enum used as the key type for the EnumMap above. An EnumMap iterates
+ * these constants in declaration order (TUESDAY, MONDAY, WEDNESDAY) and rejects
+ * null keys.
+ */
 enum Day {
-     TUESDAY,
-             MONDAY,
+    TUESDAY,
+    MONDAY,
     WEDNESDAY
 }
 

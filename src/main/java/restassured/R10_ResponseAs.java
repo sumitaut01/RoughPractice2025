@@ -147,6 +147,7 @@ public class R10_ResponseAs {
         String resp = response.asString();
         // A JsonPath over the whole response, ready for further queries.
         JsonPath jsonpath = response.jsonPath();
+        // asByteArray() gives the raw body bytes (useful for saving/downloading files).
         byte[] bArray = response.asByteArray();
 
         wireMockServer.stop();

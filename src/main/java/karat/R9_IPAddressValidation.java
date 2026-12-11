@@ -4,6 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Validates IPv4 addresses: exactly 4 dot-separated parts, all digits, no 3-digit segment
+ * with a leading zero (e.g. "001"), and each part between 0 and 255. Run main to print a
+ * boolean per sample address.
+ */
 public class R9_IPAddressValidation {
 
     public static void main(String[] args) {
@@ -20,47 +25,45 @@ public class R9_IPAddressValidation {
         System.out.println(x);
     }
 
-    public static List<Boolean> validateIP(String[] ips){
-        List<Boolean> res=new ArrayList<>();
-       //null or empty array
-        if(Objects.isNull(ips) || (ips.length==0)) return  res;
+    public static List<Boolean> validateIP(String[] ips) {
+        List<Boolean> res = new ArrayList<>();
+        // null or empty array -> return an empty result list
+        if (Objects.isNull(ips) || (ips.length == 0)) return res;
 
 
-        for(String ip:ips){
-            //1 null check
-            if((ip==null)|| ip.isEmpty()){
+        for (String ip : ips) {
+            // Reject null or empty strings immediately as invalid
+            if ((ip == null) || ip.isEmpty()) {
                 res.add(false);
                 continue;
             }
 
-            String []ipSplitArray=ip.split("\\.");
-            //ip shud have 4 things
-            if(ipSplitArray.length!=4)
-            {
+            String[] ipSplitArray = ip.split("\\."); // split on the literal dot
+            // A valid IPv4 address has exactly 4 parts
+            if (ipSplitArray.length != 4) {
                 res.add(false);
-            continue;
+                continue;
             }
 
 
 
-            boolean isValid=true;
-            for(String seg: ipSplitArray){
-                if(!seg.matches("\\d+"))
-                {
-                    isValid=false;
+            boolean isValid = true;
+            for (String seg : ipSplitArray) {
+                // Each part must be all digits (rejects "12a")
+                if (!seg.matches("\\d+")) {
+                    isValid = false;
                     break;
                 }
 
-                //001
-                if(seg.length()==3 && seg.startsWith("0"))
-                {
-                    isValid=false;
+                // Reject 3-digit segments with a leading zero like "001"
+                if (seg.length() == 3 && seg.startsWith("0")) {
+                    isValid = false;
                     break;
                 }
 
-                // -1   255
-                if(Integer.parseInt(seg)<0 || Integer.parseInt(seg)>255) {
-                    isValid=false;
+                // Each part must be within the 0-255 range
+                if (Integer.parseInt(seg) < 0 || Integer.parseInt(seg) > 255) {
+                    isValid = false;
                     break;
                 }
             }
@@ -69,7 +72,7 @@ public class R9_IPAddressValidation {
         }
 
 
-return res;
+        return res;
 
     }
 }

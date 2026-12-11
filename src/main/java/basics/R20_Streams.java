@@ -39,6 +39,12 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
+/**
+ * Stream pipeline basics: {@code filter -> map -> sorted -> forEach} over a list, plus
+ * {@code reduce} to aggregate. Also shows a {@code Supplier} built from a lambda and from
+ * a constructor method reference ({@code MyClassXX::new}). Run main or the @Test methods
+ * to see each pipeline.
+ */
 public class R20_Streams {
     public static void main(String[] args) {
 
@@ -61,7 +67,7 @@ public class R20_Streams {
 
         List<Integer> data = List.of(1,2,3,4,5,10,20);
 
-        Integer result=data.stream().filter(x->x>5).map(x->x*10).reduce(0, Integer::sum);
+        Integer result=data.stream().filter(x->x>5).map(x->x*10).reduce(0, Integer::sum); // filter, transform, then fold into a single value
         System.out.println(result);
     }
 
@@ -80,9 +86,9 @@ public class R20_Streams {
 
 
 
-        Supplier<MyClassXX> obj=MyClassXX::new; // with method reference
+        Supplier<MyClassXX> obj=MyClassXX::new; // with method reference (constructor reference)
 
-        Supplier<MyClassXX> obj2=()->new MyClassXX();//with lambda
+        Supplier<MyClassXX> obj2=()->new MyClassXX();//with lambda - equivalent to the line above
 
 
 

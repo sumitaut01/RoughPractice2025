@@ -7,15 +7,17 @@ package basics.staticlearning;
  */
 public class R1_Static {
 
-    static int  R1_static=5;
+    // A static field belongs to the class itself and is shared by all instances.
+    static int R1_static = 5;
 
-    static R1_Static instance=new R1_Static();
+    // Eager singleton instance, created once when the class is loaded.
+    static R1_Static instance = new R1_Static();
     public static void main(String[] args) {
+        // Read the static field without needing to create an object first.
         System.out.println(R1_static);
     }
 
-    public static R1_Static getInstance(){
+    public static R1_Static getInstance() {
         return instance;
-        }
-
     }
+}

@@ -1,5 +1,11 @@
 package basics;
 
+/**
+ * Interfaces in action: a class implements two interfaces {@code I1} and {@code I2} and
+ * must supply both {@code sum} and {@code mul}. Interface fields are implicitly
+ * {@code public static final} (so {@code min_bal} is shared and cannot be reassigned), and
+ * a private method inside {@code I1} acts as a helper hidden from implementors.
+ */
 public class R18_Interface implements I1, I2 {
 
 //    All methods

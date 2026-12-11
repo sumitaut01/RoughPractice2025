@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 public class RoughNg {
     @Test(enabled = false)
     public void demo() {
+        // Disabled via enabled=false: TestNG skips this test entirely.
     }
 
     @Test(dataProvider = "mine")
@@ -19,6 +20,7 @@ public class RoughNg {
 
      @DataProvider(name="mine")
     public Object[][] data() {
+        // 2 rows x 3 columns: each row feeds one test run's userName/lastName/designation.
         Object[][] data = new Object[2][3];
         data[0][0] = "sumit";
         data[0][1] = "raut";

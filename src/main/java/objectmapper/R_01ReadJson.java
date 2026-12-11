@@ -13,6 +13,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Jackson (de)serialization: read a JSON array into List&lt;Map&gt;, write a POJO to a JSON
+ * string with writeValueAsString, and read a single JSON object into a Map. Run main - it
+ * reads data.json and singlejson.json from this package.
+ */
 public class R_01ReadJson {
 
     public static void main(String[] args) throws IOException {
@@ -99,6 +104,7 @@ public class R_01ReadJson {
 @NoArgsConstructor
 @ToString
 
+// Lombok generates the constructor and toString; getters/setters are hand-written here.
 class TT{
    int age;
    String name;

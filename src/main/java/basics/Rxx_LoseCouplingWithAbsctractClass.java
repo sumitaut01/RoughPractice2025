@@ -1,9 +1,15 @@
 package basics;
 
+/**
+ * Loose coupling via an abstract class: {@code CarTwo} depends on the {@code EngineTwo}
+ * abstraction, and the concrete {@code ElectricEngine} is injected through the constructor
+ * (constructor injection). This lets you swap engine types without changing {@code CarTwo}.
+ * Run main to see the engine start/stop.
+ */
 public class Rxx_LoseCouplingWithAbsctractClass {
     public static void main(String[] args) {
 
-        EngineTwo engineTwo = new ElectricEngine();
+        EngineTwo engineTwo = new ElectricEngine(); // concrete engine, but referenced as the abstract type
         CarTwo two = new CarTwo(engineTwo);
         two.startCar();
         two.stopCar();
@@ -31,9 +37,9 @@ class ElectricEngine extends EngineTwo {
 
 
 class CarTwo {
-    EngineTwo engineNew;
+    EngineTwo engineNew; // dependency is the abstraction, not a concrete class
 
-    //constructor injection
+    //constructor injection - the dependency is passed in from outside
     CarTwo(EngineTwo engineNew) {
         this.engineNew = engineNew;
     }

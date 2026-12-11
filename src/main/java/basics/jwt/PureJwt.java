@@ -8,26 +8,21 @@ import java.util.Base64;
 /**
  * PureJwt - a minimal, dependency-free JWT (JSON Web Token) implementation.
  *
- * Why this exists:
- *   You often don't need a full library (jjwt / auth0-java-jwt / Spring Security)
- *   just to UNDERSTAND or DEMO how JWT works. A JWT is nothing more than:
+ * <p>Builds a signed token as
+ * {@code base64url(header).base64url(payload).base64url(HMAC-SHA256)} using only the JDK
+ * ({@code java.util.Base64}, {@code javax.crypto.Mac}) - no Maven/Gradle dependency, no
+ * Spring Boot. It can then verify the token, decode the payload without verifying (JWT is
+ * signed, not encrypted), and reject a wrong secret or tampered payload, using a
+ * constant-time signature comparison to avoid timing attacks.
  *
- *      base64url(header) + "." + base64url(payload) + "." + base64url(HMAC-SHA256(header.payload, secret))
+ * <p>Why this exists: a JWT is nothing more than
+ * {@code base64url(header) + "." + base64url(payload) + "." + base64url(HMAC-SHA256(header.payload, secret))},
+ * so you often don't need a full library just to understand or demo how it works. Run the
+ * built-in demo with {@code java PureJwt.java} (JDK 11+, no compile step needed).
  *
- *   This class builds and verifies that string using only classes already
- *   inside the JDK (java.util.Base64, javax.crypto.Mac) - no Maven/Gradle
- *   dependency, no Spring Boot, nothing to download.
- *
- * NOTE: This is for LEARNING / DEMO purposes. For production, use a vetted
- * library (jjwt, nimbus-jose-jwt, auth0 java-jwt) which handles edge cases,
- * algorithm-confusion attacks, clock skew, etc.
- */
-/**
- * Dependency-free JWT demo: builds a signed token as
- * {@code base64url(header).base64url(payload).base64url(HMAC-SHA256)} using only the JDK,
- * then verifies it, decodes the payload without verifying (JWT is signed, not encrypted),
- * and shows that a wrong secret or tampered payload is rejected. Uses constant-time
- * signature comparison to avoid timing attacks. See the header for production caveats.
+ * <p>NOTE: This is for LEARNING / DEMO purposes. For production, use a vetted library
+ * (jjwt, nimbus-jose-jwt, auth0 java-jwt) which handles edge cases, algorithm-confusion
+ * attacks, clock skew, etc.
  */
 public class PureJwt {
 

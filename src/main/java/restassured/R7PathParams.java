@@ -24,19 +24,19 @@ public class R7PathParams {
 
         //Prefer using path parameter for path segments:
 
-                WireMockServer wireMockServer = new WireMockServer(8090);
-                wireMockServer.start();
-                // Stub matches POST /api/1/user/create with this exact JSON body.
-                wireMockServer.stubFor(post(urlEqualTo("/api/1/user/create"))
-                        .withHeader("Content-Type", equalTo("application/json"))
-                        .withRequestBody(equalToJson("{ \"name\": \"Sumit\" }"))
-                        .willReturn(aResponse()
-                                .withStatus(201)
-                                .withHeader("Content-Type", "application/json")
-                                .withBody("{ \"message\": \"User created successfully\" }"))
-                );
-                // NOTE: the message says 8089 but the server above uses 8090.
-                System.out.println("WireMock is running on http://localhost:8089");
+        WireMockServer wireMockServer = new WireMockServer(8090);
+        wireMockServer.start();
+        // Stub matches POST /api/1/user/create with this exact JSON body.
+        wireMockServer.stubFor(post(urlEqualTo("/api/1/user/create"))
+                .withHeader("Content-Type", equalTo("application/json"))
+                .withRequestBody(equalToJson("{ \"name\": \"Sumit\" }"))
+                .willReturn(aResponse()
+                        .withStatus(201)
+                        .withHeader("Content-Type", "application/json")
+                        .withBody("{ \"message\": \"User created successfully\" }"))
+        );
+        // NOTE: the message says 8089 but the server above uses 8090.
+        System.out.println("WireMock is running on http://localhost:8089");
 
         RequestSpecification request = RestAssured.given();
 
@@ -58,5 +58,5 @@ public class R7PathParams {
 
         wireMockServer.stop();
 
-            }
-        }
+    }
+}

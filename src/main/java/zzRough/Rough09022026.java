@@ -13,6 +13,11 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.*;
 
+/**
+ * Selenium scraping drill: opens Amazon and prints every non-empty link text, then explores
+ * HashMap/Set/List types and identityHashCode for String pool vs heap objects. Run main
+ * (needs a browser driver) or the @Test run() method.
+ */
 public class Rough09022026 {
     public static void main(String[] args) {
         WebDriver driver = new ChromeDriver();
@@ -112,6 +117,7 @@ public class Rough09022026 {
 
 
 enum Browserxxx{
+    // Enum of supported browser names, resolved by valueOf("CHROME") in main().
     CHROME,
     MOZILLA
 }

@@ -1,9 +1,14 @@
 package basics;
 
+/**
+ * A {@code @FunctionalInterface} can still hold default and static methods as long as it
+ * has exactly one abstract method ({@code run}). This implements {@code run} two ways: an
+ * anonymous class and a lambda. Run the main method to see both implementations.
+ */
 public class R19_FunctionalInterface {
 
     public static void main(String[] args) {
-        TestInterface test=new TestInterface() {
+        TestInterface test=new TestInterface() { // anonymous class implementing the single method
             @Override
             public void run() {
                 System.out.println("Method implemented");

@@ -56,6 +56,10 @@ public class ComparableDemo {
 // Collections.sort (and Arrays.sort). Objects that implement this interface can be used as keys in
 // a sorted map or as elements in a sorted set, without the need to specify a comparator.
 
+/**
+ * Demo POJO: implementing {@link Comparable} on {@code age} gives Dummy a natural
+ * order, so {@code Collections.sort} / {@code Arrays.sort} need no comparator.
+ */
 @ToString
 class Dummy implements Comparable<Dummy>{
     int age;

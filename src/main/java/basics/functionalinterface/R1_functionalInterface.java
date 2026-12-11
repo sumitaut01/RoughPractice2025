@@ -19,10 +19,12 @@ public class R1_functionalInterface {
     }
 
     //functional interface can only have one abstract methods
+    /** Minimal functional interface (one abstract method) implemented by a lambda. */
     interface run{
         void demo();
     }
 
+    /** Marked {@code @FunctionalInterface}: static and default methods are allowed. */
     @FunctionalInterface
     interface runAgain{
         void demo1();

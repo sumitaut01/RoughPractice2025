@@ -5,6 +5,10 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Three ways to loop a HashMap (entrySet, keySet, forEach) and a character-frequency
+ * counter built with HashMap<Character, Integer>. No main method - run the @Test methods.
+ */
 public class RoughDec26 {
 
     @Test

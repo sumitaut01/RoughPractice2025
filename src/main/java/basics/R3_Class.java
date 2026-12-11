@@ -1,8 +1,13 @@
 package basics;
 
+/**
+ * Instance vs static (class) members. Each object has its own {@code count} (resets per
+ * object), while {@code staticCount} is shared across all objects. A static method cannot
+ * read an instance field. Run the main method to see the two counters diverge.
+ */
 public class R3_Class {
-    int count;
-    static int  staticCount;
+    int count;               // instance field: one copy per object
+    static int  staticCount; // static field: one copy shared by the whole class
     public  void  method1(){
         count++;
         System.out.println("count is "+count);
@@ -16,7 +21,7 @@ public class R3_Class {
 
     public  static void  method3(){
         //staticCount = count++;//not allowed. static field from non static context
-        staticCount++;
+        staticCount++; // static methods can only touch static state
         System.out.println("staticCount is "+staticCount);
     }
 

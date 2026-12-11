@@ -6,12 +6,18 @@ import java.util.Arrays;
 
 import static io.restassured.RestAssured.given;
 
+/**
+ * A tour of common {@code String} methods and the String Constant Pool (SCP). Covers
+ * hashCode vs identityHashCode, {@code ==} vs {@code equals}, matches, charAt/indexOf,
+ * toCharArray, replace/split/substring, compareTo, and {@code String.format} placeholders.
+ * Run main to see each result.
+ */
 public class StringMethods {
 
     public static void main(String[] args) {
-        String s1="Sumit";//SCP
-        String s2="Sumit";//no new string in SCP.  s2 just points to s1
-        String s3=new String("Sumit");//heap memory has "sumit" as well
+        String s1="Sumit";//SCP - literal lives in the String Constant Pool
+        String s2="Sumit";//no new string in SCP.  s2 just points to the same pool entry as s1
+        String s3=new String("Sumit");//heap memory - forces a separate object on the heap
         /*
 
 hashCode()
@@ -27,7 +33,7 @@ regardless of whether they live in SCP or heap.
         //80245910
         //80245910
 
-        //Notice, we have used  identityHashCode , which is memory based
+        //Notice, we have used  identityHashCode , which is memory based (not content-based like hashCode)
 
         System.out.println(System.identityHashCode(s1));
         System.out.println(System.identityHashCode(s2));
@@ -36,14 +42,14 @@ regardless of whether they live in SCP or heap.
         //2104457164
         //1521118594  --- different for s3
 
-        //Equals and ==
-        System.out.println(s1==s2);//true
-        System.out.println(s1==s3);//false
+        //Equals and == (== compares references; equals compares content)
+        System.out.println(s1==s2);//true - same pool reference
+        System.out.println(s1==s3);//false - s3 is a different heap object
         System.out.println(s1.equals(s2));//true
         System.out.println(s1.equals(s3));//true
 
         System.out.println("Separator");
-        System.out.println(s1.matches("^Su"));//false... looking for fulll match
+        System.out.println(s1.matches("^Su"));//false... matches() requires the WHOLE string to match, not a partial
         System.out.println(s1.matches("^Su.*"));//true... looking for fulll match
         System.out.println(s1.matches(".*it"));//true
         System.out.println(s1.matches("//d+"));//false
@@ -91,7 +97,7 @@ regardless of whether they live in SCP or heap.
 
         //Lexographic comparison
         //A is 65 B is 66  65-66 is negative
-        System.out.println(a1.compareTo(a2));//-1
+        System.out.println(a1.compareTo(a2));//-1 - returns negative/zero/positive for less/equal/greater
 
         System.out.println(a2.compareTo(a1));//1
 
@@ -107,7 +113,7 @@ regardless of whether they live in SCP or heap.
 
 
         String test3="#12XaftaaX66%^";
-        System.out.println(test3.replaceAll("[a-z A-z]", ""));//#1266%
+        System.out.println(test3.replaceAll("[a-z A-z]", ""));//#1266% - removes letters, keeps digits/symbols
 
 
 
@@ -122,7 +128,7 @@ regardless of whether they live in SCP or heap.
 
 
 
-        //format
+        //format - %s is a String placeholder
 
         String result = String.format("Hello %s", "Sumit");
 
@@ -164,11 +170,11 @@ Placeholder	Type
 
         int filmId=2;
         String endpoint =
-                String.format("/films/%d", filmId);
+                String.format("/films/%d", filmId); // %d placeholder for the integer id
 
         Response response =
                 given()
-                        .get(endpoint);
+                        .get(endpoint); // RestAssured GET using the built URL
 
     }
 }

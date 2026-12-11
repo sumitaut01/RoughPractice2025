@@ -1,6 +1,14 @@
 package seleniummcp;
 
 import io.modelcontextprotocol.server.McpServer;
+
+/**
+ * Intended entry point for a Selenium MCP (Model Context Protocol) server.
+ *
+ * <p>The {@code main} body is commented out; when enabled it registers the "open_url",
+ * "get_title" and "click" tools (see the sibling *Tool classes) so an AI assistant can
+ * drive the browser. Run it once the builder code is completed.
+ */
 public class SeleniumMcpServer {
 //    public static void main(String[] args) {
 //

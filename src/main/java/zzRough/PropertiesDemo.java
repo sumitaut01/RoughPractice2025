@@ -7,6 +7,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
+/**
+ * Demonstrates loading key/value settings from a .properties file with
+ * {@link java.util.Properties}, and resolving an enum constant by name via
+ * {@code week.valueOf(...)}. No main method - run the two methods through TestNG.
+ */
 public class PropertiesDemo {
 
 

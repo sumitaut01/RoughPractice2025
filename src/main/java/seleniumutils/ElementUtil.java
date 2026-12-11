@@ -1,3 +1,10 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>Preserved from another project: an {@code ElementUtil} helper with element lookups,
+ * Select dropdown helpers, auto-suggest search, and WebDriverWait/FluentWait wrappers
+ * (presence, visibility, alerts, frames, URLs, titles).
+ */
 //package com.utils.seleniumutils;
 //
 //import java.time.Duration;

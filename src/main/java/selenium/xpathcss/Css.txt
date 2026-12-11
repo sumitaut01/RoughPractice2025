@@ -1,3 +1,14 @@
+=====================================================================
+CSS SELECTOR CHEAT SHEET
+=====================================================================
+Quick reference for locating elements with CSS selectors (paired with the
+xpathcss/R1_Css.java examples). Each section shows the CSS syntax, sometimes
+with the equivalent XPath next to it.
+
+  #  id | .  class | >  parent>child | space  descendant
+  *  contains | ^ starts-with | $ ends-with | :first/:last/:nth-of-type | + sibling
+
+=====================================================================
 
 1. ID then #
 htmltag#id

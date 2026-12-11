@@ -5,6 +5,10 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Quick HashMap drills: iterate with forEach and keySet, and build a small immutable
+ * map with {@code Map.of(...)}. No main method - run the @Test method via TestNG.
+ */
 public class Rogh09082026 {
 
     @Test

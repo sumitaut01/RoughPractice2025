@@ -1,3 +1,10 @@
+/**
+ * ENTIRELY COMMENTED OUT - reference copy only (not compiled).
+ *
+ * <p>Preserved from another project: a {@code JavaScriptUtil} helper that runs JavaScript
+ * via JavascriptExecutor for flashing elements, clicking, scrolling, drawing borders,
+ * shadow-DOM access and more.
+ */
 //package com.utils.seleniumutils;
 //import com.driver.DriverManager;
 //import org.openqa.selenium.By;

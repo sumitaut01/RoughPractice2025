@@ -1,5 +1,10 @@
 package basics.javapgms;
 
+/**
+ * A normal (non-singleton) class: every {@code new NonSingleTon()} prints
+ * "Object Created" and returns a distinct object. It is here only to contrast
+ * with the single shared instance returned by {@link SingleTonDemo#getInstance()}.
+ */
 class NonSingleTon{
 
 	public NonSingleTon() {

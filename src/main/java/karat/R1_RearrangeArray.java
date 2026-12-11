@@ -8,6 +8,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Interview exercise: move every occurrence of a target string to the END of an array
+ * while keeping the relative order of the other elements. Includes null/empty guards and
+ * four JUnit tests covering happy path, no-match, null item and null-plus-target cases.
+ */
 public class R1_RearrangeArray {
     public static void main(String[] args) {
 
@@ -28,28 +33,29 @@ public class R1_RearrangeArray {
 
     public static String[] rearrange(String[] data, String target) throws Exception {
         List<String> rearranged = new ArrayList<>();
-        Objects.requireNonNull(data);
-        Objects.requireNonNull(target);
-        if(data.length==0){
+        Objects.requireNonNull(data);   // fail fast if the array itself is null
+        Objects.requireNonNull(target); // fail fast if the target is null
+        if (data.length == 0) {
             throw new Exception("Provided array is empty");
         }
-        int count=0;
+        int count = 0;
 
-        for(int i=0;i<data.length;i++){
-            if(String.valueOf(data[i]).equals(target)){
+        // First pass: keep every non-target item in order, and count the targets
+        for (int i = 0; i < data.length; i++) {
+            if (String.valueOf(data[i]).equals(target)) { // valueOf handles null items safely
                 count++;
-            }
-            else{
+            } else {
                 rearranged.add(data[i]);
             }
         }
 
-            for(int i=0;i<count;i++) {
-                rearranged.add(target);
-            }
+        // Second pass: append all target items at the end of the list
+        for (int i = 0; i < count; i++) {
+            rearranged.add(target);
+        }
 
-            return  rearranged.toArray(new String[0]);
-          //  return (String[]) rearranged.toArray();
+        return rearranged.toArray(new String[0]); // sized array gives a typed String[] result
+        //  return (String[]) rearranged.toArray();
     }
 
 

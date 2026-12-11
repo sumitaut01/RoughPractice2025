@@ -5,6 +5,11 @@ import org.testng.annotations.Test;
 
 import java.util.*;
 
+/**
+ * Interview-style string/array exercises: character count, reverse number/string, remove
+ * duplicates with a Set, segregate 0/1, second max, and a TestNG DataProvider. Run the
+ * @Test methods via TestNG.
+ */
 public class RoughZZ {
 
 

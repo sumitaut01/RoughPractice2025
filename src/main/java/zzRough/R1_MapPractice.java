@@ -2,6 +2,11 @@ package zzRough;
 
 import java.util.*;
 
+/**
+ * Shows several ways to iterate a {@link java.util.HashMap} (entrySet, keySet,
+ * values().forEach) plus the putIfAbsent / getOrDefault helpers. Run the main
+ * method to see each approach and its printed output.
+ */
 public class R1_MapPractice {
 
     public static void main(String[] args) {
@@ -91,6 +96,8 @@ public class R1_MapPractice {
         //
 
         Collection<String> st=hm.values();
+       // toArray() returns Object[], so this direct cast throws ClassCastException at runtime;
+       // use st.toArray(new String[0]) to get a String[] safely.
        String[] stArray= (String[]) st.toArray();
 
         System.out.println("");

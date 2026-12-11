@@ -6,6 +6,11 @@ import org.testng.annotations.Test;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Regex basics with {@link java.util.regex.Pattern} and {@link Matcher}: compile a pattern,
+ * then loop with find() to count matches and read match positions via start()/end().
+ * Run main (or the @Test method) to count the letter 't' in "Sumit Raut".
+ */
 public class R3_Regex {
 
     public static void main(String[] args) {

@@ -4,6 +4,10 @@ import org.testng.annotations.Test;
 
 import java.util.Arrays;
 
+/**
+ * Two ways to segregate an array of 0s and 1s: a two-pointer swap in main(), and the
+ * single-index counting approach in the @Test method. Run main to see the sorted result.
+ */
 public class R_X01Segregarion {
 
     public static void main(String[] args) {

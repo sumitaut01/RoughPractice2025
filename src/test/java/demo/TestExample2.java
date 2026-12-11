@@ -20,6 +20,7 @@ public class TestExample2 {
         DriverManager.setDriver(driver);
         DriverManager.getDriver().get("https://www.rediff.com");
         System.out.println("Title: " + driver.getTitle());
+        // Manual teardown inside the test: works, but repeats setup/cleanup in every method.
         DriverManager.getDriver().quit();
         DriverManager.remove();
     }

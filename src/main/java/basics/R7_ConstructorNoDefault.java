@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * When a parent has only a parameterized constructor (no default), the child constructor
+ * must explicitly call {@code super(age, name)} - otherwise it will not compile. This
+ * demonstrates that no implicit default constructor exists in the parent.
+ */
 public class R7_ConstructorNoDefault {
 
     int age;

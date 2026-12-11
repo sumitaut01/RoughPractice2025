@@ -25,6 +25,12 @@ package basics;
 
 import groovy.transform.Immutable;
 
+/**
+ * Immutability: once created, an object's state cannot change - assigning a new
+ * {@code MyImmutable} to {@code m} just repoints the reference, leaving the old object
+ * untouched (and garbage-collected). {@code MyImmutable} demonstrates the recipe: final
+ * class, final field, no setters. Run main to step through the memory diagram in comments.
+ */
 public class Rx_Immutability {
 
     //public final class String
@@ -38,7 +44,7 @@ public class Rx_Immutability {
 
 
         MyImmutable m = new MyImmutable(32);
-        m=new MyImmutable(3373);
+        m=new MyImmutable(3373); // reassignment creates a new object; the old one is abandoned, not mutated
 
         MyImmutable m1 = new MyImmutable(333);
 

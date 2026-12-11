@@ -1,5 +1,10 @@
 package basics;
 
+/**
+ * Tight coupling: {@code Car} directly creates and holds a concrete {@code Engine}, so it
+ * cannot easily swap in a different engine type. This is the anti-pattern that loose
+ * coupling (via an interface) avoids - contrast with {@link RXX_LoselyCoupled}.
+ */
 public class RXX_TightCoupling {
 }
 
@@ -10,7 +15,7 @@ class Engine {
 }
 
 class Car {
-    Engine engine = new Engine(); // tight coupling
+    Engine engine = new Engine(); // tight coupling - Car is hard-wired to Engine
 
     void startCar() {
         engine.start();

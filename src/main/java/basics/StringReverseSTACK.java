@@ -4,6 +4,11 @@ import org.testng.annotations.Test;
 
 import java.util.Stack;
 
+/**
+ * Reversing a string with a {@link java.util.Stack}: push each character, then pop them off
+ * (LIFO) to rebuild the string in reverse. The @Test methods also show reversal with a
+ * simple backwards loop. Run main to reverse "MakeSeleniumEasy".
+ */
 public class StringReverseSTACK {
 	public static void main(String[] args) {
 
@@ -19,13 +24,13 @@ public class StringReverseSTACK {
 
 		// Add characters of char array to Stack
 		for (Character c : charArray) {
-			charConatiner.push(c);
+			charConatiner.push(c); // push all chars onto the stack
 		}
 
 		// Creating an empty string
 		String reverseString = "";
 
-		// Iterating Stack and creating string
+		// Iterating Stack and creating string - pop returns the last-pushed char first (LIFO)
 		while (!charConatiner.isEmpty()) {
 			reverseString = reverseString + String.valueOf(charConatiner.pop());
 		}

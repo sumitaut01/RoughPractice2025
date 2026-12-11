@@ -17,11 +17,7 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 /**
- * @author Yadagiri Reddy
- * How to find Broken Links using Selenium WebDriver?
- */
-/**
- * Broken-link checker with two implementations:
+ * How to find broken links using Selenium WebDriver, with two implementations:
  * <ul>
  *   <li>{@code main} - raw {@link HttpURLConnection} per link,</li>
  *   <li>{@link #validateAllLinksOnPage()} - Rest Assured HEAD requests with a
@@ -32,6 +28,8 @@ import org.testng.asserts.SoftAssert;
  * not exist, so every connection fails. Use {@code Proxy.NO_PROXY} instead. Also
  * {@code href} can be null (or mailto:/javascript:), the source of most
  * MalformedURLExceptions in this pattern.
+ *
+ * @author Yadagiri Reddy
  */
 public class BrokenLinks {
 	public static void main(String[] args) throws Exception {

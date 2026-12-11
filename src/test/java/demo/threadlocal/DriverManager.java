@@ -1,6 +1,5 @@
 package demo.threadlocal;
 
-
 import org.openqa.selenium.WebDriver;
 
 /**
@@ -13,7 +12,7 @@ import org.openqa.selenium.WebDriver;
 public class DriverManager {
 
     // One WebDriver per TestNG thread.
-    private static ThreadLocal<WebDriver> driver=new ThreadLocal<>();
+    private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     public static WebDriver getDriver() {
         return driver.get();
